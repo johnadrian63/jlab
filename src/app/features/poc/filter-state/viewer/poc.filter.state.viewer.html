@@ -1,0 +1,29 @@
+<form [formRoot]="signalForm" class="space-y-4">
+    <div>
+        <label class="mb-1 block text-sm font-medium">First Name</label>
+        <input
+            type="text"
+            placeholder="Enter first name"
+            [formField]="signalForm.firstName"
+            class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+        />
+    </div>
+    <div>
+        <label class="mb-1 block text-sm font-medium">Last Name</label>
+        <input
+            type="text"
+            placeholder="Enter last name"
+            [formField]="signalForm.lastName"
+            class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+        />
+    </div>
+    <div>
+        <label class="mb-1 block text-sm font-medium">Age</label>
+        <input
+            type="number"
+            placeholder="Enter last name"
+            [formField]="signalForm.age"
+            class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+        />
+    </div>
+</form>

@@ -12,7 +12,7 @@ export interface IMyRegistration extends IRegistration {
     selector: "app-signal-form-advance",
     styleUrl: "./signal.form.advance.css",
     templateUrl: "./signal.form.advance.html",
-    imports: [FormField, JsonPipe, FormRoot, NgClass],
+    imports: [FormRoot, FormField, JsonPipe, NgClass],
 })
 export class SignalFormAdvance {
     public readonly registrationModel = signal<IMyRegistration>({
@@ -45,9 +45,13 @@ export class SignalFormAdvance {
     });
 
     public setValue(): void {
-        this.formModel.firstName().value.set("John");
-        this.formModel.lastName().value.set("Doe");
-        this.formModel.email().value.set("john.doe@abc.com");
+        this.registrationModel.update(() => {
+            return {
+                firstName: "John",
+                lastName: "Doe",
+                email: "john.doe@abc.com"
+            };
+        })
     }
 
     public resetValue(): void {
