@@ -7,14 +7,11 @@ import { PocFilterStateBaseService } from "../poc.filter.state.base.service";
 
 @Injectable()
 export class PocFilterStateRouteService extends PocFilterStateBaseService {
-
     private readonly activatedRoute = inject<ActivatedRoute>(ActivatedRoute);
-
 
     public readonly params = toSignal(this.activatedRoute.queryParamMap, {
         requireSync: true,
     });
-
     public readonly model = linkedSignal<IUserForm>(() => {
         const param = this.params();
         const age = param.get("age");

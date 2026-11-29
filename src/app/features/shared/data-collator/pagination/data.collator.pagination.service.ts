@@ -1,7 +1,7 @@
-import { DestroyRef, inject, Injectable, signal, WritableSignal } from "@angular/core";
+import { computed, DestroyRef, inject, Injectable, Signal, signal, WritableSignal } from "@angular/core";
 
-import { NumberUtil } from "../util/number.util";
-import { PageSizeOptions } from "../ui/paginator/ui.paginator.component";
+import { NumberUtil } from "../../util/number.util";
+import { PageSizeOptions } from "../../ui/paginator/ui.paginator.component";
 
 @Injectable()
 export abstract class DataCollatorPaginationService {
@@ -40,10 +40,12 @@ export abstract class DataCollatorPaginationService {
         ];
     }
 
-    private _pageSize: WritableSignal<number> = signal<number>(PageSizeOptions.SIZE_25);
-    private _page: WritableSignal<number> = signal<number>(0);
-    private _totalPages: WritableSignal<number> = signal<number>(0);
-    private _count: WritableSignal<number> = signal<number>(0);
+    private readonly _pageSize: WritableSignal<number> = signal<number>(PageSizeOptions.SIZE_25);
+    private readonly _page: WritableSignal<number> = signal<number>(0);
+    private readonly _totalPages: Signal<number> = computed(() => {
+        return Math.ceil(this._count() / this._pageSize());
+    });
+    private readonly _count: WritableSignal<number> = signal<number>(0);
     private readonly destroyRef: DestroyRef = inject<DestroyRef>(DestroyRef);
 
     constructor() {
@@ -68,6 +70,5 @@ export abstract class DataCollatorPaginationService {
 
     public setCount(count: number): void {
         this._count.set(NumberUtil.isPositive(count) ? count : 0);
-        this._totalPages.set(Math.ceil(this._count() / this.pageSize));
     }
 }

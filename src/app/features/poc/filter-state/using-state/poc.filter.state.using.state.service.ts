@@ -1,4 +1,4 @@
-import { Injectable, linkedSignal, signal } from "@angular/core";
+import { Injectable, linkedSignal } from "@angular/core";
 
 import { IUserForm } from "../viewer/poc.filter.state.viewer";
 import { PocFilterStateBaseService } from "../poc.filter.state.base.service";

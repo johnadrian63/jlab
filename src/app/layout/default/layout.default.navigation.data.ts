@@ -51,7 +51,12 @@ export const layoutDefaultNavigationData: IMenuItem[] = [
                 label: "input_service_bridge",
                 text: "Input Service Bridge",
                 path: "/poc/input-service-bridge",
-            }
+            },
+            {
+                label: "filter_state",
+                text: "Filter State",
+                path: "/poc/filter-state",
+            },
             // TODO: disable for now. Investigate why WebSocket doesn't work on Vercel.
             // {
             //     label: "websocket",

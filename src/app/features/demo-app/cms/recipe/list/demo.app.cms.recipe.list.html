@@ -1,17 +1,17 @@
-@if (isLoading) {
-    <app-demo-app-cms-recipe-list-skeleton></app-demo-app-cms-recipe-list-skeleton>
-} @else {
-    <div class="space-y-6">
-        <!-- Page Header -->
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-                <h1 class="text-2xl font-semibold">Recipes</h1>
-                <p class="mt-1 text-sm">Discover and manage your collection of recipes.</p>
-            </div>
+<div class="space-y-6">
+    <!-- Page Header -->
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+            <h1 class="text-2xl font-semibold">Recipes</h1>
+            <p class="mt-1 text-sm">Discover and manage your collection of recipes.</p>
         </div>
+    </div>
 
-        <app-demo-app-cms-recipe-filter></app-demo-app-cms-recipe-filter>
+    <app-demo-app-cms-recipe-filter></app-demo-app-cms-recipe-filter>
 
+    @if (isLoading) {
+        <app-demo-app-cms-recipe-list-skeleton></app-demo-app-cms-recipe-list-skeleton>
+    } @else {
         <!-- Recipe Cards -->
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
             @for (recipe of recipes; track recipe.id) {
@@ -22,15 +22,17 @@
             }
         </div>
 
-        <!-- Pagination -->
-        <app-ui-paginator
-            class="ml-auto"
-            [pageSizeOptions]="pageSizeOptions"
-            [pageIndex]="page"
-            [pageSize]="pageSize"
-            [count]="count"
-            [disabled]="isLoading"
-            (page)="handlePageChanged($event)"
-        ></app-ui-paginator>
-    </div>
-}
+        @if (count) {
+            <!-- Pagination -->
+            <app-ui-paginator
+                class="ml-auto"
+                [pageSizeOptions]="pageSizeOptions"
+                [pageIndex]="page"
+                [pageSize]="pageSize"
+                [count]="count"
+                [disabled]="isLoading"
+                (page)="handlePageChanged($event)"
+            ></app-ui-paginator>
+        }
+    }
+</div>

@@ -36,7 +36,7 @@ export class DemoAppCmsPostViewCommentService extends DataCollatorService<IPostC
             } satisfies IPOstCommentResourceParam;
 
         },
-        loader: ({ params, abortSignal }) => this.fetchData(params, abortSignal)
+        loader: ({ params }) => this.fetchData(params)
     });
 
     private readonly registry = createRegistry<IInputDeps>();
@@ -44,7 +44,7 @@ export class DemoAppCmsPostViewCommentService extends DataCollatorService<IPostC
     private readonly paginationService: DemoAppCmsPostViewPaginationService = inject<DemoAppCmsPostViewPaginationService>(DemoAppCmsPostViewPaginationService);
     private readonly commentsSignal: WritableSignal<IPostCommentAdapter[]> = signal<IPostCommentAdapter[]>([]);
 
-    private async fetchData(params: IPOstCommentResourceParam, abortSignal: AbortSignal): Promise<IPostCommentAdapter[]> {
+    private async fetchData(params: IPOstCommentResourceParam): Promise<IPostCommentAdapter[]> {
         const pageOptions = params.pageOptions;
         const request = this.postService.getComments(params.postId, {
             ...params.pageOptions,

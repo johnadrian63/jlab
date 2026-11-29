@@ -2,18 +2,18 @@
     <!-- Filters -->
     <div class="rounded-xl border border-gray-200 p-4 shadow-sm">
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            <div class="sm:col-span-2">
+            <form [formRoot]="searchForm" class="sm:col-span-2">
                 <label class="mb-1.5 block text-xs font-medium">Search Recipes</label>
                 <div class="relative">
                     <span class="absolute left-3 top-1/2 -translate-y-1/2">⌕</span>
                     <input
-                        type="text"
+                        type="search"
+                        [formField]="searchForm.searchText"
                         placeholder="Search by recipe name..."
                         class="w-full rounded-lg border border-gray-300 py-2.5 pl-9 pr-3 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
                     />
                 </div>
-            </div>
-
+            </form>
             <div>
                 <label class="mb-1.5 block text-xs font-medium">Cuisine</label>
                 <select
@@ -31,7 +31,9 @@
 
     <!-- Results Summary -->
     <div class="flex flex-wrap items-center justify-between gap-2">
-        <p class="text-sm">Showing <span class="font-semibold">4</span> recipes</p>
+        <p class="text-sm">
+            Showing <span class="font-semibold">{{ totalRecipes }}</span> recipes
+        </p>
 
         <select
             class="rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-indigo-500 cursor-pointer"

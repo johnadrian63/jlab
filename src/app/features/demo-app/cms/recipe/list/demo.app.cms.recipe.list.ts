@@ -8,6 +8,7 @@ import { DemoAppCmsRecipeListService } from "./demo.app.cms.recipe.list.service"
 import { DemoAppCmsRecipeListSortService } from "./demo.app.cms.recipe.list.sort.service";
 import { DemoAppCmsRecipeListSkeleton } from "./skeleton/demo.app.cms.recipe.list.skeleton";
 import { DemoAppCmsRecipeListPaginationService } from "./demo.app.cms.recipe.list.pagination.service";
+import { DemoAppCmsRecipeFilterSearchService } from "../filter/demo.app.cms.recipe.filter.search.service";
 import { PageSizeOptions, UiPaginatorComponent } from "../../../../shared/ui/paginator/ui.paginator.component";
 import { DataCollatorService, DataCollatorSortService, DataCollatorPaginationService } from "../../../../shared/data-collator";
 
@@ -29,7 +30,8 @@ import { DataCollatorService, DataCollatorSortService, DataCollatorPaginationSer
         {
             provide: DataCollatorPaginationService,
             useExisting: DemoAppCmsRecipeListPaginationService
-        }
+        },
+        DemoAppCmsRecipeFilterSearchService,
     ],
     imports: [
         DemoAppCmsRecipeListCard,
@@ -46,6 +48,10 @@ export class DemoAppCmsRecipeList {
 
     public get isLoading(): boolean {
         return this.recipeListService.isLoading();
+    }
+
+    public get error(): Error | undefined {
+        return this.recipeListService.error();
     }
 
     public get page(): number {
