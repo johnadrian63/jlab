@@ -26,13 +26,13 @@ export class DemoAppCmsUserListFilter implements OnInit {
         age: ""
     };
     public readonly filterModel = signal<IUserListFilter>(this.defaultValues);
+
     private readonly activatedRoute = inject<ActivatedRoute>(ActivatedRoute);
     private readonly router = inject<Router>(Router);
     private readonly destroyRef: DestroyRef = inject<DestroyRef>(DestroyRef);
     private readonly tableBuilderPaginationRouteService: DemoAppCmsUserListTableBuilderPaginationService = inject<DemoAppCmsUserListTableBuilderPaginationService>(DemoAppCmsUserListTableBuilderPaginationService);
 
     public ngOnInit(): void {
-
         this.activatedRoute.queryParams
             .pipe(
                 takeUntilDestroyed(this.destroyRef)

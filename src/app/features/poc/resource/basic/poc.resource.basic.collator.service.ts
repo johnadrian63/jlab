@@ -1,4 +1,4 @@
-import { inject, Injectable, resource, ResourceRef, signal, WritableSignal } from "@angular/core";
+import { inject, Injectable, ResourceRef, signal, WritableSignal } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { rxResource } from "@angular/core/rxjs-interop";
 import { lastValueFrom } from "rxjs";
@@ -20,7 +20,7 @@ export class PocResourceBasicCollatorService extends DataCollatorService<ITodoAd
     private readonly httpClient = inject<HttpClient>(HttpClient);
     private readonly apiUrl = "https://dummyjson.com/todos";
 
-    protected async fetchUser(params: any, abortSignal: AbortSignal): Promise<ITodoAdapter> {
+    protected async fetchUser(params: any): Promise<ITodoAdapter> {
         const result = await lastValueFrom(this.httpClient.get<ITodoAdapter>(`${this.apiUrl}/${params.id}`));
 
         return new TodoAdapter(result);

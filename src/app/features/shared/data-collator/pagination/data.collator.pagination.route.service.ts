@@ -1,10 +1,10 @@
 import { inject, Injectable } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
-import { ActivatedRoute, Params, Router } from "@angular/router";
+import { ActivatedRoute, ParamMap, Router } from "@angular/router";
 import { map } from "rxjs";
 
-import { NumberUtil } from "../util/number.util";
-import { PageSizeOptions } from "../ui/paginator/ui.paginator.component";
+import { NumberUtil } from "../../util/number.util";
+import { PageSizeOptions } from "../../ui/paginator/ui.paginator.component";
 import { DataCollatorPaginationService } from "./data.collator.pagination.service";
 
 @Injectable()
@@ -14,13 +14,18 @@ export abstract class DataCollatorPaginationRouteService extends DataCollatorPag
 
     private readonly pageOptionSignal = toSignal(
         this.activatedRoute
-            .queryParams
-            .pipe(map((params: Params) => {
-                return {
-                    page: this.validatePage(+params["page"]),
-                    pageSize: this.validatePageSize(+params["pageSize"]),
-                };
-            })),
+            .queryParamMap
+            .pipe(
+                map((params: ParamMap) => {
+                    const page = params.get("page") ?? 0;
+                    const pageSize = params.get("pageSize") ?? 0;
+
+                    return {
+                        page: this.validatePage(+page),
+                        pageSize: this.validatePageSize(+pageSize),
+                    };
+                })
+            ),
         {
             initialValue: {
                 page: 0,

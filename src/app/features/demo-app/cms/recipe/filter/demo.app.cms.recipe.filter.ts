@@ -1,7 +1,9 @@
-import { Component, inject, signal } from "@angular/core";
-import { form, FormField, FormRoot } from "@angular/forms/signals";
+import { Component, inject } from "@angular/core";
+import { FieldTree, FormField, FormRoot } from "@angular/forms/signals";
 
+import { ISearchForm } from "../../../../shared/search-form/search.form.model";
 import { DemoAppCmsRecipeListService } from "../list/demo.app.cms.recipe.list.service";
+import { DemoAppCmsRecipeFilterSearchService } from "./demo.app.cms.recipe.filter.search.service";
 
 @Component({
     selector: "app-demo-app-cms-recipe-filter",
@@ -17,16 +19,10 @@ export class DemoAppCmsRecipeFilter {
         return this.recipeListService.dataSource?.length ?? 0;
     }
 
-    public readonly searchModel = signal({
-        search: ""
-    });
-
-    public readonly searchForm = form(this.searchModel, {
-        submission: {
-            action: async (path) => {
-            }
-        }
-    });
+    public get searchForm(): FieldTree<ISearchForm> {
+        return this.searchService.searchForm;
+    }
 
     private readonly recipeListService: DemoAppCmsRecipeListService = inject<DemoAppCmsRecipeListService>(DemoAppCmsRecipeListService);
+    private readonly searchService: DemoAppCmsRecipeFilterSearchService = inject<DemoAppCmsRecipeFilterSearchService>(DemoAppCmsRecipeFilterSearchService);
 }

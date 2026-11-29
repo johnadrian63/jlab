@@ -148,15 +148,15 @@
                 </div>
 
                 <div class="space-y-4">
-                    @for (ingredient of recipe?.ingredients; track ingredient) {
-                        <label class="flex items-start gap-3">
-                            <input
-                                type="checkbox"
-                                class="mt-0.5 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
-                            />
-                            <span class="text-sm">{{ ingredient }}</span>
-                        </label>
-                    } @empty {
+                    @if (recipe?.ingredients) {
+                        <ul class="list-disc pl-4">
+                            @for (ingredient of recipe?.ingredients; track ingredient) {
+                                <li>
+                                    <span class="text-sm">{{ ingredient }}</span>
+                                </li>
+                            }
+                        </ul>
+                    } @else {
                         <p class="mt-1 text-sm">Recipe not found.</p>
                     }
                 </div>
