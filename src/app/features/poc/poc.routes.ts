@@ -39,6 +39,10 @@ export const pocRoutes: Routes = [
                 loadComponent: () => import("./input-service-bridge/poc.input.service.bridge").then((c) => c.PocResourceInputServiceBridge),
             },
             {
+                path: "filter-state",
+                loadComponent: () => import("./filter-state/poc.filter.state").then((c) => c.PocFilterState),
+            },
+            {
                 path: "websocket",
                 loadComponent: () => import("./websocket/poc.websocket").then((c) => c.PocWebsocket),
             },

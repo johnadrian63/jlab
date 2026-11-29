@@ -1,5 +1,3 @@
-import { Signal, signal } from "@angular/core";
-
 export interface IRegistry<T> {
     register: (registries: T) => void;
     read: () => T | undefined;

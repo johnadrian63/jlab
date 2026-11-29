@@ -4,8 +4,8 @@ import { ActivatedRoute, Params, Router } from "@angular/router";
 import { map } from "rxjs";
 
 import { NumberUtil } from "../util/number.util";
-import { DataCollatorPaginationService } from "./data.collator.pagination.service";
 import { PageSizeOptions } from "../ui/paginator/ui.paginator.component";
+import { DataCollatorPaginationService } from "./data.collator.pagination.service";
 
 @Injectable()
 export abstract class DataCollatorPaginationRouteService extends DataCollatorPaginationService {
@@ -19,7 +19,7 @@ export abstract class DataCollatorPaginationRouteService extends DataCollatorPag
                 return {
                     page: this.validatePage(+params["page"]),
                     pageSize: this.validatePageSize(+params["pageSize"]),
-                }
+                };
             })),
         {
             initialValue: {
