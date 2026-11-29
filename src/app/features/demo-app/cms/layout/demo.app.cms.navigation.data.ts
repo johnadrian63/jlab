@@ -1,4 +1,4 @@
-import { IconDefinition, faUsers, faQuoteLeft, faFilePen, faTags, faTableList, faUtensils } from "@fortawesome/free-solid-svg-icons";
+import { IconDefinition, faUsers, faQuoteLeft, faFilePen, faTags, faTableList, faUtensils, faBoxesStacked } from "@fortawesome/free-solid-svg-icons";
 
 import { IMenuItem } from "../../../shared/navigation/navigation.model";
 import { LayoutDisplayThemeSwitcherHandler } from "../../../../layout/shared/display/theme-switcher/layout.display.theme.switcher.handler";
@@ -15,6 +15,12 @@ export const demoAppCmsNavigationData: ICmsMenuItem[] = [
         text: "User Management",
         path: "/demo/cms/users",
         icon: faUsers,
+    },
+    {
+        label: "product",
+        text: "Product Management",
+        path: "/demo/cms/products",
+        icon: faBoxesStacked,
     },
     {
         label: "post",
