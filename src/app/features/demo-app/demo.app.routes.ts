@@ -17,7 +17,7 @@ export const demoAppRoutes: Routes = [
                 children: [
                     ...demoAppCmsRoutes
                 ]
-            },
+            }
         ]
     }
 ];

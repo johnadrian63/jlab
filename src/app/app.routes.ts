@@ -11,6 +11,7 @@ import { ngRoutes } from "./features/ng/ng.routes";
 import { pocRoutes } from "./features/poc/poc.routes";
 import { demoAppRoutes } from "./features/demo-app/demo.app.routes";
 import { demoAppCmsRoutes } from "./features/demo-app/cms/demo.app.cms.routes";
+import { demoAppLadderGameRoutes } from "./features/demo-app/ladder-game/demo.ladder.game.routes";
 
 export const routes: Routes = [
     {
@@ -112,6 +113,12 @@ export const routes: Routes = [
                 path: "example",
                 children: [
                     ...exampleRoutes
+                ]
+            },
+            {
+                path: "ladder-game",
+                children: [
+                    ...demoAppLadderGameRoutes
                 ]
             }
         ]

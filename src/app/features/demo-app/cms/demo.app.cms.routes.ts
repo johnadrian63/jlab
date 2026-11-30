@@ -21,6 +21,20 @@ export const demoAppCmsRoutes: Routes = [
                 ]
             },
             {
+                path: "products",
+                children: [
+                    {
+                        path: "",
+                        redirectTo: "list",
+                        pathMatch: "full"
+                    },
+                    {
+                        path: "list",
+                        loadComponent: () => import("./product/demo.app.cms.product").then((c) => c.DemoAppCmsProduct)
+                    }
+                ]
+            },
+            {
                 path: "posts",
                 children: [
                     ...demoAppCmsPostRoutes

@@ -2,6 +2,7 @@ import { Routes } from "@angular/router";
 
 import { signalFormRoutes } from "./signal-form/signal.form.routes";
 import { signalResourceRoutes } from "./signal-resource/signal.resource.routes";
+import { signalRoutes } from "./signal/signal.routes";
 
 export const ngRoutes: Routes = [
     {
@@ -21,15 +22,23 @@ export const ngRoutes: Routes = [
                 ]
             },
             {
-                path: "vcr",
-                loadComponent: () => import("./vcr/ng.vcr").then((c) => c.NgVcr),
-            },
-            {
                 path: "signal-resource",
                 loadComponent: () => import("./signal-resource/ng.signal.resource").then((c) => c.NgSignalResource),
                 children: [
                     ...signalResourceRoutes
                 ]
+            },
+            {
+                path: "signal",
+                loadComponent: () => import("./signal/signal").then((c) => c.Signal),
+                children: [
+                    ...signalRoutes
+                ]
+            },
+
+            {
+                path: "vcr",
+                loadComponent: () => import("./vcr/ng.vcr").then((c) => c.NgVcr),
             },
         ]
     }

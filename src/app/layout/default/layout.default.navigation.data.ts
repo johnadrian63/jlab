@@ -165,14 +165,19 @@ export const layoutDefaultNavigationData: IMenuItem[] = [
                 path: "/ng/signal-form/using-submit",
             },
             {
-                label: "vcr",
-                text: "ViewContainerRef",
-                path: "/ng/vcr",
-            },
-            {
                 label: "signal_resource",
                 text: "Signal Resource",
                 path: "/ng/signal-resource",
+            },
+            {
+                label: "signals",
+                text: "Signals",
+                path: "/ng/signal",
+            },
+            {
+                label: "vcr",
+                text: "ViewContainerRef",
+                path: "/ng/vcr",
             },
         ]
     },
@@ -191,6 +196,11 @@ export const layoutDefaultNavigationData: IMenuItem[] = [
                 label: "demo_app_cms",
                 text: "CMS",
                 path: "/demo/cms",
+            },
+            {
+                label: "demo_app_ladder_game",
+                text: "Ladder Game",
+                path: "/demo/ladder-game",
             }
         ]
     },

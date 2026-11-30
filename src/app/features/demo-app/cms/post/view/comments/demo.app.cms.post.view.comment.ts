@@ -25,7 +25,7 @@ import { DemoAppCmsPostViewPaginationService } from "./demo.app.cms.post.view.co
 export class DemoAppCmsPostViewComment {
 
     public get comments(): IPostCommentAdapter[] | undefined {
-        return this.viewCommentService.dataSource;
+        return this.viewCommentService.value;
     }
 
     public get totalComments(): number {
