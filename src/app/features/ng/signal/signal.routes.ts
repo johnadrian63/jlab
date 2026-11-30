@@ -14,4 +14,8 @@ export const signalRoutes: Routes = [
         path: "linked-update",
         loadComponent: () => import("./linked-update/signal.linked.update").then((c) => c.SignalLinkedUpdate),
     },
+    {
+        path: "linked-computation",
+        loadComponent: () => import("./linked-computation/signal.linked.computation").then((c) => c.SignalLinkedComputation),
+    },
 ];
