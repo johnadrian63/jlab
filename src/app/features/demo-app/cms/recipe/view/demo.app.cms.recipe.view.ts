@@ -16,7 +16,7 @@ import { DemoAppCmsRecipeViewSkeleton } from "./skeleton/demo.app.cms.recipe.vie
 export class DemoAppCmsRecipeView {
 
     public get recipe(): IRecipeAdapter | undefined {
-        return this.recipeViewService.dataSource;
+        return this.recipeViewService.value;
     }
 
     public get isLoading(): boolean {

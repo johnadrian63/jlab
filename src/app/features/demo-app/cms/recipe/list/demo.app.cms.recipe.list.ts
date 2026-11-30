@@ -1,5 +1,7 @@
 import { Component, inject } from "@angular/core";
 import { PageEvent } from "@angular/material/paginator";
+import { faKitchenSet } from "@fortawesome/free-solid-svg-icons";
+import { FaIconComponent } from "@fortawesome/angular-fontawesome";
 
 import { IRecipeAdapter } from "../demo.app.cms.model.adapter";
 import { DemoAppCmsRecipeFilter } from "../filter/demo.app.cms.recipe.filter";
@@ -34,6 +36,7 @@ import { DataCollatorService, DataCollatorSortService, DataCollatorPaginationSer
         DemoAppCmsRecipeFilterSearchService,
     ],
     imports: [
+        FaIconComponent,
         DemoAppCmsRecipeListCard,
         DemoAppCmsRecipeListSkeleton,
         DemoAppCmsRecipeFilter,
@@ -43,7 +46,7 @@ import { DataCollatorService, DataCollatorSortService, DataCollatorPaginationSer
 export class DemoAppCmsRecipeList {
 
     public get recipes(): IRecipeAdapter[] | undefined {
-        return this.recipeListService.dataSource;
+        return this.recipeListService.items;
     }
 
     public get isLoading(): boolean {
@@ -69,6 +72,8 @@ export class DemoAppCmsRecipeList {
     public get count(): number {
         return this.paginationService.count;
     }
+
+    public readonly emptyRecipeIcon = faKitchenSet;
 
     private readonly recipeListService: DemoAppCmsRecipeListService = inject<DemoAppCmsRecipeListService>(DemoAppCmsRecipeListService);
     private readonly paginationService: DemoAppCmsRecipeListPaginationService = inject<DemoAppCmsRecipeListPaginationService>(DemoAppCmsRecipeListPaginationService);

@@ -18,7 +18,7 @@ export class PocResourceBasic {
     private readonly collatorService = inject<PocResourceBasicCollatorService>(PocResourceBasicCollatorService);
 
     public get dataSource(): ITodoAdapter | undefined {
-        return this.collatorService.dataSource;
+        return this.collatorService.value;
     }
 
     public get isLoading(): boolean {
