@@ -16,7 +16,7 @@ import { DemoAppCmsRecipeFilterSearchService } from "./demo.app.cms.recipe.filte
 export class DemoAppCmsRecipeFilter {
 
     public get totalRecipes(): number {
-        return this.recipeListService.dataSource?.length ?? 0;
+        return this.recipeListService.count();
     }
 
     public get searchForm(): FieldTree<ISearchForm> {

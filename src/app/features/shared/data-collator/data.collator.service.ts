@@ -5,12 +5,13 @@ import { withPreviousValue } from "../util/withpreviousvalue";
 @Injectable()
 export abstract class DataCollatorService<T> {
 
-    public get dataSource(): T | undefined {
-        return this.view.hasValue() ? this.view.value() : undefined;
+    public get value(): T | undefined {
+        return this.currentResource.hasValue() ? this.currentResource.value() : undefined;
     }
 
     private readonly destroyRef: DestroyRef = inject<DestroyRef>(DestroyRef);
-    private previousView?: Resource<T | undefined>;
+    
+    protected previousView?: Resource<T | undefined>;
 
     constructor() {
         this.destroyRef.onDestroy(() => {
@@ -34,7 +35,7 @@ export abstract class DataCollatorService<T> {
         return this.resource.error();
     }
 
-    private get view(): Resource<T | undefined> {
+    protected get currentResource(): Resource<T | undefined> {
         return (this.previousView ??= withPreviousValue(this.resource));
     }
 }

@@ -24,7 +24,7 @@ interface ITodoSort {
 export class PocResourceAdvance {
 
     public get dataSource(): ITodoAdapter[] | undefined {
-        return this.collatorService.dataSource;
+        return this.collatorService.items;
     }
 
     public get isLoading(): boolean {

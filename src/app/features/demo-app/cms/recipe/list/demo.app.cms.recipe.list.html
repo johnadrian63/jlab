@@ -7,32 +7,43 @@
         </div>
     </div>
 
-    <app-demo-app-cms-recipe-filter></app-demo-app-cms-recipe-filter>
+    <app-demo-app-cms-recipe-filter />
 
     @if (isLoading) {
-        <app-demo-app-cms-recipe-list-skeleton></app-demo-app-cms-recipe-list-skeleton>
+        <app-demo-app-cms-recipe-list-skeleton />
     } @else {
         <!-- Recipe Cards -->
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
             @for (recipe of recipes; track recipe.id) {
                 <!-- Recipe 1 -->
-                <app-demo-app-cms-recipe-list-card
-                    [recipe]="recipe"
-                ></app-demo-app-cms-recipe-list-card>
+                <app-demo-app-cms-recipe-list-card [recipe]="recipe" />
             }
         </div>
 
-        @if (count) {
-            <!-- Pagination -->
-            <app-ui-paginator
-                class="ml-auto"
-                [pageSizeOptions]="pageSizeOptions"
-                [pageIndex]="page"
-                [pageSize]="pageSize"
-                [count]="count"
-                [disabled]="isLoading"
-                (page)="handlePageChanged($event)"
-            ></app-ui-paginator>
-        }
+        <!-- Pagination -->
+        <app-ui-paginator
+            class="ml-auto"
+            [pageSizeOptions]="pageSizeOptions"
+            [pageIndex]="page"
+            [pageSize]="pageSize"
+            [count]="count"
+            [disabled]="isLoading"
+            (page)="handlePageChanged($event)"
+        />
     }
+
+    <div
+        class="flex flex-col items-center justify-center rounded-lg border border-gray-200 bg-white px-6 py-16 text-center"
+    >
+        <div class="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gray-100">
+            <i class="fa-solid fa-utensils text-2xl text-gray-400"></i>
+            <fa-icon [icon]="emptyRecipeIcon" />
+        </div>
+
+        <h3 class="text-lg font-semibold text-gray-900">No recipes found</h3>
+
+        <p class="mt-2 max-w-sm text-sm text-gray-500">
+            There are currently no recipes available.s
+        </p>
+    </div>
 </div>

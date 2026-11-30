@@ -32,7 +32,7 @@ export abstract class DataCollatorPaginationService {
 
     public get pageSizeOptions(): Array<PageSizeOptions> {
         return [
-            // PageSizeOptions.SIZE_1,
+            PageSizeOptions.SIZE_1,
             PageSizeOptions.SIZE_25,
             PageSizeOptions.SIZE_50,
             PageSizeOptions.SIZE_100,
@@ -40,12 +40,17 @@ export abstract class DataCollatorPaginationService {
         ];
     }
 
-    private readonly _pageSize: WritableSignal<number> = signal<number>(PageSizeOptions.SIZE_25);
+    private readonly _pageSize: WritableSignal<number> = signal<number>(PageSizeOptions.SIZE_1);
     private readonly _page: WritableSignal<number> = signal<number>(0);
     private readonly _totalPages: Signal<number> = computed(() => {
         return Math.ceil(this._count() / this._pageSize());
     });
-    private readonly _count: WritableSignal<number> = signal<number>(0);
+    private readonly _countSource: WritableSignal<Signal<number> | undefined> = signal<Signal<number> | undefined>(undefined);
+    private readonly _count: Signal<number> = computed<number>(() => {
+        const count = this._countSource();
+
+        return count ? count() : 0;
+    });
     private readonly destroyRef: DestroyRef = inject<DestroyRef>(DestroyRef);
 
     constructor() {
@@ -68,7 +73,14 @@ export abstract class DataCollatorPaginationService {
         this.setPaging(0, this.pageSize);
     }
 
+    /**
+     * @deprecated use bindCount
+     */
     public setCount(count: number): void {
-        this._count.set(NumberUtil.isPositive(count) ? count : 0);
+        // this._count.set(NumberUtil.isPositive(count) ? count : 0);
+    }
+
+    public bindCount(count: Signal<number>): void {
+        this._countSource.set(count);
     }
 }

@@ -34,8 +34,9 @@ export abstract class SearchFormRouteService extends SearchFormService {
     public override handleSearch(searchText: string): void {
         this.router.navigate([], {
             queryParams: {
-                [this.searchTextKey]: searchText
-            }
+                [this.searchTextKey]: searchText || undefined
+            },
+            queryParamsHandling: "merge",
         });
     }
 }
