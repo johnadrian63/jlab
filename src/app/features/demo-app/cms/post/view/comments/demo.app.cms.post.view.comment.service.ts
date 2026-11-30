@@ -1,12 +1,12 @@
-import { inject, Injectable, InputSignal, resource, ResourceRef, signal, WritableSignal } from "@angular/core";
+import { computed, inject, Injectable, InputSignal, resource, ResourceRef, Signal } from "@angular/core";
 import { lastValueFrom } from "rxjs";
 
 import { createRegistry } from "../../../../../shared/util/registry";
 import { IPageOptions } from "../../../../../shared/external-api/dummyjson/model/filter.model";
-import { DataCollatorService } from "../../../../../shared/data-collator/data.collator.service";
 import { IPostCommentAdapter, PostCommentAdapter } from "./demo.app.cms.post.view.comment.adapter";
 import { DemoAppCmsPostViewPaginationService } from "./demo.app.cms.post.view.comment.pagination.service";
 import { DummyJsonPostService } from "../../../../../shared/external-api/dummyjson/dummyjson.post.service";
+import { DataCollatorPagedService, IDataCollatorPaged, toPaged } from "../../../../../shared/data-collator/data.collator.paged.service";
 
 interface IInputDeps {
     postId: InputSignal<number>;
@@ -18,8 +18,16 @@ interface IPOstCommentResourceParam {
 }
 
 @Injectable()
-export class DemoAppCmsPostViewCommentService extends DataCollatorService<IPostCommentAdapter[]> {
-    protected override resource: ResourceRef<IPostCommentAdapter[] | undefined> = resource({
+export class DemoAppCmsPostViewCommentService extends DataCollatorPagedService<IPostCommentAdapter> {
+    public override count: Signal<number> = computed(() => {
+        return this.value?.count ?? 0;
+    });
+
+    public override get items(): IPostCommentAdapter[] {
+        return this.value?.items ?? [];
+    }
+
+    protected override resource: ResourceRef<IDataCollatorPaged<IPostCommentAdapter> | undefined> = resource({
         params: () => {
             const inputDeps = this.registry.read();
 
@@ -39,12 +47,17 @@ export class DemoAppCmsPostViewCommentService extends DataCollatorService<IPostC
         loader: ({ params }) => this.fetchData(params)
     });
 
+    constructor() {
+        super();
+
+        this.paginationService.bindCount(this.count);
+    }
+
     private readonly registry = createRegistry<IInputDeps>();
     private readonly postService: DummyJsonPostService = inject<DummyJsonPostService>(DummyJsonPostService);
     private readonly paginationService: DemoAppCmsPostViewPaginationService = inject<DemoAppCmsPostViewPaginationService>(DemoAppCmsPostViewPaginationService);
-    private readonly commentsSignal: WritableSignal<IPostCommentAdapter[]> = signal<IPostCommentAdapter[]>([]);
 
-    private async fetchData(params: IPOstCommentResourceParam): Promise<IPostCommentAdapter[]> {
+    private async fetchData(params: IPOstCommentResourceParam): Promise<IDataCollatorPaged<IPostCommentAdapter>> {
         const pageOptions = params.pageOptions;
         const request = this.postService.getComments(params.postId, {
             ...params.pageOptions,
@@ -52,20 +65,13 @@ export class DemoAppCmsPostViewCommentService extends DataCollatorService<IPostC
         });
         const result = await lastValueFrom(request);
 
-        this.paginationService.setCount(result.total);
-
         const comments: IPostCommentAdapter[] = [];
 
         for (let comment of result.comments) {
             comments.push(new PostCommentAdapter(comment));
         }
 
-        this.commentsSignal.update((currentComments: IPostCommentAdapter[]) => [
-            ...currentComments,
-            ...comments
-        ]);
-
-        return this.commentsSignal();
+        return toPaged(comments, result.total);
     }
 
     public registerSignalDeps(deps: IInputDeps): void {
