@@ -32,7 +32,7 @@ export abstract class DataCollatorPaginationService {
 
     public get pageSizeOptions(): Array<PageSizeOptions> {
         return [
-            PageSizeOptions.SIZE_1,
+            // PageSizeOptions.SIZE_1,
             PageSizeOptions.SIZE_25,
             PageSizeOptions.SIZE_50,
             PageSizeOptions.SIZE_100,
@@ -40,7 +40,7 @@ export abstract class DataCollatorPaginationService {
         ];
     }
 
-    private readonly _pageSize: WritableSignal<number> = signal<number>(PageSizeOptions.SIZE_1);
+    private readonly _pageSize: WritableSignal<number> = signal<number>(PageSizeOptions.SIZE_25);
     private readonly _page: WritableSignal<number> = signal<number>(0);
     private readonly _totalPages: Signal<number> = computed(() => {
         return Math.ceil(this._count() / this._pageSize());
