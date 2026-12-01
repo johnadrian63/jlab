@@ -1,0 +1,40 @@
+<div class="demo-start flex h-full items-center justify-center">
+    <app-rung-viewer-app
+        [legs]="getLegs()"
+        [rungs]="getRungContainers()"
+        (onBack)="back()"
+    ></app-rung-viewer-app>
+</div>
+
+<ng-template #confirmExitContent>
+    <h2
+        mat-dialog-title
+        class="flex items-center justify-between border-b border-gray-200 px-4 py-3 text-lg font-semibold"
+    >
+        <span>Are you sure?</span>
+
+        <fa-icon mat-dialog-close [icon]="closeIcon" class="cursor-pointer transition-colors" />
+    </h2>
+
+    <mat-dialog-content class="!px-2 !py-0">
+        <div class="mb-2 py-2 text-center">Are you sure you want to exit the game?</div>
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end" class="!border-t !border-gray-200 !px-4 !py-3">
+        <button
+            mat-button
+            (click)="exit(); dialog.closeAll()"
+            class="mx-1 cursor-pointer rounded-md border border-gray-300 px-3 py-2 text-sm font-medium shadow-sm transition-colors"
+        >
+            Ok
+        </button>
+
+        <button
+            mat-button
+            mat-dialog-close
+            class="mx-1 cursor-pointer rounded-md border border-gray-300 px-3 py-2 text-sm font-medium shadow-sm transition-colors"
+        >
+            Cancel
+        </button>
+    </mat-dialog-actions>
+</ng-template>

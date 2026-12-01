@@ -197,11 +197,11 @@ export const layoutDefaultNavigationData: IMenuItem[] = [
                 text: "CMS",
                 path: "/demo/cms",
             },
-            // {
-            //     label: "demo_app_ladder_game",
-            //     text: "Ladder Game",
-            //     path: "/demo/ladder-game",
-            // }
+            {
+                label: "demo_app_ladder_game",
+                text: "Ladder Game",
+                path: "/ladder-game",
+            }
         ]
     },
     {

@@ -1,0 +1,25 @@
+@if (isShowLabel()) {
+    <span class="d-block text-center cell-label">{{ "C" + getColumn() }}/{{ "R" + getRow() }}</span>
+}
+
+<div class="cell-inner cell-default" [class.runged]="isOn()"></div>
+
+@if (showLeft()) {
+    <div
+        class="cell-inner cell-left cell-left-{{ getRow() }}"
+        [style.z-index]="getRightCounter()"
+        [style.width]="getLeftWidth()"
+        [style.height]="getLeftHeight()"
+        [style.border-color]="borderLeftColor()"
+    ></div>
+}
+
+@if (showRight()) {
+    <div
+        class="cell-inner cell-right cell-right-{{ getRow() }}"
+        [style.z-index]="getLeftCounter()"
+        [style.width]="getRightWidth()"
+        [style.height]="getRightHeight()"
+        [style.border-color]="borderRightColor()"
+    ></div>
+}

@@ -1,0 +1,63 @@
+<div class="panel-wrap grid grid-cols-1 gap-3 md:grid-cols-2">
+    <!-- Legs -->
+    <div class="min-w-0 rounded-none border-0 shadow-sm">
+        <div class="rounded-none px-2 py-2">
+            <span class="font-bold">
+                <i class="fas fa-table mr-2"></i>
+                <span>Legs</span>
+            </span>
+        </div>
+
+        <div class="rounded-none p-3">
+            <div class="flex flex-col">
+                @for (leg of getList(); track leg.id) {
+                    @let i = $index;
+
+                    <div
+                        class="flex w-full justify-between border border-x-0 border-b-0 border-gray-200"
+                        [class.border-t-0]="i == 0"
+                    >
+                        <div class="min-w-0 truncate">
+                            <i
+                                class="fas fa-grip-lines-vertical mr-2 font-bold"
+                                [style.color]="leg?.color"
+                            ></i>
+                            <span>{{ leg?.name ? leg.name : "-" }}</span>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Bets -->
+    <div class="min-w-0 rounded-none border-0 shadow-sm">
+        <div class="rounded-none px-2 py-2">
+            <span class="font-bold">
+                <i class="fas fa-table mr-2"></i>
+                <span>Bets</span>
+            </span>
+        </div>
+
+        <div class="rounded-none p-3">
+            <div class="flex flex-col">
+                @for (leg of getList(); track leg.id) {
+                    @let i = $index;
+
+                    <div
+                        class="flex w-full justify-between border border-x-0 border-b-0 border-gray-200"
+                        [class.border-t-0]="i == 0"
+                    >
+                        <div class="min-w-0 truncate">
+                            <app-ideogram-display
+                                [ideogramId]="leg?.ideogramId!"
+                            ></app-ideogram-display>
+
+                            <span>{{ leg?.bet ? leg.bet : "-" }}</span>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

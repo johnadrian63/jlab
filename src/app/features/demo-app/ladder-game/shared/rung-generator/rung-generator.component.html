@@ -1,0 +1,58 @@
+<div class="rung-generator-wrap h-full">
+    <div class="rung-head flex">
+        @for (columns of getRungs(); track $index) {
+            @let colIndex = $index;
+
+            <div
+                class="leg-label font-bold"
+                [class.leg-label-first]="colIndex == 0"
+                [ngStyle]="getStyle(getLegData(colIndex)!)"
+                [class.leg-label-last]="colIndex == getTotalLegs()! - 1"
+                matTooltip="{{ getLegData(colIndex)?.name }}"
+            >
+                {{ getLegData(colIndex)?.name }}
+            </div>
+        }
+    </div>
+
+    <div class="rung-list flex">
+        @for (columns of getRungs(); track $index) {
+            @let colIndex = $index;
+
+            <div
+                [ngClass]="{ hidden: columns.disabled }"
+                class="col-cell col-cell-{{ colIndex }} h-full"
+            >
+                @for (row of columns.list; track $index) {
+                    @let rowIndex = $index;
+
+                    <div class="row-cell row-cell-{{ rowIndex }}">
+                        <app-rung-cell [showRung]="shouldShowRung()" [cell]="row"></app-rung-cell>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+    <div class="rung-foot my-2 flex">
+        @for (columns of getRungs(); track $index) {
+            @let colIndex = $index;
+
+            <div
+                class="bet-label font-bold"
+                [class.leg-label-first]="colIndex == 0"
+                [class.leg-label-last]="colIndex == getTotalLegs()! - 1"
+            >
+                <div class="block">
+                    <app-ideogram-display
+                        [ideogramId]="getLegData(colIndex)?.ideogramId!"
+                    ></app-ideogram-display>
+                </div>
+
+                <span class="bet-label-text">
+                    {{ getLegData(colIndex)?.bet }}
+                </span>
+            </div>
+        }
+    </div>
+</div>
