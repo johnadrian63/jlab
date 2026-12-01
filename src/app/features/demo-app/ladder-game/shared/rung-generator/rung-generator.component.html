@@ -8,7 +8,7 @@
                 [class.leg-label-first]="colIndex == 0"
                 [ngStyle]="getStyle(getLegData(colIndex)!)"
                 [class.leg-label-last]="colIndex == getTotalLegs()! - 1"
-                ngbTooltip="{{ getLegData(colIndex)?.name }}"
+                matTooltip="{{ getLegData(colIndex)?.name }}"
             >
                 {{ getLegData(colIndex)?.name }}
             </div>

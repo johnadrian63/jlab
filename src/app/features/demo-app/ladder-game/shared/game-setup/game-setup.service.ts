@@ -121,7 +121,7 @@ export class GameSetupService {
 
     limitRungs(rungs: RungContainer[], limit: number): RungContainer[] {
         return rungs?.map((rung) => {
-            return { ...rung, list: rung?.list?.slice(0, limit) };
+            return { list: rung?.list?.slice(0, limit), disabled: rung?.disabled };
         });
     }
 
