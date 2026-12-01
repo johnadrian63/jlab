@@ -1,0 +1,71 @@
+@for (currentItem of getList(); track currentItem.id) {
+    @let i = $index;
+
+    <div class="mb-2 flex w-full">
+        <span class="inline-flex items-center border border-r-0 border-gray-300 px-3 text-sm">
+            Leg {{ i + 1 }}
+        </span>
+
+        <input
+            type="text"
+            [(ngModel)]="currentItem.name"
+            class="min-w-0 flex-1 border border-gray-300 px-3 py-2 text-sm outline-none focus:z-10 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+            placeholder="Enter player's name here"
+        />
+
+        <input
+            type="text"
+            [(ngModel)]="currentItem.color"
+            class="pick-color w-24 shrink-0 border border-l-0 border-gray-300 px-2 py-2 text-sm outline-none focus:z-10 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+            [cpDisableInput]="true"
+            [cpPosition]="'left'"
+            [cpPositionRelativeToArrow]="true"
+            [(colorPicker)]="currentItem.color!"
+            [style.background]="currentItem?.color"
+            readonly="readonly"
+            placeholder="Line color"
+        />
+
+        <button
+            class="btn-app inline-flex shrink-0 items-center justify-center border border-l-0 border-gray-300 px-3 py-2 cursor-pointer"
+            type="button"
+            placement="top"
+            ngbTooltip="Remove player"
+            (click)="removeLeg(currentItem)"
+        >
+            <fa-icon [icon]="removeIcon"></fa-icon>
+        </button>
+    </div>
+}
+
+<form>
+    <div class="flex w-full">
+        <input
+            type="text"
+            [(ngModel)]="currentName"
+            class="min-w-0 flex-1 rounded-l-none border border-gray-300 px-3 py-2 text-sm outline-none focus:z-10 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+            name="current-name"
+            placeholder="Name here"
+            #currentNameInput
+        />
+
+        <input
+            type="text"
+            class="pick-color w-24 shrink-0 border border-l-0 border-gray-300 px-2 py-2 text-sm outline-none focus:z-10 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+            name="current-color"
+            [(ngModel)]="currentColor"
+            [(colorPicker)]="currentColor"
+            [style.background]="currentColor"
+        />
+
+        <button
+            class="btn-app inline-flex shrink-0 items-center justify-center border border-l-0 border-gray-300 px-3 py-2 cursor-pointer"
+            type="submit"
+            placement="top"
+            ngbTooltip="Add Player"
+            (click)="addLeg()"
+        >
+            <fa-icon [icon]="addIcon"></fa-icon>
+        </button>
+    </div>
+</form>

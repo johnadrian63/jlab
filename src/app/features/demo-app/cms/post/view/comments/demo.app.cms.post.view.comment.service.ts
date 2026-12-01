@@ -1,4 +1,4 @@
-import { computed, inject, Injectable, InputSignal, resource, ResourceRef, Signal } from "@angular/core";
+import { computed, inject, Injectable, InputSignal, linkedSignal, resource, ResourceRef, Signal } from "@angular/core";
 import { lastValueFrom } from "rxjs";
 
 import { createRegistry } from "../../../../../shared/util/registry";
@@ -24,7 +24,7 @@ export class DemoAppCmsPostViewCommentService extends DataCollatorPagedService<I
     });
 
     public override get items(): IPostCommentAdapter[] {
-        return this.value?.items ?? [];
+        return this._items();
     }
 
     protected override resource: ResourceRef<IDataCollatorPaged<IPostCommentAdapter> | undefined> = resource({
@@ -41,10 +41,19 @@ export class DemoAppCmsPostViewCommentService extends DataCollatorPagedService<I
                     skip: this.paginationService.page,
                     limit: this.paginationService.pageSize,
                 },
-            } satisfies IPOstCommentResourceParam;
-
+            };
         },
         loader: ({ params }) => this.fetchData(params)
+    });
+
+    public readonly _items = linkedSignal<IDataCollatorPaged<IPostCommentAdapter> | undefined, IPostCommentAdapter[]>({
+        source: () => this.resource.value(),
+        computation: (newOptions, previous) => {
+            const previousValues = previous?.value ?? [];
+            const items = newOptions?.items ?? [];
+
+            return [...previousValues, ...items];
+        }
     });
 
     constructor() {
