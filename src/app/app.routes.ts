@@ -9,7 +9,6 @@ import { materialRoutes } from "./features/material/material.routes";
 import { designPatternRoutes } from "./features/design-patterns/design.patterns.routes";
 import { ngRoutes } from "./features/ng/ng.routes";
 import { pocRoutes } from "./features/poc/poc.routes";
-import { demoAppRoutes } from "./features/demo-app/demo.app.routes";
 import { demoAppCmsRoutes } from "./features/demo-app/cms/demo.app.cms.routes";
 import { demoAppLadderGameRoutes } from "./features/demo-app/ladder-game/demo.ladder.game.routes";
 
@@ -20,8 +19,7 @@ export const routes: Routes = [
         children: [
             {
                 path: "",
-                pathMatch: "full",
-                redirectTo: "/poc"
+                loadComponent: () => import("./features/landing/landing").then((c) => c.Landing),
             },
             {
                 path: "flex",
