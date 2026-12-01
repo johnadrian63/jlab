@@ -9,12 +9,6 @@ export const layoutDefaultNavigationData: IMenuItem[] = [
         text: "POC",
         path: "/poc",
         handler: NavigationHorizontalCdkDropdownLinkDisplayHandler,
-    },
-    {
-        label: "poc",
-        text: "POC",
-        path: "/poc",
-        handler: NavigationHorizontalCdkDropdownLinkDisplayHandler,
         children: [
             {
                 label: "table_builder_basic",
