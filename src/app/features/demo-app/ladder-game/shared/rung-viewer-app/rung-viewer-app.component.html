@@ -1,0 +1,120 @@
+@if (!isPlaying() && !isCompleted()) {
+    <div class="play-overlay flex items-center justify-center">
+        <div class="play-overlay-bg"></div>
+        <fa-icon (click)="play()" [icon]="playIcon" class="btn-play" />
+    </div>
+}
+
+<div
+    [class.menu-prominent]="!isPlaying() && !isCompleted()"
+    [class.completed]="isCompleted() && hasAvailableLegs()"
+    class="play-menu flex flex-row items-center justify-center text-center"
+>
+    <span (click)="goBack()" class="go-back-button mr-2 rounded-full">
+        <fa-icon [icon]="backIcon" />
+    </span>
+
+    @if (isCompleted() && hasAvailableLegs()) {
+        <button
+            (click)="openResult()"
+            class="mr-2 rounded-md border border-gray-300 bg-white px-3 py-1 text-sm font-medium text-gray-800 shadow-sm transition-colors hover:bg-gray-50 dark:border-gray-600 dark:bg-white dark:text-gray-800 dark:hover:bg-gray-100"
+        >
+            Result
+        </button>
+    }
+</div>
+
+<div class="flex h-full w-full flex-col justify-center pt-3">
+    @if (isInitialized() && hasRungLegData()) {
+        <app-rung-generator
+            [showRung]="isPlaying() || isCompleted()"
+            [legs]="getLegs()!"
+            [rungs]="getRungNodes()!"
+            (onCompleted)="completed()"
+        ></app-rung-generator>
+    }
+
+    @if (isInitialized() && isEmpty()) {
+        <div class="flex h-full w-full flex-col items-center justify-center">
+            <span class="mr-2">This game is no longer available.</span>
+
+            <ng-template [ngIf]="hasAccountId()">
+                <a routerLink="/play/list" class="text-blue-600 hover:underline"> Go back </a>
+            </ng-template>
+        </div>
+    }
+
+    @if (isInitialized() && isUnvailable()) {
+        <div class="flex h-full w-full flex-col items-center justify-center">
+            <span>Failed to generate data. Please try again later.</span>
+        </div>
+    }
+</div>
+
+<ng-template #gameResultContent let-modal>
+    <div class="flex items-center justify-between border-b border-gray-200 px-4 py-3">
+        <h4 class="text-lg font-semibold text-gray-800" id="modal-basic-title">Game Results!</h4>
+
+        <fa-icon
+            (click)="modal.dismiss('Cross click')"
+            [icon]="closeIcon"
+            class="cursor-pointer text-gray-500 transition-colors hover:text-gray-800"
+        />
+    </div>
+
+    <div class="p-2 pt-0">
+        <ul class="divide-y divide-gray-200">
+            @for (leg of getLegs(); track leg.id) {
+                <li class="result-list flex items-center justify-between py-3 font-bold">
+                    <span [ngStyle]="{ color: leg?.color }" class="flex-1 text-center">
+                        {{ leg?.name || "N/A" }}
+                    </span>
+
+                    <span>
+                        <i [ngStyle]="{ color: leg?.color }" class="fas fa-arrow-right"></i>
+                    </span>
+
+                    <span [ngStyle]="{ color: leg?.color }" class="flex-1 text-center">
+                        <app-ideogram-display
+                            [ideogramId]="leg?.finalIdeogramId!"
+                        ></app-ideogram-display>
+
+                        {{ leg?.finalBet || "N/A" }}
+                    </span>
+                </li>
+            }
+        </ul>
+    </div>
+
+    <div class="flex justify-end border-t border-gray-200 px-4 py-3">
+        <button
+            class="rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-800 shadow-sm transition-colors hover:bg-gray-50 dark:border-gray-600 dark:bg-white dark:text-gray-800 dark:hover:bg-gray-100"
+            (click)="modal.close()"
+        >
+            Close
+        </button>
+    </div>
+</ng-template>
+
+<ng-template #playMenuContent>
+    <div class="play-menu-content">
+        <span (click)="onPlay()" class="play-button mx-1 rounded-full p-2">
+            <fa-icon [icon]="playIcon"></fa-icon>
+        </span>
+
+        <ng-template [ngIf]="!isStarted()">
+            <span
+                routerLink="/setup/edit/{{ getHashKey() }}"
+                class="result-button mx-1 rounded-full p-2"
+            >
+                <fa-icon [icon]="editIcon" />
+            </span>
+        </ng-template>
+
+        <ng-template [ngIf]="isCompleted()">
+            <span (click)="openResult()" class="result-button mx-1 rounded-full p-2">
+                <fa-icon [icon]="resultIcon" />
+            </span>
+        </ng-template>
+    </div>
+</ng-template>

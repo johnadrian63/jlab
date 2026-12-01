@@ -1,0 +1,25 @@
+<button
+    type="button"
+    [matMenuTriggerFor]="ideogramMenu"
+    class="inline-flex min-w-28 items-center justify-center gap-2 rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-800 shadow-sm transition-colors hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:border-gray-600 dark:bg-white dark:text-gray-800 dark:hover:bg-gray-100"
+>
+    @if (!getCurrentIdeogram()) {
+        <span>Select Emoji</span>
+    }
+
+    @if (getCurrentIdeogram()) {
+        <span class="text-lg">{{ getCurrentIdeogram()?.character }}</span>
+    }
+</button>
+
+<mat-menu #ideogramMenu="matMenu" class="max-h-60">
+    <button mat-menu-item (click)="select(undefined)" class="text-center">No Emoji</button>
+
+    @for (ideogram of getList(); track ideogram.ideogramId) {
+        @if (ideogramId != ideogram.ideogramId) {
+            <button mat-menu-item (click)="select(ideogram)" class="text-center">
+                <span class="text-lg">{{ ideogram?.character }}</span>
+            </button>
+        }
+    }
+</mat-menu>
