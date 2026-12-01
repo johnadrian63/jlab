@@ -2,6 +2,7 @@ import { has, size, get } from "lodash-es";
 import { Component, Input, OnInit, OnChanges, SimpleChanges, EventEmitter, Output, inject } from "@angular/core";
 import { takeUntil } from "rxjs/operators";
 import { NgClass, NgStyle } from "@angular/common";
+import { MatTooltipModule } from "@angular/material/tooltip";
 import { NgbTooltipModule } from "@ng-bootstrap/ng-bootstrap";
 
 import { Leg } from "./rung-util";
@@ -20,9 +21,10 @@ import { IdeogramDisplayComponent } from "../ideogram-picker/ideogram-display/id
         NgStyle,
         NgClass,
         NgbTooltipModule,
+        MatTooltipModule,
         RungCellComponent,
         IdeogramDisplayComponent
-    ],
+    ]
 })
 export class RungGeneratorComponent extends SubscriptionAbstract implements OnInit, OnChanges {
     @Input() legs: Leg[] = [];

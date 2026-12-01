@@ -1,8 +1,8 @@
 import { isUndefined } from "lodash-es";
-import { Component, ViewChild, OnInit, OnDestroy, Input, Output, EventEmitter } from "@angular/core";
+import { Component, OnInit, OnDestroy, Input, Output, EventEmitter, signal } from "@angular/core";
 import { NgClass } from "@angular/common";
-import { NgbPopover } from "@ng-bootstrap/ng-bootstrap";
 import { FaIconComponent } from "@fortawesome/angular-fontawesome";
+import { MatTooltip, MatTooltipModule } from "@angular/material/tooltip";
 import { faDice, faCircleArrowRight, faCircleArrowLeft } from "@fortawesome/free-solid-svg-icons";
 
 import { Rung } from "../../model/types/rung";
@@ -20,8 +20,8 @@ import { GameSetupPreviewDetailsComponent } from "./game-setup-preview-details/g
     styleUrls: ["./game-setup.component.scss"],
     imports: [
         NgClass,
-        NgbPopover,
         FaIconComponent,
+        MatTooltipModule,
         GameSetupDebugComponent,
         GameSetupLegComponent,
         GameSetupBetComponent,
@@ -30,11 +30,6 @@ import { GameSetupPreviewDetailsComponent } from "./game-setup-preview-details/g
     ],
 })
 export class GameSetupComponent implements OnInit, OnDestroy {
-    @ViewChild("proceedConfirmPopover", { static: false })
-    proceedConfirmPopover!: NgbPopover;
-
-    @ViewChild("saveConfirmPopover", { static: false })
-    saveConfirmPopover!: NgbPopover;
     @Input() accountId!: number;
     @Input() hashKey!: string;
     @Output() onSaved: EventEmitter<Rung> = new EventEmitter<Rung>();
@@ -42,6 +37,7 @@ export class GameSetupComponent implements OnInit, OnDestroy {
     public readonly randomizeIcon = faDice;
     public readonly nextIcon = faCircleArrowRight;
     public readonly backIcon = faCircleArrowLeft;
+    public readonly randomizeTooltipDisabled = signal<boolean>(true);
 
     constructor(
         private gameSetupStateService: GameSetupStateService,
@@ -90,25 +86,36 @@ export class GameSetupComponent implements OnInit, OnDestroy {
         return !this.isValidLegs() || !this.isValidBets();
     }
 
-    goNext(): void {
+    goNext(tooltip: MatTooltip): void {
         const currentStep = this.gameSetupStateService.getCurrentStep();
+
+        this.randomizeTooltipDisabled.set(true);
+
         if (
             this.isStepGenerateRungs() &&
             (!this.gameSetupService.hasRungs() ||
                 this.gameSetupService.isLegModified())
         ) {
-            this.proceedConfirmPopover.open();
+
+            this.randomizeTooltipDisabled.set(false);
+
+            setTimeout(() => {
+                tooltip.show();
+            });
+
             return;
         }
 
         if (currentStep >= GameSetupStateService.STEP_PREVIEW_DETAILS) {
             return;
         }
+
         this.gameSetupStateService.goNextStep(currentStep + 1);
     }
 
     goBack(): void {
         const currentStep = this.gameSetupStateService.getCurrentStep();
+
         if (currentStep <= GameSetupStateService.STEP_LEG) {
             return;
         }
@@ -126,6 +133,7 @@ export class GameSetupComponent implements OnInit, OnDestroy {
     randomize(): void {
         this.gameSetupService.draw();
         this.gameSetupService.randomizeLegs();
+        this.randomizeTooltipDisabled.set(true);
     }
 
     isDebugMode(): boolean {
@@ -148,39 +156,9 @@ export class GameSetupComponent implements OnInit, OnDestroy {
         return !isUndefined(this.hashKey);
     }
 
-    closeSavePopover(): void {
-        const popover = this.saveConfirmPopover;
-        if (!popover) {
-            return;
-        }
-        popover.close();
-    }
-
-    openSavePopover(): void {
-        const popover = this.saveConfirmPopover;
-
-        if (!popover) {
-            return;
-        }
-
-        popover.open();
-    }
-
-    hasDescription(): boolean {
-        return this.gameSetupService.hasDescription();
-    }
-
     save(): void {
-        this.closeSavePopover();
-
         if (!this.hasAccountId()) {
             this.onSaved.emit(undefined);
-
-            return;
-        }
-
-        if (!this.hasDescription()) {
-            this.openSavePopover();
 
             return;
         }

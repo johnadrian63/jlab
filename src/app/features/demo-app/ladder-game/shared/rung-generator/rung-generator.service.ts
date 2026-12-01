@@ -27,6 +27,7 @@ export class RungGeneratorService {
         return of(generateRungs(totalPlayers, totalRows)).pipe(
             map((list) => {
                 this.currentList = list;
+
                 return list;
             })
         );

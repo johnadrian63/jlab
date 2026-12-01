@@ -1,8 +1,10 @@
-import { Component, ViewChild, OnInit, inject } from "@angular/core";
+import { Component, ViewChild, OnInit, inject, TemplateRef } from "@angular/core";
+import { MatDialog, MatDialogModule } from "@angular/material/dialog";
 import { ActivatedRoute, Router } from "@angular/router";
-import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
 import { fromEvent } from "rxjs";
 import { takeUntil } from "rxjs/operators";
+import { faXmark } from "@fortawesome/free-solid-svg-icons";
+import { FaIconComponent } from "@fortawesome/angular-fontawesome";
 
 import { Leg } from "../shared/rung-generator/rung-util";
 import { SubscriptionAbstract } from "../core/subscription-abstract";
@@ -15,24 +17,23 @@ import { RungViewerAppComponent } from "../shared/rung-viewer-app/rung-viewer-ap
     selector: "app-demo-ladder-game-play",
     templateUrl: "./demo.ladder.game.play.html",
     styleUrl: "./demo.ladder.game.play.css",
+    imports: [RungViewerAppComponent, MatDialogModule, FaIconComponent],
     providers: [RungViewerAppService],
-    imports: [RungViewerAppComponent]
 })
 export class DemoLadderGamePlay extends SubscriptionAbstract implements OnInit {
-    @ViewChild("confirmExitContent", { static: false }) public confirmExitContent!: NgbModal;
-
-    played: boolean = false;
+    @ViewChild('confirmExitContent') private confirmExitContent!: TemplateRef<unknown>;
 
     private readonly gameSetupService: GameSetupService = inject(GameSetupService);
     private readonly rungViewerAppService: RungViewerAppService = inject(RungViewerAppService);
-    private readonly modalService: NgbModal = inject(NgbModal);
+    public readonly closeIcon = faXmark;
     private readonly router: Router = inject(Router);
     private readonly activatedRoute: ActivatedRoute = inject(ActivatedRoute);
+    private readonly dialog = inject(MatDialog);
 
     ngOnInit(): void {
         if (!this.hasRungs()) {
             this.router.navigate(["setup"], {
-                relativeTo: this.activatedRoute.parent,
+                relativeTo: this.activatedRoute.parent
             });
 
             return;
@@ -83,9 +84,8 @@ export class DemoLadderGamePlay extends SubscriptionAbstract implements OnInit {
 
         if (this.isPlaying()) {
             history.pushState(null, "", location.href);
-            this.modalService.open(this.confirmExitContent, {
-                centered: true,
-            });
+
+            this.confirmExit();
 
             return;
         }
@@ -102,6 +102,14 @@ export class DemoLadderGamePlay extends SubscriptionAbstract implements OnInit {
 
         this.router.navigate(["setup"], {
             relativeTo: this.activatedRoute.parent,
+        });
+    }
+
+    private confirmExit(): void {
+        this.dialog.open(this.confirmExitContent, {
+            width: '400px',
+            maxWidth: '95vw',
+            autoFocus: false,
         });
     }
 }

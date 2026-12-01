@@ -51,6 +51,10 @@ export class RungCellAdapter implements IRungCell {
         return this.rightBottomCounterSignal();
     }
 
+    public get disabled(): boolean {
+        return this.disabledSignal();
+    }
+
     public set left(value: number) {
         this.leftSignal.set(value);
     }
@@ -99,16 +103,20 @@ export class RungCellAdapter implements IRungCell {
         this.rightBottomCounterSignal.set(value);
     }
 
+    public set disabled(value: boolean) {
+        this.disabledSignal.set(value);
+    }
+
     public mode: number;
     public column: number;
     public row: number;
-    public disabled: boolean;
+
+    private readonly disabledSignal = signal<boolean>(false);
 
     private readonly leftSignal = signal<number>(0);
     private readonly rightSignal = signal<number>(0);
     private readonly leftBottomSignal = signal<number>(0);
     private readonly rightBottomSignal = signal<number>(0);
-
 
     private readonly borderColorLeftSignal = signal<string | undefined>(undefined);
     private readonly borderColorRightSignal = signal<string | undefined>(undefined);
@@ -124,7 +132,8 @@ export class RungCellAdapter implements IRungCell {
         this.mode = cell.mode!;
         this.column = cell.column!;
         this.row = cell.row!;
-        this.disabled = cell.disabled!;
+
+        this.disabledSignal.set(cell.disabled!);
 
         this.leftSignal.set(cell.left!);
         this.rightSignal.set(cell.right!);
@@ -146,12 +155,17 @@ export class RungCellAdapter implements IRungCell {
 }
 
 export class RungContainerAdapter implements IRungContainer {
+
     public get disabled(): boolean {
         return this.disabledSignal();
     }
 
     public get list(): RungCellAdapter[] {
         return this.listSignal();
+    }
+
+    public set disabled(value: boolean) {
+        this.disabledSignal.set(value);
     }
 
     private readonly disabledSignal = signal<boolean>(false);

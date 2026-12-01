@@ -10,6 +10,9 @@
             <button
                 type="button"
                 (click)="randomize()"
+                #randomizeTooltip="matTooltip"
+                [matTooltipDisabled]="randomizeTooltipDisabled()"
+                [matTooltip]="'Please click the Randomize button to proceed'"
                 class="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 px-3 py-2 cursor-pointer text-sm font-semibold shadow-sm transition-all duration-200 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
             >
                 <fa-icon [icon]="randomizeIcon"></fa-icon>
@@ -48,13 +51,9 @@
 
                 @if (getCurrentStep() <= 2) {
                     <button
-                        (click)="goNext()"
+                        (click)="goNext(randomizeTooltip)"
                         type="button"
                         class="cursor-pointer inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 px-6 py-2.5 text-sm font-semibold shadow-sm transition-all duration-200 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 disabled:cursor-not-allowed disabled:border-gray-200 disabled:bg-gray-100 disabled:text-gray-400 disabled:shadow-none"
-                        triggers="manual"
-                        #proceedConfirmPopover="ngbPopover"
-                        [ngbPopover]="proceedConfirmPopupContent"
-                        container="body"
                         [disabled]="getTotalLegs() < 2"
                     >
                         <span>Next</span>
@@ -67,10 +66,6 @@
                         (click)="save()"
                         type="button"
                         class="cursor-pointer inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 px-6 py-2.5 text-sm font-semibold shadow-sm transition-all duration-200 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 disabled:cursor-not-allowed disabled:border-gray-200 disabled:bg-gray-100 disabled:text-gray-400 disabled:shadow-none"
-                        triggers="manual"
-                        placement="top-left"
-                        #saveConfirmPopover="ngbPopover"
-                        [ngbPopover]="proceedConfirmPopupContent"
                         [disabled]="isLoading()"
                     >
                         @if (!isLoading()) {
@@ -89,13 +84,3 @@
         }
     </div>
 </div>
-
-<ng-template #proceedConfirmPopupContent>
-    @if (isStepGenerateRungs()) {
-        <span>Please click the "Randomize" button to proceed</span>
-    }
-
-    @if (isStepPreviewDetails()) {
-        <span>Please enter description</span>
-    }
-</ng-template>
