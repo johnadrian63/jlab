@@ -1,4 +1,4 @@
-<div class="h-100 d-flex justify-content-centerr align-items-center demo-start">
+<div class="demo-start flex h-full items-center justify-center">
     <app-rung-viewer-app
         [legs]="getLegs()"
         [rungs]="getRungContainers()"
@@ -7,15 +7,32 @@
 </div>
 
 <ng-template #confirmExitContent let-modal>
-    <div class="modal-header">
-        <h4 class="modal-title" id="modal-basic-title">Are you sure?</h4>
-        <i (click)="modal.dismiss('Cross click')" class="fas fa-times"></i>
+    <div class="flex items-center justify-between border-b border-gray-200 px-4 py-3">
+        <h4 class="text-lg font-semibold" id="modal-basic-title">Are you sure?</h4>
+
+        <i
+            (click)="modal.dismiss('Cross click')"
+            class="fas fa-times cursor-pointer transition-colors"
+        ></i>
     </div>
-    <div class="modal-bodypt-0 p-2">
+
+    <div class="p-2 pt-0">
         <div class="mb-2 py-2 text-center">Are you sure you want to exit the game?</div>
     </div>
-    <div class="modal-footer">
-        <button (click)="exit(); modal.dismiss()" class="btn border px-3 mx-1">Ok</button>
-        <button (click)="modal.dismiss()" class="btn border mx-1">Cancel</button>
+
+    <div class="flex justify-end border-t border-gray-200 px-4 py-3">
+        <button
+            (click)="exit(); modal.dismiss()"
+            class="mx-1 rounded-md border border-gray-300 px-3 py-2 text-sm font-medium shadow-sm transition-colors"
+        >
+            Ok
+        </button>
+
+        <button
+            (click)="modal.dismiss()"
+            class="mx-1 rounded-md border border-gray-300 px-3 py-2 text-sm font-medium shadow-sm transition-colors"
+        >
+            Cancel
+        </button>
     </div>
 </ng-template>

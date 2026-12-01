@@ -1,5 +1,5 @@
 import { get, size, remove, last, cloneDeep, has, isUndefined, trim, filter, pick, map, chain, assign } from "lodash-es";
-import { Injectable } from "@angular/core";
+import { Injectable, signal } from "@angular/core";
 import { HttpErrorResponse } from "@angular/common/http";
 import { Observable, of, throwError } from "rxjs";
 
@@ -7,6 +7,7 @@ import { Rung } from "../../model/types/rung";
 import { Leg, RungContainer } from "../../shared/rung-generator/rung-util";
 import { RungGeneratorService } from "../rung-generator/rung-generator.service";
 import { HttpErrorResponseState } from "../../core/handler/http-error-response-state";
+import { RungContainerAdapter } from "./rung.cell.adapter";
 
 @Injectable()
 export class GameSetupService {
@@ -16,7 +17,7 @@ export class GameSetupService {
     private legs: Leg[] = [];
     private originalLegs: Leg[] = [];
     private rung!: Rung | undefined;
-    private rungNodes: RungContainer[] = [];
+    private rungNodesSignal = signal<RungContainerAdapter[]>([]);
     private error!: HttpErrorResponseState | undefined;
     private description: string = "";
 
@@ -27,7 +28,7 @@ export class GameSetupService {
     reset(): void {
         this.legs = [];
         this.rung = undefined;
-        this.rungNodes = [];
+        this.rungNodesSignal.set([]);
         this.description = "";
     }
 
@@ -114,18 +115,14 @@ export class GameSetupService {
         this.debug = debug;
     }
 
-    getGeneratedRungs(): RungContainer[] {
-        return this.rungNodes;
+    getGeneratedRungs(): RungContainerAdapter[] {
+        return this.rungNodesSignal();
     }
 
     limitRungs(rungs: RungContainer[], limit: number): RungContainer[] {
         return rungs?.map((rung) => {
             return { ...rung, list: rung?.list?.slice(0, limit) };
         });
-    }
-
-    setRungNodes(rungNodes: RungContainer[]): void {
-        this.rungNodes = rungNodes;
     }
 
     setRung(rung: Rung): void {
@@ -175,8 +172,14 @@ export class GameSetupService {
 
         this.rungGeneratorService
             .draw(this.getLegs(), TOTAL_ROWS)
-            .subscribe((rungNodes) => {
-                this.rungNodes = rungNodes;
+            .subscribe((rungNodes: RungContainer[]) => {
+                const adapters: RungContainerAdapter[] = [];
+
+                for (let node of rungNodes) {
+                    adapters.push(new RungContainerAdapter(node));
+                }
+
+                this.rungNodesSignal.set(adapters);
             });
     }
 

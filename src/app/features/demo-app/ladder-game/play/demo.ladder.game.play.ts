@@ -4,9 +4,10 @@ import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
 import { fromEvent } from "rxjs";
 import { takeUntil } from "rxjs/operators";
 
+import { Leg } from "../shared/rung-generator/rung-util";
 import { SubscriptionAbstract } from "../core/subscription-abstract";
-import { Leg, RungContainer } from "../shared/rung-generator/rung-util";
 import { GameSetupService } from "../shared/game-setup/game-setup.service";
+import { RungContainerAdapter } from "../shared/game-setup/rung.cell.adapter";
 import { RungViewerAppService } from "../shared/rung-viewer-app/rung-viewer-app.service";
 import { RungViewerAppComponent } from "../shared/rung-viewer-app/rung-viewer-app.component";
 
@@ -62,7 +63,7 @@ export class DemoLadderGamePlay extends SubscriptionAbstract implements OnInit {
         return this.gameSetupService.hasRungs();
     }
 
-    getRungContainers(): RungContainer[] {
+    getRungContainers(): RungContainerAdapter[] {
         return this.gameSetupService.getGeneratedRungs();
     }
 

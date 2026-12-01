@@ -1,15 +1,15 @@
-// import "../../../assets/scss/global/rung-viewer-app.scss";
 import { isUndefined } from "lodash-es";
-import { Component, ViewChild, Input, OnInit, OnDestroy, Output, EventEmitter, inject, } from "@angular/core";
+import { Component, ViewChild, Input, OnInit, OnDestroy, Output, EventEmitter, inject, TemplateRef, } from "@angular/core";
 import { finalize } from "rxjs/operators";
 import { NgStyle } from "@angular/common";
 import { RouterModule } from "@angular/router";
-import { NgbModal, } from "@ng-bootstrap/ng-bootstrap";
 import { FaIconComponent } from "@fortawesome/angular-fontawesome";
-import { faPlayCircle, faArrowAltCircleLeft, faXmark, faTable, faPenToSquare } from "@fortawesome/free-solid-svg-icons";
+import { MatDialog, MatDialogModule } from "@angular/material/dialog";
+import { faPlayCircle, faArrowAltCircleLeft, faXmark, faTable, faPenToSquare, faRightLong } from "@fortawesome/free-solid-svg-icons";
 
 import { Rung, RungLegData } from "../../model/types/rung";
 import { RungViewerAppService } from "./rung-viewer-app.service";
+import { RungContainerAdapter } from "../game-setup/rung.cell.adapter";
 import { Leg, RungContainer } from "../../shared/rung-generator/rung-util";
 import { RungGeneratorService } from "./../rung-generator/rung-generator.service";
 import { RungGeneratorComponent } from "../rung-generator/rung-generator.component";
@@ -25,15 +25,16 @@ import { IdeogramDisplayComponent } from "../ideogram-picker/ideogram-display/id
         FaIconComponent,
         RungGeneratorComponent,
         IdeogramDisplayComponent,
+        MatDialogModule
     ],
 })
 export class RungViewerAppComponent implements OnInit, OnDestroy {
-    @ViewChild("gameResultContent", { static: false }) public gameResultContent!: NgbModal;
+    @ViewChild("gameResultContent") private gameResultContent!: TemplateRef<unknown>;
     @Input() rungId!: number;
     @Input() hashKey!: string;
     @Input() accountId!: number;
     @Input() legs: Leg[] = [];
-    @Input() rungs!: RungContainer[];
+    @Input() rungs!: RungContainerAdapter[];
     @Output() onBack = new EventEmitter();
     @Output() onCompleted: EventEmitter<undefined> = new EventEmitter<undefined>();
 
@@ -42,12 +43,12 @@ export class RungViewerAppComponent implements OnInit, OnDestroy {
     public readonly closeIcon = faXmark;
     public readonly resultIcon = faTable;
     public readonly editIcon = faPenToSquare;
-
+    public readonly arrowRightIcon = faRightLong;
+    private readonly dialog = inject(MatDialog);
     private showRung: boolean = true;
     private initialized: boolean = false;
     private readonly rungViewerAppService: RungViewerAppService = inject(RungViewerAppService);
     private readonly rungGeneratorService: RungGeneratorService = inject(RungGeneratorService);
-    private readonly modalService: NgbModal = inject(NgbModal);
 
     ngOnInit() {
         this.initialize();
@@ -157,8 +158,10 @@ export class RungViewerAppComponent implements OnInit, OnDestroy {
     }
 
     openResult(): void {
-        this.modalService.open(this.gameResultContent, {
-            centered: true,
+        this.dialog.open(this.gameResultContent, {
+            width: '500px',
+            maxWidth: '95vw',
+            autoFocus: false,
         });
     }
 
@@ -166,6 +169,7 @@ export class RungViewerAppComponent implements OnInit, OnDestroy {
         this.onCompleted.emit();
         this.rungViewerAppService.setPlaying(false);
         this.rungViewerAppService.setCompleted(true);
+
         if (this.hasAvailableLegs()) {
             this.openResult();
         }

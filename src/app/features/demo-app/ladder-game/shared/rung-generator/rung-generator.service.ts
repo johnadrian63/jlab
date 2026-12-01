@@ -32,10 +32,7 @@ export class RungGeneratorService {
         );
     }
 
-    draw(
-        legs: Leg[],
-        rows: number = RungGeneratorService.TOTAL_ROWS
-    ): Observable<RungContainer[]> {
+    draw(legs: Leg[], rows: number = RungGeneratorService.TOTAL_ROWS): Observable<RungContainer[]> {
         const totalLegs = size(legs);
         return this.generateRungs(totalLegs, rows);
     }

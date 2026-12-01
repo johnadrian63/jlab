@@ -2,9 +2,7 @@
     @let i = $index;
 
     <div class="mb-2 flex w-full">
-        <span
-            class="inline-flex items-center border border-r-0 border-gray-300 bg-gray-100 px-3 text-sm text-gray-700"
-        >
+        <span class="inline-flex items-center border border-r-0 border-gray-300 px-3 text-sm">
             Leg {{ i + 1 }}
         </span>
 
@@ -67,7 +65,7 @@
             ngbTooltip="Add Player"
             (click)="addLeg()"
         >
-            <fa-icon [icon]="removeIcon"></fa-icon>
+            <fa-icon [icon]="addIcon"></fa-icon>
         </button>
     </div>
 </form>

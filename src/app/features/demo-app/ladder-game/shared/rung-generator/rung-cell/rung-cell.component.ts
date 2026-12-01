@@ -1,20 +1,20 @@
 import { get } from "lodash-es";
-import { Component, Input } from "@angular/core";
+import { Component, input, Input } from "@angular/core";
 
 import { MODE_ON, RungCell } from "../rung-util";
 
 @Component({
     selector: "app-rung-cell",
     templateUrl: "./rung-cell.component.html",
-    styleUrl: "./rung-cell.component.css"
+    styleUrl: "./rung-cell.component.css",
 })
 export class RungCellComponent {
-    @Input() cell!: RungCell;
+    public readonly cell = input.required<RungCell>();
     @Input() showLabel: boolean = false;
     @Input() showRung: boolean = true;
 
     getCell(): RungCell {
-        return this.cell;
+        return this.cell();
     }
 
     isOn(): boolean {
@@ -30,11 +30,11 @@ export class RungCellComponent {
     }
 
     getLeftWidth(): string {
-        return this.cell.left + "%";
+        return this.cell().left + "%";
     }
 
     getRightWidth(): string {
-        return this.cell.right + "%";
+        return this.cell().right + "%";
     }
 
     borderRightColor(): string | undefined {
@@ -62,19 +62,19 @@ export class RungCellComponent {
     }
 
     getLeftHeight(): string {
-        return this.cell.leftBottom + "%";
+        return this.cell().leftBottom + "%";
     }
 
     getRightHeight(): string {
-        return this.cell.rightBottom + "%";
+        return this.cell().rightBottom + "%";
     }
 
     showLeft(): boolean {
-        return this.cell.leftBottom! > 0;
+        return this.cell().leftBottom! > 0;
     }
 
     showRight(): boolean {
-        return this.cell.rightBottom! > 0;
+        return this.cell().rightBottom! > 0;
     }
 
     isShowLabel(): boolean {

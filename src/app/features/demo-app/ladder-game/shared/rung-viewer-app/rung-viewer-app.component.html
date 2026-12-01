@@ -17,7 +17,7 @@
     @if (isCompleted() && hasAvailableLegs()) {
         <button
             (click)="openResult()"
-            class="mr-2 rounded-md border border-gray-300 bg-white px-3 py-1 text-sm font-medium text-gray-800 shadow-sm transition-colors hover:bg-gray-50 dark:border-gray-600 dark:bg-white dark:text-gray-800 dark:hover:bg-gray-100"
+            class="mr-2 rounded-md border cursor-pointer border-gray-300 px-3 py-1 text-sm font-medium shadow-sm transition-colors"
         >
             Result
         </button>
@@ -39,7 +39,7 @@
             <span class="mr-2">This game is no longer available.</span>
 
             <ng-template [ngIf]="hasAccountId()">
-                <a routerLink="/play/list" class="text-blue-600 hover:underline"> Go back </a>
+                <a routerLink="/play/list" class="text-blue-600 hover:underline">Go back</a>
             </ng-template>
         </div>
     }
@@ -51,18 +51,15 @@
     }
 </div>
 
-<ng-template #gameResultContent let-modal>
-    <div class="flex items-center justify-between border-b border-gray-200 px-4 py-3">
-        <h4 class="text-lg font-semibold text-gray-800" id="modal-basic-title">Game Results!</h4>
+<ng-template #gameResultContent>
+    <h2
+        mat-dialog-title
+        class="flex items-center justify-between border-b border-gray-200 px-4 py-3 text-lg font-semibold"
+    >
+        <span>Game Results</span>
+    </h2>
 
-        <fa-icon
-            (click)="modal.dismiss('Cross click')"
-            [icon]="closeIcon"
-            class="cursor-pointer text-gray-500 transition-colors hover:text-gray-800"
-        />
-    </div>
-
-    <div class="p-2 pt-0">
+    <mat-dialog-content class="!px-2 !py-0">
         <ul class="divide-y divide-gray-200">
             @for (leg of getLegs(); track leg.id) {
                 <li class="result-list flex items-center justify-between py-3 font-bold">
@@ -71,7 +68,10 @@
                     </span>
 
                     <span>
-                        <i [ngStyle]="{ color: leg?.color }" class="fas fa-arrow-right"></i>
+                        <fa-icon
+                            [icon]="arrowRightIcon"
+                            [ngStyle]="{ color: leg?.color }"
+                        ></fa-icon>
                     </span>
 
                     <span [ngStyle]="{ color: leg?.color }" class="flex-1 text-center">
@@ -84,37 +84,9 @@
                 </li>
             }
         </ul>
-    </div>
+    </mat-dialog-content>
 
-    <div class="flex justify-end border-t border-gray-200 px-4 py-3">
-        <button
-            class="rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-800 shadow-sm transition-colors hover:bg-gray-50 dark:border-gray-600 dark:bg-white dark:text-gray-800 dark:hover:bg-gray-100"
-            (click)="modal.close()"
-        >
-            Close
-        </button>
-    </div>
-</ng-template>
-
-<ng-template #playMenuContent>
-    <div class="play-menu-content">
-        <span (click)="onPlay()" class="play-button mx-1 rounded-full p-2">
-            <fa-icon [icon]="playIcon"></fa-icon>
-        </span>
-
-        <ng-template [ngIf]="!isStarted()">
-            <span
-                routerLink="/setup/edit/{{ getHashKey() }}"
-                class="result-button mx-1 rounded-full p-2"
-            >
-                <fa-icon [icon]="editIcon" />
-            </span>
-        </ng-template>
-
-        <ng-template [ngIf]="isCompleted()">
-            <span (click)="openResult()" class="result-button mx-1 rounded-full p-2">
-                <fa-icon [icon]="resultIcon" />
-            </span>
-        </ng-template>
-    </div>
+    <mat-dialog-actions align="end" class="!border-t !border-gray-200 !px-4 !py-3">
+        <button class="cursor-pointer" mat-button mat-dialog-close>Close</button>
+    </mat-dialog-actions>
 </ng-template>

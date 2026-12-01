@@ -1,14 +1,14 @@
 <button
     type="button"
     [matMenuTriggerFor]="ideogramMenu"
-    class="inline-flex min-w-28 items-center justify-center gap-2 rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-800 shadow-sm transition-colors hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:border-gray-600 dark:bg-white dark:text-gray-800 dark:hover:bg-gray-100"
+    class="inline-flex min-w-28 h-full items-center justify-center gap-2 border border-gray-300 px-3 py-1.5 cursor-pointer text-sm font-medium shadow-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
 >
     @if (!getCurrentIdeogram()) {
         <span>Select Emoji</span>
     }
 
     @if (getCurrentIdeogram()) {
-        <span class="text-lg">{{ getCurrentIdeogram()?.character }}</span>
+        <span class="text-sm">{{ getCurrentIdeogram()?.character }}</span>
     }
 </button>
 

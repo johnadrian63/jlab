@@ -3,10 +3,7 @@ import { map, range, reduce, random } from "lodash-es";
 export const MODE_OFF = 0;
 export const MODE_ON = 1;
 
-export const generateRungs = (
-    totalPlayer: number,
-    totalRows: number
-): RungContainer[] => {
+export const generateRungs = (totalPlayer: number, totalRows: number): RungContainer[] => {
     const columnRange = range(0, totalPlayer - 1);
     const RUNG_THRESHOLD = 3;
     const FIRST_ROW = 0;
@@ -18,6 +15,7 @@ export const generateRungs = (
         return rung;
     });
     const disableRungContainer = new RungContainer();
+
     disableRungContainer.disabled = true;
     disableRungContainer.list = nullRungs;
 
@@ -41,8 +39,10 @@ export const generateRungs = (
 
                 if (totalRows - 1 === rowKey) {
                     rungCell.mode = MODE_OFF;
+
                     return rungCell;
                 }
+
                 if (mode === MODE_OFF) {
                     offStateCounter += 1;
                 }
@@ -54,16 +54,19 @@ export const generateRungs = (
                 if (onStateCounter === RUNG_THRESHOLD) {
                     onStateCounter = COUNTER_RESET_VALUE;
                     rungCell.mode = MODE_OFF;
+
                     return rungCell;
                 }
 
                 if (colKey === FIRST_ROW) {
                     rungCell.mode = mode;
+
                     return rungCell;
                 }
 
                 if (acc[colKey - 1].list![rowKey].mode === MODE_ON) {
                     rungCell.mode = MODE_OFF;
+
                     return rungCell;
                 }
 
@@ -73,19 +76,23 @@ export const generateRungs = (
 
                     return rungCell;
                 }
+
                 rungCell.mode = mode;
 
                 return rungCell;
             });
 
             rungContainer.list = rungs;
+
             acc.push(rungContainer);
+
             return acc;
         },
         []
     );
 
     rungList.push(disableRungContainer);
+
     return rungList;
 };
 
@@ -95,12 +102,36 @@ export const getRandomMode = (): number => {
     return random(MIN_RANGE, MAX_RANGE);
 };
 
-export class RungContainer {
+export interface IRungContainer {
+    disabled?: boolean;
+    list?: IRungCell[];
+}
+
+export class RungContainer implements IRungContainer {
     disabled?: boolean = false;
     list?: RungCell[];
 }
 
-export class RungCell {
+export interface IRungCell {
+    mode?: number;
+    left?: number;
+    right?: number;
+    leftBottom?: number;
+    rightBottom?: number;
+    column?: number;
+    row?: number;
+    disabled?: boolean;
+    borderColorLeft?: string;
+    borderColorRight?: string;
+    borderColorRightBottom?: string;
+    borderColorLeftBottom?: string;
+    leftCounter?: number;
+    rightCounter?: number;
+    leftBottomCounter?: number;
+    rightBottomCounter?: number;
+}
+
+export class RungCell implements IRungCell {
     mode?: number = 0;
     left?: number = 0;
     right?: number = 0;

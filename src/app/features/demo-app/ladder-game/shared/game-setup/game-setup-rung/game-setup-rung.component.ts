@@ -19,6 +19,7 @@ export class GameSetupRungComponent {
 
     getRungs(): RungContainer[] | undefined {
         const DISPLAY_LIMIT = 10;
+
         return this.gameSetupService.limitRungs(
             this.gameSetupService.getGeneratedRungs(),
             DISPLAY_LIMIT

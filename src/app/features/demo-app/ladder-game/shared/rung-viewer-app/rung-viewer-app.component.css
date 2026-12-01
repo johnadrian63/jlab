@@ -20,10 +20,6 @@
         }
     }
 
-    .play-wrapper {
-        /* @include elem-box-shadow(); */
-    }
-
     .go-back-button {
         @apply cursor-pointer;
         display: flex;
@@ -36,20 +32,12 @@
 
     &.menu-prominent {
         z-index: 99999;
-
-        .go-back-button {
-            color: #fff;
-        }
     }
 }
 
 .play-note {
     border: dashed 1px #ddd;
     font-size: 0.8em;
-}
-
-.btn-play {
-    color: #505763;
 }
 
 .play-overlay {
@@ -62,7 +50,6 @@
 
     .btn-play {
         font-size: 6em;
-        color: #fff;
         position: absolute;
         z-index: 8;
         cursor: pointer;

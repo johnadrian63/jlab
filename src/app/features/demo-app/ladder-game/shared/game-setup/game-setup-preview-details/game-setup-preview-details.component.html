@@ -1,75 +1,62 @@
-<div>
-    @if (hasAccountId()) {
-        <div class="mb-3">
-            <input
-                type="text"
-                class="input-default w-full rounded-none border border-gray-300 bg-white px-3 py-2 text-sm text-gray-800 outline-none transition-colors placeholder:text-gray-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 dark:border-gray-600 dark:bg-white dark:text-gray-800"
-                [(ngModel)]="description"
-                (keyup)="onKeyUp()"
-                [value]="getDescription()"
-                placeholder="Enter Description"
-            />
-        </div>
-    }
-
-    <div class="panel-wrap">
-        <div class="mx-1 mb-2 rounded-none border-0 bg-white shadow-sm dark:bg-white">
-            <div class="rounded-none bg-white px-2 py-1 dark:bg-white">
-                <span class="font-bold text-gray-800">
-                    <i class="fas fa-table mr-2"></i>
-                    <span>Legs</span>
-                </span>
-            </div>
-
-            <div class="rounded-none p-3">
-                <div class="flex flex-col">
-                    @for (leg of getList(); track leg.id) {
-                        @let i = $index;
-
-                        <div
-                            class="flex w-full justify-between border border-x-0 border-b-0 border-gray-200"
-                            [class.border-t-0]="i == 0"
-                        >
-                            <div>
-                                <i
-                                    class="fas fa-grip-lines-vertical mr-2 font-bold"
-                                    [style.color]="leg?.color"
-                                ></i>
-                                <span>{{ leg?.name ? leg.name : "-" }}</span>
-                            </div>
-                        </div>
-                    }
-                </div>
-            </div>
+<div class="panel-wrap grid grid-cols-1 gap-3 md:grid-cols-2">
+    <!-- Legs -->
+    <div class="min-w-0 rounded-none border-0 shadow-sm">
+        <div class="rounded-none px-2 py-2">
+            <span class="font-bold">
+                <i class="fas fa-table mr-2"></i>
+                <span>Legs</span>
+            </span>
         </div>
 
-        <div class="mx-1 mb-2 rounded-none border-0 bg-white shadow-sm dark:bg-white">
-            <div class="rounded-none bg-white px-2 py-1 dark:bg-white">
-                <span class="font-bold text-gray-800">
-                    <i class="fas fa-table mr-2"></i>
-                    <span>Bets</span>
-                </span>
-            </div>
+        <div class="rounded-none p-3">
+            <div class="flex flex-col">
+                @for (leg of getList(); track leg.id) {
+                    @let i = $index;
 
-            <div class="rounded-none p-3">
-                <div class="flex flex-col">
-                    @for (leg of getList(); track leg.id) {
-                        @let i = $index;
-
-                        <div
-                            class="flex w-full justify-between border border-x-0 border-b-0 border-gray-200"
-                            [class.border-t-0]="i == 0"
-                        >
-                            <div>
-                                <app-ideogram-display
-                                    [ideogramId]="leg?.ideogramId!"
-                                ></app-ideogram-display>
-
-                                <span>{{ leg?.bet ? leg.bet : "-" }}</span>
-                            </div>
+                    <div
+                        class="flex w-full justify-between border border-x-0 border-b-0 border-gray-200"
+                        [class.border-t-0]="i == 0"
+                    >
+                        <div class="min-w-0 truncate">
+                            <i
+                                class="fas fa-grip-lines-vertical mr-2 font-bold"
+                                [style.color]="leg?.color"
+                            ></i>
+                            <span>{{ leg?.name ? leg.name : "-" }}</span>
                         </div>
-                    }
-                </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Bets -->
+    <div class="min-w-0 rounded-none border-0 shadow-sm">
+        <div class="rounded-none px-2 py-2">
+            <span class="font-bold">
+                <i class="fas fa-table mr-2"></i>
+                <span>Bets</span>
+            </span>
+        </div>
+
+        <div class="rounded-none p-3">
+            <div class="flex flex-col">
+                @for (leg of getList(); track leg.id) {
+                    @let i = $index;
+
+                    <div
+                        class="flex w-full justify-between border border-x-0 border-b-0 border-gray-200"
+                        [class.border-t-0]="i == 0"
+                    >
+                        <div class="min-w-0 truncate">
+                            <app-ideogram-display
+                                [ideogramId]="leg?.ideogramId!"
+                            ></app-ideogram-display>
+
+                            <span>{{ leg?.bet ? leg.bet : "-" }}</span>
+                        </div>
+                    </div>
+                }
             </div>
         </div>
     </div>

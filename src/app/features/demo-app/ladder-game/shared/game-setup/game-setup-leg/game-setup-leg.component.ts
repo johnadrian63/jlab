@@ -2,7 +2,7 @@ import { Component, ElementRef, ViewChild, OnInit } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { ColorPickerDirective } from 'ngx-color-picker';
 import { FaIconComponent } from "@fortawesome/angular-fontawesome";
-import { faMinus } from "@fortawesome/free-solid-svg-icons";
+import { faMinus, faPlus } from "@fortawesome/free-solid-svg-icons";
 
 import { GameSetupService } from "../game-setup.service";
 import { Leg } from "../../../shared/rung-generator/rung-util";
@@ -15,6 +15,7 @@ import { Leg } from "../../../shared/rung-generator/rung-util";
 export class GameSetupLegComponent implements OnInit {
     @ViewChild("currentNameInput", { static: true }) public currentNameInput!: ElementRef;
     public readonly removeIcon = faMinus;
+    public readonly addIcon = faPlus;
 
     private currentColor: string = "";
     private currentName: string = "";

@@ -1,6 +1,6 @@
 import { size, get, head, find, isUndefined } from "lodash-es";
 import { Observable, interval, of } from "rxjs";
-import { takeUntil, flatMap } from "rxjs/operators";
+import { takeUntil, mergeMap } from "rxjs/operators";
 
 import { RungDirection } from "./rung-direction";
 import { RungCell, MODE_ON, RungContainer } from "./rung-util";
@@ -43,14 +43,19 @@ export class RungState extends SubscriptionAbstract {
 
     go(index: number): void {
         const COUNTER_SEPARATOR = 100;
+
         this.currentColumnIndex = index;
+
         RungState.columnNumber = COUNTER_SEPARATOR * (index + 1);
+
         this.currentRowIndex = 0;
+
         this.determineDirection();
     }
 
     setColor(color: string): void {
         this.color = color;
+
         console.log("color: ", color);
     }
 
@@ -70,13 +75,18 @@ export class RungState extends SubscriptionAbstract {
 
     moveLeft(): Observable<any> {
         let lengthCounter = 0;
+
         const currentCell = this.getCurrentCell();
+
         if (!currentCell) {
             return of(undefined);
         }
+
         this.setColumnNumber();
+
         currentCell.borderColorRight = this.getColor();
         currentCell.leftCounter = this.getColumnNumber();
+
         const currentObservable = Observable.create((observable: any) => {
             const timeInterval = interval(RungState.MOVE_INTERVAL)
                 .pipe(takeUntil(this.getDestroyInterceptor()))
@@ -84,9 +94,12 @@ export class RungState extends SubscriptionAbstract {
                     if (lengthCounter <= RungState.MAX_WIDTH_HEIGHT) {
                         currentCell.right = lengthCounter;
                         lengthCounter += RungState.COUNTER_OFFSET;
+
                         return;
                     }
+
                     timeInterval.unsubscribe();
+
                     observable.next(true);
                     observable.complete();
                 });
@@ -97,13 +110,18 @@ export class RungState extends SubscriptionAbstract {
 
     moveRight(): Observable<any> {
         let lengthCounter = 0;
+
         const currentCell = this.getCurrentCell();
+
         if (!currentCell) {
             return of(undefined);
         }
+
         this.setColumnNumber();
+
         currentCell.borderColorLeft = this.getColor();
         currentCell.rightCounter = this.getColumnNumber();
+
         const currentObservable = Observable.create((observable: any) => {
             const timeInterval = interval(RungState.MOVE_INTERVAL)
                 .pipe(takeUntil(this.getDestroyInterceptor()))
@@ -111,9 +129,12 @@ export class RungState extends SubscriptionAbstract {
                     if (lengthCounter <= RungState.MAX_WIDTH_HEIGHT) {
                         currentCell.left = lengthCounter;
                         lengthCounter += RungState.COUNTER_OFFSET;
+
                         return;
                     }
+
                     timeInterval.unsubscribe();
+
                     observable.next(true);
                     observable.complete();
                 });
@@ -124,10 +145,13 @@ export class RungState extends SubscriptionAbstract {
     moveLeftDown(): Observable<any> {
         let lengthCounter = 0;
         const currentCell = this.getCurrentCell();
+
         if (!currentCell) {
             return of(undefined);
         }
+
         currentCell.borderColorLeftBottom = this.getColor();
+
         const currentObservable = Observable.create((observable: any) => {
             const timeInterval = interval(20)
                 .pipe(takeUntil(this.getDestroyInterceptor()))
@@ -135,9 +159,12 @@ export class RungState extends SubscriptionAbstract {
                     if (lengthCounter <= RungState.MAX_WIDTH_HEIGHT) {
                         currentCell.leftBottom = lengthCounter;
                         lengthCounter += RungState.COUNTER_OFFSET;
+
                         return;
                     }
+
                     timeInterval.unsubscribe();
+
                     observable.next(true);
                     observable.complete();
                 });
@@ -147,11 +174,15 @@ export class RungState extends SubscriptionAbstract {
 
     moveRightDown(): Observable<any> {
         let lengthCounter = 0;
+
         const currentCell = this.getCurrentCell();
+
         if (!currentCell) {
             return of(undefined);
         }
+
         currentCell.borderColorRightBottom = this.getColor();
+
         const currentObservable = Observable.create((observable: any) => {
             const timeInterval = interval(20)
                 .pipe(takeUntil(this.getDestroyInterceptor()))
@@ -159,13 +190,17 @@ export class RungState extends SubscriptionAbstract {
                     if (lengthCounter <= RungState.MAX_WIDTH_HEIGHT) {
                         currentCell.rightBottom = lengthCounter;
                         lengthCounter += RungState.COUNTER_OFFSET;
+
                         return;
                     }
+
                     timeInterval.unsubscribe();
+
                     observable.next(true);
                     observable.complete();
                 });
         });
+
         return currentObservable;
     }
 
@@ -178,17 +213,16 @@ export class RungState extends SubscriptionAbstract {
             // console.log("END GAME: ");
             return;
         }
+
         if (!this.hasRightCell() && !this.isCurrentCellOn()) {
             this.decrementColumnIndex();
+
             if (this.isCurrentCellOn()) {
                 this.moveRightDown()
                     .pipe(takeUntil(this.getDestroyInterceptor()))
                     .pipe(
-                        flatMap(() => {
-                            return this.moveLeft();
-                        })
-                    )
-                    .subscribe(() => {
+                        mergeMap(() => this.moveLeft())
+                    ).subscribe(() => {
                         this.incrementRowIndex();
                         this.determineDirection();
                     });
@@ -203,6 +237,7 @@ export class RungState extends SubscriptionAbstract {
                     this.incrementRowIndex();
                     this.determineDirection();
                 });
+
             return;
         }
 
@@ -210,15 +245,13 @@ export class RungState extends SubscriptionAbstract {
             this.moveLeftDown()
                 .pipe(
                     takeUntil(this.getDestroyInterceptor()),
-                    flatMap(() => {
-                        return this.moveRight();
-                    })
-                )
-                .subscribe(() => {
+                    mergeMap(() => this.moveRight())
+                ).subscribe(() => {
                     this.incrementColumnIndex();
                     this.incrementRowIndex();
                     this.determineDirection();
                 });
+
             return;
         }
 
@@ -229,6 +262,7 @@ export class RungState extends SubscriptionAbstract {
                     this.incrementRowIndex();
                     this.determineDirection();
                 });
+
             return;
         }
 
@@ -236,15 +270,13 @@ export class RungState extends SubscriptionAbstract {
             this.moveLeftDown()
                 .pipe(
                     takeUntil(this.getDestroyInterceptor()),
-                    flatMap(() => {
-                        return this.moveRight();
-                    })
-                )
-                .subscribe(() => {
+                    mergeMap(() => this.moveRight())
+                ).subscribe(() => {
                     this.incrementColumnIndex();
                     this.incrementRowIndex();
                     this.determineDirection();
                 });
+
             return;
         }
 
@@ -253,14 +285,12 @@ export class RungState extends SubscriptionAbstract {
             this.moveRightDown()
                 .pipe(
                     takeUntil(this.getDestroyInterceptor()),
-                    flatMap(() => {
-                        return this.moveLeft();
-                    })
-                )
-                .subscribe(() => {
+                    mergeMap(() => this.moveLeft())
+                ).subscribe(() => {
                     this.incrementRowIndex();
                     this.determineDirection();
                 });
+
             return;
         }
 
@@ -278,6 +308,7 @@ export class RungState extends SubscriptionAbstract {
         const currentColumns = this.getCurrentColumnsByIndex(
             this.getCurrentColumnIndex()!
         );
+
         return !isUndefined(currentColumns)
             ? currentColumns![this.getCurrentRowIndex()!]
             : undefined;
@@ -287,6 +318,7 @@ export class RungState extends SubscriptionAbstract {
         const currentColumns = this.getCurrentColumnsByIndex(
             this.getCurrentColumnIndex()! - 1
         );
+
         return !isUndefined(currentColumns)
             ? currentColumns![this.getCurrentRowIndex()!]
             : undefined;
@@ -296,6 +328,7 @@ export class RungState extends SubscriptionAbstract {
         const currentColumns = this.getCurrentColumnsByIndex(
             this.getCurrentColumnIndex()! + 1
         );
+
         return !isUndefined(currentColumns)
             ? currentColumns![this.getCurrentRowIndex()!]
             : undefined;
@@ -331,7 +364,7 @@ export class RungState extends SubscriptionAbstract {
         );
     }
 
-    isRigtCellOn(): boolean {
+    isRightCellOn(): boolean {
         return (
             this.hasRightCell() && get(this.getRightCell(), "mode") === MODE_ON
         );
@@ -369,8 +402,8 @@ export class RungState extends SubscriptionAbstract {
         this.currentColumnIndex -= 1;
     }
 
-    onComplete(func: Function): void {
-        this.completeFunc = func;
+    onComplete(callback: () => void): void {
+        this.completeFunc = callback;
     }
 
     destroy(): void {

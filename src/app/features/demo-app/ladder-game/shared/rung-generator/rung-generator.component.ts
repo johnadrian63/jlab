@@ -1,5 +1,5 @@
 import { has, size, get } from "lodash-es";
-import { Component, Input, OnInit, OnChanges, SimpleChanges, EventEmitter, Output } from "@angular/core";
+import { Component, Input, OnInit, OnChanges, SimpleChanges, EventEmitter, Output, inject } from "@angular/core";
 import { takeUntil } from "rxjs/operators";
 import { NgClass, NgStyle } from "@angular/common";
 import { NgbTooltipModule } from "@ng-bootstrap/ng-bootstrap";
@@ -8,8 +8,8 @@ import { Leg } from "./rung-util";
 import { RungState } from "./rung-state";
 import { RungContainer, MODE_ON } from "./rung-util";
 import { RungGeneratorService } from "./rung-generator.service";
-import { SubscriptionAbstract } from "../../core/subscription-abstract";
 import { RungCellComponent } from "./rung-cell/rung-cell.component";
+import { SubscriptionAbstract } from "../../core/subscription-abstract";
 import { IdeogramDisplayComponent } from "../ideogram-picker/ideogram-display/ideogram-display.component";
 
 @Component({
@@ -35,9 +35,7 @@ export class RungGeneratorComponent extends SubscriptionAbstract implements OnIn
     private totalRungs!: number;
     private rungState!: RungState;
 
-    constructor(private rungGeneratorService: RungGeneratorService) {
-        super();
-    }
+    private readonly rungGeneratorService: RungGeneratorService = inject(RungGeneratorService)
 
     ngOnInit() {
         this.initializeSubscribers();
@@ -67,25 +65,30 @@ export class RungGeneratorComponent extends SubscriptionAbstract implements OnIn
 
             return;
         }
+
         this.rungState = new RungState(this.getRungs()!);
+
         const legs = this.getLegs();
 
         if (legs && !legs[counter]?.color) {
             legs[counter].color = this.getRandomColor();
         }
+
         this.rungState.setColor(legs![counter]?.color!);
+
         this.rungState.go(counter);
+
         this.rungState.onComplete(() => {
-            this.legs[counter].finalBet =
-                this.legs[this.rungState.getCurrentColumnIndex()!]?.bet;
-            this.legs[counter].finalIdeogramId =
-                this.legs[this.rungState.getCurrentColumnIndex()!]?.ideogramId;
+            this.legs[counter].finalBet = this.legs[this.rungState.getCurrentColumnIndex()!]?.bet;
+            this.legs[counter].finalIdeogramId = this.legs[this.rungState.getCurrentColumnIndex()!]?.ideogramId;
+
             this.start(counter + 1);
         });
     }
 
     private getRandomColor(): string {
         const letters = "0123456789ABCDEF";
+
         let color = "#";
 
         for (var i = 0; i < 6; i++) {

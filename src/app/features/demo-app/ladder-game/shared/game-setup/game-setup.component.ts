@@ -3,7 +3,7 @@ import { Component, ViewChild, OnInit, OnDestroy, Input, Output, EventEmitter } 
 import { NgClass } from "@angular/common";
 import { NgbPopover } from "@ng-bootstrap/ng-bootstrap";
 import { FaIconComponent } from "@fortawesome/angular-fontawesome";
-import { faDice } from "@fortawesome/free-solid-svg-icons";
+import { faDice, faCircleArrowRight, faCircleArrowLeft } from "@fortawesome/free-solid-svg-icons";
 
 import { Rung } from "../../model/types/rung";
 import { GameSetupService } from "./game-setup.service";
@@ -40,6 +40,8 @@ export class GameSetupComponent implements OnInit, OnDestroy {
     @Output() onSaved: EventEmitter<Rung> = new EventEmitter<Rung>();
 
     public readonly randomizeIcon = faDice;
+    public readonly nextIcon = faCircleArrowRight;
+    public readonly backIcon = faCircleArrowLeft;
 
     constructor(
         private gameSetupStateService: GameSetupStateService,
