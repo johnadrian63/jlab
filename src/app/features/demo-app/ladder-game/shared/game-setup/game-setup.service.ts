@@ -1,13 +1,13 @@
-import { get, size, remove, last, cloneDeep, has, isUndefined, trim, filter, pick, map, chain, assign } from "lodash-es";
+import { get, size, remove, last, cloneDeep, has, isUndefined, shuffle, trim, filter, pick, map, assign } from "lodash-es";
 import { Injectable, signal } from "@angular/core";
 import { HttpErrorResponse } from "@angular/common/http";
 import { Observable, of, throwError } from "rxjs";
 
 import { Rung } from "../../model/types/rung";
+import { RungContainerAdapter } from "./rung.cell.adapter";
 import { Leg, RungContainer } from "../../shared/rung-generator/rung-util";
 import { RungGeneratorService } from "../rung-generator/rung-generator.service";
 import { HttpErrorResponseState } from "../../core/handler/http-error-response-state";
-import { RungContainerAdapter } from "./rung.cell.adapter";
 
 @Injectable()
 export class GameSetupService {
@@ -197,20 +197,15 @@ export class GameSetupService {
         });
     }
 
-    randomizeLegs(): void {
-        let participantList = chain(this.getLegs())
-            .map((leg: Leg) => {
-                return pick(leg, ["name", "color"]);
-            })
-            .shuffle()
-            .value();
+    randomize(): void {
+        const participantList = this.shuffle(map(this.getLegs(), (leg: Leg) => {
+            return pick(leg, ["name", "color"]);
+        }));
 
-        let betList = chain(this.getLegs())
+        let betList = this.shuffle((this.getLegs())
             .map((leg: Leg) => {
                 return pick(leg, ["bet", "ideogramId"]);
-            })
-            .shuffle()
-            .value();
+            }));
 
         let buildList = map(this.getLegs(), (leg: Leg, index: number) => {
             const currentItem = pick(leg, ["id", "legRungMatchId"]);
@@ -235,6 +230,10 @@ export class GameSetupService {
 
     isDebugMode(): boolean {
         return this.debug;
+    }
+
+    private shuffle<T>(input: T[]): T[] {
+        return shuffle<T>(input);
     }
 }
 
