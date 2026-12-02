@@ -39,7 +39,7 @@
             <span class="mr-2">This game is no longer available.</span>
 
             <ng-template [ngIf]="hasAccountId()">
-                <a routerLink="/play/list" class="text-blue-600 hover:underline">Go back</a>
+                <a routerLink="/play/list" class="hover:underline">Go back</a>
             </ng-template>
         </div>
     }
@@ -86,7 +86,22 @@
         </ul>
     </mat-dialog-content>
 
-    <mat-dialog-actions align="end" class="!border-t !border-gray-200 !px-4 !py-3">
-        <button class="cursor-pointer" mat-button mat-dialog-close>Close</button>
+    <mat-dialog-actions align="end" class="border-!t border-gray-200! px-4! py-3!">
+        <button
+            mat-button
+            mat-dialog-close
+            class="mx-1 cursor-pointer inline-flex items-center gap-x-1.5 rounded-md px-3 py-2 text-sm font-medium"
+        >
+            <span>Close</span>
+            <fa-icon [icon]="closeIcon"></fa-icon>
+        </button>
+        <button
+            mat-button
+            mat-dialog-close
+            (click)="goBack()"
+            class="mx-1 cursor-pointer inline-flex items-center gap-x-1.5 rounded-md border border-gray-200 px-3 py-2 text-sm font-medium transition-colors"
+        >
+            <span>New Game</span>
+        </button>
     </mat-dialog-actions>
 </ng-template>
