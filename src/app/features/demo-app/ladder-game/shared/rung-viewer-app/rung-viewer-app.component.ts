@@ -44,9 +44,10 @@ export class RungViewerAppComponent implements OnInit, OnDestroy {
     public readonly resultIcon = faTable;
     public readonly editIcon = faPenToSquare;
     public readonly arrowRightIcon = faRightLong;
-    private readonly dialog = inject(MatDialog);
+
     private showRung: boolean = true;
     private initialized: boolean = false;
+    private readonly dialog = inject(MatDialog);
     private readonly rungViewerAppService: RungViewerAppService = inject(RungViewerAppService);
     private readonly rungGeneratorService: RungGeneratorService = inject(RungGeneratorService);
 
