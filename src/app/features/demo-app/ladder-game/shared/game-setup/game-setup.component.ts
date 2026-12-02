@@ -132,7 +132,7 @@ export class GameSetupComponent implements OnInit, OnDestroy {
 
     randomize(): void {
         this.gameSetupService.draw();
-        this.gameSetupService.randomizeLegs();
+        this.gameSetupService.randomize();
         this.randomizeTooltipDisabled.set(true);
     }
 

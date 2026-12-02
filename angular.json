@@ -7,7 +7,7 @@
     },
     "newProjectRoot": "projects",
     "projects": {
-        "angular-tailwindcssV4": {
+        "jlab": {
             "projectType": "application",
             "schematics": {},
             "root": "",
@@ -59,10 +59,10 @@
                     "builder": "@angular/build:dev-server",
                     "configurations": {
                         "production": {
-                            "buildTarget": "angular-tailwindcssV4:build:production"
+                            "buildTarget": "jlab:build:production"
                         },
                         "development": {
-                            "buildTarget": "angular-tailwindcssV4:build:development"
+                            "buildTarget": "jlab:build:development"
                         }
                     },
                     "defaultConfiguration": "development"
