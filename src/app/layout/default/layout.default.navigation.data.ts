@@ -219,7 +219,7 @@ export const layoutDefaultNavigationData: IMenuItem[] = [
     {
         label: "github",
         text: "Github",
-        path: "https://github.com/johnadrian63/angular-sandbox",
+        path: "https://github.com/johnadrian63/jlab",
         target: "_blank",
         handler: LayoutDisplayGitHubLinkHandler
     },
