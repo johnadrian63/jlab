@@ -1,6 +1,8 @@
-import { Injectable, signal } from "@angular/core";
+import { Injectable } from "@angular/core";
 
 @Injectable()
-export abstract class DataCollatorFilterService {
-    public readonly searchText = signal<string>("");
+export abstract class DataCollatorFilterService<T> {
+    protected createFilter(filter: T): T {
+        return filter;
+    }
 }

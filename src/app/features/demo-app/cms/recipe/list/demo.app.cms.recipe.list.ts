@@ -9,6 +9,7 @@ import { DemoAppCmsRecipeListCard } from "./card/demo.app.cms.recipe.list.card";
 import { DemoAppCmsRecipeListService } from "./demo.app.cms.recipe.list.service";
 import { DemoAppCmsRecipeListSortService } from "./demo.app.cms.recipe.list.sort.service";
 import { DemoAppCmsRecipeListSkeleton } from "./skeleton/demo.app.cms.recipe.list.skeleton";
+import { DemoAppCmsRecipeFilterService } from "../filter/demo.app.cms.recipe.filter.service";
 import { DemoAppCmsRecipeListPaginationService } from "./demo.app.cms.recipe.list.pagination.service";
 import { DemoAppCmsRecipeFilterSearchService } from "../filter/demo.app.cms.recipe.filter.search.service";
 import { PageSizeOptions, UiPaginatorComponent } from "../../../../shared/ui/paginator/ui.paginator.component";
@@ -33,6 +34,7 @@ import { DataCollatorService, DataCollatorSortService, DataCollatorPaginationSer
             provide: DataCollatorPaginationService,
             useExisting: DemoAppCmsRecipeListPaginationService
         },
+        DemoAppCmsRecipeFilterService,
         DemoAppCmsRecipeFilterSearchService,
     ],
     imports: [

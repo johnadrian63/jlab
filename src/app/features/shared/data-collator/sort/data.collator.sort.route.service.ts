@@ -25,7 +25,7 @@ export abstract class DataCollatorSortRouteService extends DataCollatorSortServi
                 const sortBy = params[this.sortByKey];
                 const order = params[this.orderKey];
 
-                return { sortBy, order } satisfies IDataCollatorSort;
+                return { sortBy, order };
             })),
         {
             initialValue: {
