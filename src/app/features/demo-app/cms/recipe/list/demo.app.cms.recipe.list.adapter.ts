@@ -52,11 +52,11 @@ export class DemoAppCmsRecipeListGetRecipesByMealTypeDataHandler implements IDem
     }
 }
 
-export type IRecipeListResourceParam = IRecipeDefaultFilter & IRecipeSearchFilter & { tag: string } & { mealType: string };
+export type IRecipeListResourceParam = IRecipeDefaultFilter & IRecipeSearchFilter & { tag: string };
 
 export class DemoAppCmsRecipeListDataFactory {
     public static create(filter: IRecipeListResourceParam): IDemoAppCmsRecipeListDataHandler {
-        const { limit, skip, sortBy, order, tag, mealType, q } = filter;
+        const { limit, skip, sortBy, order, tag, q } = filter;
 
         const defaultFilter: IRecipeDefaultFilter = { limit, skip };
 
@@ -66,8 +66,6 @@ export class DemoAppCmsRecipeListDataFactory {
         }
 
         if (q) {
-            const { q, ...defaultFilter } = filter
-
             const searchFilter: IRecipeSearchFilter = { ...defaultFilter, q };
 
             return new DemoAppCmsRecipeListSearchRecipesDataHandler(searchFilter);
@@ -77,12 +75,6 @@ export class DemoAppCmsRecipeListDataFactory {
             const { tag } = filter;
 
             return new DemoAppCmsRecipeListGetRecipesByTagDataHandler(tag, defaultFilter);
-        }
-
-        if (mealType) {
-            const { mealType } = filter;
-
-            return new DemoAppCmsRecipeListGetRecipesByTagDataHandler(mealType, defaultFilter);
         }
 
         return new DemoAppCmsRecipeListGetRecipesDataHandler(defaultFilter);

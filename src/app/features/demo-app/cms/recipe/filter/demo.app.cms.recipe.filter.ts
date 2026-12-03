@@ -1,9 +1,21 @@
-import { Component, inject } from "@angular/core";
-import { FieldTree, FormField, FormRoot } from "@angular/forms/signals";
+import { Router } from "@angular/router";
+import { Component, inject, linkedSignal, ResourceRef } from "@angular/core";
+import { FieldTree, form, FormField, FormRoot } from "@angular/forms/signals";
+import { rxResource } from "@angular/core/rxjs-interop";
+import { FormsModule } from "@angular/forms";
+import { Observable } from "rxjs";
 
 import { ISearchForm } from "../../../../shared/search-form/search.form.model";
+import { DemoAppCmsRecipeFilterService } from "./demo.app.cms.recipe.filter.service";
 import { DemoAppCmsRecipeListService } from "../list/demo.app.cms.recipe.list.service";
+import { DemoAppCmsRecipeListSortService } from "../list/demo.app.cms.recipe.list.sort.service";
 import { DemoAppCmsRecipeFilterSearchService } from "./demo.app.cms.recipe.filter.search.service";
+import { DummyJsonRecipeService } from "../../../../shared/external-api/dummyjson/dummyjson.recipe.service";
+
+interface IRecipeFilterForm {
+    cuisine: string;
+    rating: string;
+}
 
 @Component({
     selector: "app-demo-app-cms-recipe-filter",
@@ -11,7 +23,7 @@ import { DemoAppCmsRecipeFilterSearchService } from "./demo.app.cms.recipe.filte
     host: {
         class: "block"
     },
-    imports: [FormRoot, FormField]
+    imports: [FormRoot, FormField, FormsModule]
 })
 export class DemoAppCmsRecipeFilter {
 
@@ -23,6 +35,45 @@ export class DemoAppCmsRecipeFilter {
         return this.searchService.searchForm;
     }
 
-    private readonly recipeListService: DemoAppCmsRecipeListService = inject<DemoAppCmsRecipeListService>(DemoAppCmsRecipeListService);
-    private readonly searchService: DemoAppCmsRecipeFilterSearchService = inject<DemoAppCmsRecipeFilterSearchService>(DemoAppCmsRecipeFilterSearchService);
+    private readonly router: Router = inject(Router);
+    private readonly recipeService: DummyJsonRecipeService = inject(DummyJsonRecipeService);
+    private readonly recipeListService: DemoAppCmsRecipeListService = inject(DemoAppCmsRecipeListService);
+    private readonly filterService: DemoAppCmsRecipeFilterService = inject(DemoAppCmsRecipeFilterService);
+    private readonly sortService: DemoAppCmsRecipeListSortService = inject(DemoAppCmsRecipeListSortService);
+    private readonly searchService: DemoAppCmsRecipeFilterSearchService = inject(DemoAppCmsRecipeFilterSearchService);
+
+    public readonly tagResource: ResourceRef<string[] | undefined> = rxResource({
+        stream: () => this.fetchTags()
+    });
+    public readonly filterModel = linkedSignal<IRecipeFilterForm>(() => ({
+        cuisine: this.filterService.filter.cuisine() ?? "",
+        rating: this.sortService.rating() ?? "",
+    }));
+    public readonly filterForm = form(this.filterModel);
+
+    public selectCuisineFilter(cuisine: string): void {
+        this.router.navigate([], {
+            queryParams: {
+                searchText: undefined,
+                cuisine: cuisine || undefined
+            },
+            queryParamsHandling: "merge"
+        });
+    }
+
+    public selectRatingFilter(rating: string): void {
+        const ratingMap = this.sortService.ratingToSortMap.get(rating);
+
+        this.router.navigate([], {
+            queryParams: {
+                sortBy: ratingMap?.[0],
+                order: ratingMap?.[1],
+            },
+            queryParamsHandling: "merge"
+        });
+    }
+
+    private fetchTags(): Observable<string[]> {
+        return this.recipeService.getTags();
+    }
 }

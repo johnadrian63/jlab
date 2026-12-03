@@ -3,6 +3,7 @@ import { lastValueFrom } from "rxjs";
 
 import { IRecipeAdapter, RecipeAdapter } from "../demo.app.cms.model.adapter";
 import { DemoAppCmsRecipeListSortService } from "./demo.app.cms.recipe.list.sort.service";
+import { DemoAppCmsRecipeFilterService } from "../filter/demo.app.cms.recipe.filter.service";
 import { DemoAppCmsRecipeListPaginationService } from "./demo.app.cms.recipe.list.pagination.service";
 import { DemoAppCmsRecipeFilterSearchService } from "../filter/demo.app.cms.recipe.filter.search.service";
 import { DummyJsonRecipeService } from "../../../../shared/external-api/dummyjson/dummyjson.recipe.service";
@@ -20,21 +21,21 @@ export class DemoAppCmsRecipeListService extends DataCollatorPagedService<IRecip
             return {
                 skip: this.paginationService.page,
                 limit: this.paginationService.pageSize,
-                sortBy: this.sortService.sortBy!,
-                order: this.sortService.order!,
+                sortBy: this.sortService.sortBy,
+                order: this.sortService.order,
                 q: this.searchService.searchText,
-                tag: "",
-                mealType: "",
+                tag: this.filterService.filter.cuisine() ?? ""
 
             };
         },
         loader: ({ params }) => this.fetchData(params)
     });
 
-    private readonly recipeService: DummyJsonRecipeService = inject<DummyJsonRecipeService>(DummyJsonRecipeService);
-    private readonly paginationService: DemoAppCmsRecipeListPaginationService = inject<DemoAppCmsRecipeListPaginationService>(DemoAppCmsRecipeListPaginationService);
-    private readonly sortService: DemoAppCmsRecipeListSortService = inject<DemoAppCmsRecipeListSortService>(DemoAppCmsRecipeListSortService);
-    private readonly searchService: DemoAppCmsRecipeFilterSearchService = inject<DemoAppCmsRecipeFilterSearchService>(DemoAppCmsRecipeFilterSearchService);
+    private readonly recipeService: DummyJsonRecipeService = inject(DummyJsonRecipeService);
+    private readonly paginationService: DemoAppCmsRecipeListPaginationService = inject(DemoAppCmsRecipeListPaginationService);
+    private readonly sortService: DemoAppCmsRecipeListSortService = inject(DemoAppCmsRecipeListSortService);
+    private readonly searchService: DemoAppCmsRecipeFilterSearchService = inject(DemoAppCmsRecipeFilterSearchService);
+    private readonly filterService: DemoAppCmsRecipeFilterService = inject(DemoAppCmsRecipeFilterService);
 
     constructor() {
         super();

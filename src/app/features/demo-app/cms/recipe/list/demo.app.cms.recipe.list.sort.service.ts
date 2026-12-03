@@ -1,14 +1,31 @@
-import { Injectable } from "@angular/core";
+import { computed, Injectable } from "@angular/core";
 
 import { DataCollatorSortRouteService } from "../../../../shared/data-collator/sort/data.collator.sort.route.service";
 
 @Injectable()
 export class DemoAppCmsRecipeListSortService extends DataCollatorSortRouteService {
-    protected override sortableKeys: string[] = [];
+    private readonly sortToRatingMap = new Map<string, string>([
+        ["rating_asc", "lowest"],
+        ["rating_desc", "highest"],
+    ]);
+    public readonly ratingToSortMap = new Map<string, string[]>([
+        ["lowest", ["rating", "asc"]],
+        ["highest", ["rating", "desc"]],
+    ]);
+
+    public readonly rating = computed<string | undefined>(() => {
+        const sortBy = this.sortBy;
+        const order = this.order;
+
+        return this.sortToRatingMap.get(`${sortBy}_${order}`);
+    });
+
+    protected override sortableKeys: string[] = ["rating"];
 
     public override init(): void {
-        // throw new Error("Method not implemented.");
+        // initialize logic
     }
+
     public override reset(): void {
         // do nothing
     }

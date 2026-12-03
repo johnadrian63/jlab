@@ -45,4 +45,8 @@ export class DummyJsonRecipeService {
             }
         });
     }
+
+    public getTags(): Observable<string[]> {
+        return this.httpClient.get<string[]>(`${this.apiUrl}/tags`);
+    }
 }

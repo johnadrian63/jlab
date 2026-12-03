@@ -1,5 +1,5 @@
 import { inject, Injectable } from "@angular/core";
-import { ActivatedRoute, ParamMap, Router } from "@angular/router";
+import { ActivatedRoute, ParamMap, Params, Router } from "@angular/router";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { map } from "rxjs";
 
@@ -11,6 +11,8 @@ export abstract class SearchFormRouteService extends SearchFormService {
     public get searchText(): string {
         return this.paramsModel()[this.searchTextKey] ?? "";
     }
+
+    protected excludedParams: string[] = [];
 
     private readonly router: Router = inject<Router>(Router);
     private readonly activatedRoute: ActivatedRoute = inject<ActivatedRoute>(ActivatedRoute);
@@ -32,9 +34,21 @@ export abstract class SearchFormRouteService extends SearchFormService {
     );
 
     public override handleSearch(searchText: string): void {
+        const queryParams = this.activatedRoute.snapshot.queryParams;
+
+        const filteredParams: Params = {};
+
+        for (let key of Object.keys(queryParams)) {
+            if (this.excludedParams.includes(key)) {
+                filteredParams[key] = undefined;
+            }
+        }
+
+        filteredParams[this.searchTextKey] = searchText ? searchText : undefined;
+
         this.router.navigate([], {
             queryParams: {
-                [this.searchTextKey]: searchText || undefined
+                ...filteredParams
             },
             queryParamsHandling: "merge",
         });

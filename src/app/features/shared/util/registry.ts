@@ -1,3 +1,5 @@
+import { Signal, signal } from "@angular/core";
+
 export interface IRegistry<T> {
     register: (registries: T) => void;
     read: () => T | undefined;
@@ -15,13 +17,11 @@ export function createRegistry<T>(): IRegistry<T> {
 /**
  * @description signal registry example POC
  */
-// function createSignalRegistry<T>(): IRegistry<T> {
+// export function createSignalRegistry<T>(): IRegistry<T> {
 //     const registry = createRegistry<Signal<T> | undefined>();
 
-//     const d= {
+//     return {
 //         register: (deps: T) => registry.register(signal(deps)),
-//         read: () => registry.read()()
+//         read: () => registry.read()?.() || undefined
 //     }
-
-//     return d;
 // }

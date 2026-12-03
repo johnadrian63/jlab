@@ -14,34 +14,39 @@
                     />
                 </div>
             </form>
-            <div>
+            <form [formRoot]="filterForm">
                 <label class="mb-1.5 block text-xs font-medium">Cuisine</label>
                 <select
+                    [formField]="filterForm.cuisine"
+                    (change)="selectCuisineFilter(tagFilter.value)"
+                    #tagFilter
                     class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 cursor-pointer"
                 >
-                    <option>All Cuisines</option>
-                    <option>Italian</option>
-                    <option>Asian</option>
-                    <option>Mexican</option>
-                    <option>American</option>
+                    <option value="">All Cuisine</option>
+                    @for (tag of tagResource.value(); track tag) {
+                        <option [value]="tag">{{ tag }}</option>
+                    }
                 </select>
-            </div>
+            </form>
         </div>
     </div>
 
     <!-- Results Summary -->
-    <div class="flex flex-wrap items-center justify-between gap-2">
-        <p class="text-sm">
-            Showing <span class="font-semibold">{{ totalRecipes }}</span> recipes
-        </p>
-
-        <select
-            class="rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-indigo-500 cursor-pointer"
-        >
-            <option>Highest Rated</option>
-            <!-- sortBy reviewCount desc-->
-            <option>Lowest Rated</option>
-            <!-- sortBy reviewCount asc-->
-        </select>
-    </div>
+    <form [formRoot]="filterForm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-sm">
+                Showing <span class="font-semibold">{{ totalRecipes }}</span> recipes
+            </p>
+            <select
+                [formField]="filterForm.rating"
+                (change)="selectRatingFilter(ratingFilter.value)"
+                #ratingFilter
+                class="rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-indigo-500 cursor-pointer"
+            >
+                <option value="">Rating</option>
+                <option value="highest">Highest Rated</option>
+                <option value="lowest">Lowest Rated</option>
+            </select>
+        </div>
+    </form>
 </div>
