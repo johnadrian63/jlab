@@ -1,5 +1,7 @@
 import { Type, ViewContainerRef } from "@angular/core";
 
+import { ICmsMenuItem } from "../../demo.app.cms.layout.navigation.data";
+import { NavigationDisplayLinkHandler } from "../../../../../../shared/navigation/navigation.display.handler";
 import { DemoAppCmsHeaderNavigationHorizontalUtilityDropdown } from "./dropdown/demo.app.cms.header.navigation.horizontal.utility.dropdown";
 import { ILayoutDisplayThemeSwitcherDisplayHandlerVisitor, LayoutDisplayThemeSwitcherHandler } from "../../../../../../../layout/shared/display/theme-switcher/layout.display.theme.switcher.handler";
 import { INavigationHorizontalCdkDisplayHandlerVisitor, NavigationHorizontalCdkDropdownDisplayHandler, NavigationHorizontalCdkDisplayHandlerVisitor } from "../../../../../../shared/navigation/horizontal/cdk/navigation.horizontal.cdk.display.handler";
@@ -10,10 +12,20 @@ export interface IDemoAppCmsHeaderNavigationHorizontalMenuDisplayHandlerVisitor<
 }
 
 export class DemoAppCmsHeaderNavigationHorizontalMenuProfileDropdownDisplayHandler extends NavigationHorizontalCdkDropdownDisplayHandler {
+    constructor(public override readonly menu: ICmsMenuItem) {
+        super(menu);
+    }
+
     public override readonly renderer: Type<DemoAppCmsHeaderNavigationHorizontalUtilityDropdown> = DemoAppCmsHeaderNavigationHorizontalUtilityDropdown;
 
     public override accept<T>(visitor: IDemoAppCmsHeaderNavigationHorizontalMenuDisplayHandlerVisitor<T>): T {
         return visitor.visitProfileDropdown(this);
+    }
+}
+
+export class DemoAppCmsHeaderNavigationHorizontalMenuLinkDisplayHandler extends NavigationDisplayLinkHandler {
+    constructor(public override readonly menu: ICmsMenuItem) {
+        super(menu);
     }
 }
 
@@ -44,6 +56,22 @@ export class DemoAppCmsHeaderNavigationHorizontalMenuDisplayHandlerVisitor exten
 
         instance.menu.set(handler.menu);
         instance.classes = "font-semibold";
+
+        componentRef.changeDetectorRef.detectChanges();
+    }
+
+    public override visitLink(handler: DemoAppCmsHeaderNavigationHorizontalMenuLinkDisplayHandler): void {
+        const componentRef = this.vcr.createComponent(handler.renderer, {
+            injector: this.vcr.injector
+        });
+
+        componentRef.instance.menu.set(handler.menu);
+        componentRef.instance.classes = "px-3 py-1 flex whitespace-nowrap";
+        componentRef.instance.activeClass = "";
+
+        if (handler.menu.icon) {
+            componentRef.instance.iconLeft = handler.menu.icon;
+        }
 
         componentRef.changeDetectorRef.detectChanges();
     }

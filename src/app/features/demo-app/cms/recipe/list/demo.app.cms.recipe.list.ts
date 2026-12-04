@@ -4,44 +4,31 @@ import { faKitchenSet } from "@fortawesome/free-solid-svg-icons";
 import { FaIconComponent } from "@fortawesome/angular-fontawesome";
 
 import { IRecipeAdapter } from "../demo.app.cms.model.adapter";
-import { DemoAppCmsRecipeFilter } from "../filter/demo.app.cms.recipe.filter";
 import { DemoAppCmsRecipeListCard } from "./card/demo.app.cms.recipe.list.card";
 import { DemoAppCmsRecipeListService } from "./demo.app.cms.recipe.list.service";
+import { DemoAppCmsRecipeListFilter } from "./filter/demo.app.cms.recipe.list.filter";
 import { DemoAppCmsRecipeListSortService } from "./demo.app.cms.recipe.list.sort.service";
 import { DemoAppCmsRecipeListSkeleton } from "./skeleton/demo.app.cms.recipe.list.skeleton";
-import { DemoAppCmsRecipeFilterService } from "../filter/demo.app.cms.recipe.filter.service";
+import { DemoAppCmsRecipeFilterService } from "./filter/demo.app.cms.recipe.list.filter.service";
 import { DemoAppCmsRecipeListPaginationService } from "./demo.app.cms.recipe.list.pagination.service";
-import { DemoAppCmsRecipeFilterSearchService } from "../filter/demo.app.cms.recipe.filter.search.service";
+import { DemoAppCmsRecipeFilterSearchService } from "./filter/demo.app.cms.recipe.list.filter.search.service";
 import { PageSizeOptions, UiPaginatorComponent } from "../../../../shared/ui/paginator/ui.paginator.component";
-import { DataCollatorService, DataCollatorSortService, DataCollatorPaginationService } from "../../../../shared/data-collator";
 
 @Component({
     selector: "app-demo-app-cms-recipe-list",
     templateUrl: "./demo.app.cms.recipe.list.html",
     providers: [
         DemoAppCmsRecipeListService,
-        {
-            provide: DataCollatorService,
-            useExisting: DemoAppCmsRecipeListService
-        },
         DemoAppCmsRecipeListSortService,
-        {
-            provide: DataCollatorSortService,
-            useExisting: DemoAppCmsRecipeListSortService
-        },
-        DemoAppCmsRecipeListPaginationService,
-        {
-            provide: DataCollatorPaginationService,
-            useExisting: DemoAppCmsRecipeListPaginationService
-        },
         DemoAppCmsRecipeFilterService,
+        DemoAppCmsRecipeListPaginationService,
         DemoAppCmsRecipeFilterSearchService,
     ],
     imports: [
         FaIconComponent,
         DemoAppCmsRecipeListCard,
         DemoAppCmsRecipeListSkeleton,
-        DemoAppCmsRecipeFilter,
+        DemoAppCmsRecipeListFilter,
         UiPaginatorComponent
     ]
 })

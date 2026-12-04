@@ -10,7 +10,7 @@ export abstract class DataCollatorService<T> {
     }
 
     private readonly destroyRef: DestroyRef = inject<DestroyRef>(DestroyRef);
-    
+
     protected previousView?: Resource<T | undefined>;
 
     constructor() {

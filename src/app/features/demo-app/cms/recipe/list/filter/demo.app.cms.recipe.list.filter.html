@@ -14,7 +14,7 @@
                     />
                 </div>
             </form>
-            <form [formRoot]="filterForm">
+            <div>
                 <label class="mb-1.5 block text-xs font-medium">Cuisine</label>
                 <select
                     [formField]="filterForm.cuisine"
@@ -27,12 +27,12 @@
                         <option [value]="tag">{{ tag }}</option>
                     }
                 </select>
-            </form>
+            </div>
         </div>
     </div>
 
     <!-- Results Summary -->
-    <form [formRoot]="filterForm">
+    <div>
         <div class="flex flex-wrap items-center justify-between gap-2">
             <p class="text-sm">
                 Showing <span class="font-semibold">{{ totalRecipes }}</span> recipes
@@ -48,5 +48,5 @@
                 <option value="lowest">Lowest Rated</option>
             </select>
         </div>
-    </form>
+    </div>
 </div>

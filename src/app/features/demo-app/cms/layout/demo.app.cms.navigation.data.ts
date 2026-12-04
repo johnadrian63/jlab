@@ -1,4 +1,4 @@
-import { IconDefinition, faUsers, faQuoteLeft, faFilePen, faTags, faTableList, faUtensils, faBoxesStacked } from "@fortawesome/free-solid-svg-icons";
+import { IconDefinition, faUsers, faQuoteLeft, faFilePen, faTags, faTableList, faUtensils, faBoxesStacked, faHome } from "@fortawesome/free-solid-svg-icons";
 
 import { IMenuItem } from "../../../shared/navigation/navigation.model";
 import { LayoutDisplayThemeSwitcherHandler } from "../../../../layout/shared/display/theme-switcher/layout.display.theme.switcher.handler";
@@ -56,7 +56,13 @@ export const demoAppCmsNavigationData: ICmsMenuItem[] = [
     },
 ];
 
-export const demoAppCmsProfileNavigationData: IMenuItem[] = [
+export const demoAppCmsProfileNavigationData: ICmsMenuItem[] = [
+    {
+        label: "Main",
+        text: "Main",
+        icon: faHome,
+        path: "/"
+    },
     {
         label: "",
         text: "",

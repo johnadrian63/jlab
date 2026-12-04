@@ -174,6 +174,11 @@ export const layoutDefaultNavigationData: IMenuItem[] = [
                 text: "Signals",
                 path: "/ng/signal",
             },
+            // {
+            //     label: "error_handling",
+            //     text: "Error Handling",
+            //     path: "/ng/error-handling",
+            // },
             {
                 label: "vcr",
                 text: "ViewContainerRef",

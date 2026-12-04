@@ -5,12 +5,12 @@ import { rxResource } from "@angular/core/rxjs-interop";
 import { FormsModule } from "@angular/forms";
 import { Observable } from "rxjs";
 
-import { ISearchForm } from "../../../../shared/search-form/search.form.model";
-import { DemoAppCmsRecipeFilterService } from "./demo.app.cms.recipe.filter.service";
-import { DemoAppCmsRecipeListService } from "../list/demo.app.cms.recipe.list.service";
-import { DemoAppCmsRecipeListSortService } from "../list/demo.app.cms.recipe.list.sort.service";
-import { DemoAppCmsRecipeFilterSearchService } from "./demo.app.cms.recipe.filter.search.service";
-import { DummyJsonRecipeService } from "../../../../shared/external-api/dummyjson/dummyjson.recipe.service";
+import { ISearchForm } from "../../../../../shared/search-form/search.form.model";
+import { DemoAppCmsRecipeListService } from "../demo.app.cms.recipe.list.service";
+import { DemoAppCmsRecipeFilterService } from "./demo.app.cms.recipe.list.filter.service";
+import { DemoAppCmsRecipeListSortService } from "../demo.app.cms.recipe.list.sort.service";
+import { DemoAppCmsRecipeFilterSearchService } from "./demo.app.cms.recipe.list.filter.search.service";
+import { DummyJsonRecipeService } from "../../../../../shared/external-api/dummyjson/dummyjson.recipe.service";
 
 interface IRecipeFilterForm {
     cuisine: string;
@@ -18,14 +18,14 @@ interface IRecipeFilterForm {
 }
 
 @Component({
-    selector: "app-demo-app-cms-recipe-filter",
-    templateUrl: "./demo.app.cms.recipe.filter.html",
+    selector: "app-demo-app-cms-recipe-list-filter",
+    templateUrl: "./demo.app.cms.recipe.list.filter.html",
     host: {
         class: "block"
     },
     imports: [FormRoot, FormField, FormsModule]
 })
-export class DemoAppCmsRecipeFilter {
+export class DemoAppCmsRecipeListFilter {
 
     public get totalRecipes(): number {
         return this.recipeListService.count();
