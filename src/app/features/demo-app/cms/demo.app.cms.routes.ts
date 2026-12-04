@@ -4,6 +4,7 @@ import { demoAppCmsUserRoutes } from "./user/demo.app.cms.user.routes";
 import { demoAppCmsPostRoutes } from "./post/demo.app.cms.post.routes";
 import { demoAppCmsQuoteRoutes } from "./quote/demo.app.cms.quote.routes";
 import { demoAppCmsRecipeRoutes } from "./recipe/demo.app.cms.recipe.routes";
+import { demoAppCmsProductRoutes } from "./product/demo.app.cms.product.routes";
 
 export const demoAppCmsRoutes: Routes = [
     {
@@ -23,15 +24,7 @@ export const demoAppCmsRoutes: Routes = [
             {
                 path: "products",
                 children: [
-                    {
-                        path: "",
-                        redirectTo: "list",
-                        pathMatch: "full"
-                    },
-                    {
-                        path: "list",
-                        loadComponent: () => import("./product/demo.app.cms.product").then((c) => c.DemoAppCmsProduct)
-                    }
+                    ...demoAppCmsProductRoutes
                 ]
             },
             {

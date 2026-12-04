@@ -1,0 +1,35 @@
+<div class="space-y-3">
+    <!-- Header -->
+    <div class="flex items-center justify-between">
+        <div>
+            <h1 class="text-2xl font-semibold">Products</h1>
+            <p class="mt-1 text-sm">Manage your product inventory</p>
+        </div>
+    </div>
+
+    <!-- Search and filters -->
+    <app-demo-app-cms-product-list-filter />
+
+    <!-- Product cards -->
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
+        @for (product of products; track product.id) {
+            <app-demo-app-cms-product-list-card
+                [product]="product"
+            ></app-demo-app-cms-product-list-card>
+        }
+
+        <!-- Duplicate product card for additional products -->
+    </div>
+
+    {{ count }}
+    <!-- Pagination -->
+    <app-ui-paginator
+        class="ml-auto"
+        [pageSizeOptions]="pageSizeOptions"
+        [pageIndex]="page"
+        [pageSize]="pageSize"
+        [count]="count"
+        [disabled]="isLoading"
+        (page)="handlePageChanged($event)"
+    />
+</div>

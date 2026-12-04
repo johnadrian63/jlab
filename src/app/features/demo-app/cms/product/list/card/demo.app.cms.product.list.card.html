@@ -1,0 +1,60 @@
+<div class="overflow-hidden rounded-lg border border-gray-200">
+    <div class="flex h-56 items-center justify-center p-4">
+        <img
+            [src]="product().thumbnail"
+            loading="lazy"
+            alt="Essence Mascara Lash Princess"
+            class="h-full w-full object-contain"
+        />
+    </div>
+
+    <div class="space-y-3 p-4">
+        <div class="flex items-center justify-between">
+            <app-data-display-text
+                classes="rounded-full bg-purple-50 px-2.5 py-1 text-xs font-medium text-purple-700"
+                [text]="product().category"
+            ></app-data-display-text>
+            <!-- <span class="rounded-full bg-green-50 px-2.5 py-1 text-xs font-medium text-green-700">
+                In Stock
+            </span> -->
+        </div>
+
+        <div>
+            <h3 class="font-semibold">
+                <app-data-display-text [text]="product().title"></app-data-display-text>
+            </h3>
+            <p class="mt-1 line-clamp-2 text-sm">
+                <app-data-display-text [text]="product().description"></app-data-display-text>
+            </p>
+        </div>
+
+        <div class="flex items-center justify-between">
+            <div>
+                <app-data-display-text
+                    classes="text-lg font-bold"
+                    [text]="`$${product().price}`"
+                ></app-data-display-text>
+                <app-data-display-text
+                    classes="ml-1 text-sm line-through"
+                    [text]="`$${product().discountPercentage}`"
+                ></app-data-display-text>
+            </div>
+
+            <div class="flex items-center gap-1 text-sm">
+                <app-data-display-rating [rating]="product().rating"></app-data-display-rating>
+            </div>
+        </div>
+
+        <div class="flex items-center justify-between border-t border-gray-100 pt-3 text-xs">
+            <app-data-display-text [text]="`Stock: ${product().stock}`"></app-data-display-text>
+            <app-data-display-text [text]="`Product ID: #${product().id}`"></app-data-display-text>
+        </div>
+
+        <app-data-display-link
+            [url]="`view/${product().id}`"
+            text="View Details"
+            activeClass=""
+            classes="w-full rounded-lg border border-gray-300 py-2 text-sm font-medium block text-center"
+        ></app-data-display-link>
+    </div>
+</div>

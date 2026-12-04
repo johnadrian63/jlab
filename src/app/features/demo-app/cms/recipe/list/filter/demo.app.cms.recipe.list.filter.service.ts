@@ -2,7 +2,7 @@ import { computed, inject, Injectable, Signal } from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
 import { toSignal } from "@angular/core/rxjs-interop";
 
-import { DataCollatorFilterService } from "../../../../shared/data-collator/data.collator.filter.service";
+import { DataCollatorFilterService } from "../../../../../shared/data-collator/data.collator.filter.service";
 
 interface IRecipeFilter {
     cuisine: Signal<string | undefined>;

@@ -1,0 +1,37 @@
+<div class="space-y-3">
+    <div class="flex flex-col gap-3 rounded-lg border border-gray-200 p-4 sm:flex-row">
+        <form [formRoot]="searchForm" class="min-w-0 flex-1">
+            <input
+                type="search"
+                placeholder="Search products..."
+                [formField]="searchForm.searchText"
+                class="rounded-lg w-full border border-gray-300 px-3 py-2 text-sm outline-none"
+            />
+        </form>
+
+        <select class="rounded-lg border border-gray-300 px-3 py-2 text-sm">
+            <option>All Categories</option>
+            <option>Beauty</option>
+            <option>Fragrances</option>
+            <option>Furniture</option>
+        </select>
+
+        <select class="rounded-lg border border-gray-300 px-3 py-2 text-sm">
+            <option>All Availability</option>
+            <option>In Stock</option>
+            <option>Low Stock</option>
+            <option>Out of Stock</option>
+        </select>
+    </div>
+
+    <!-- Results information -->
+    <div class="flex items-center justify-between">
+        <p class="text-sm">Showing 1-12 of 194 products</p>
+        <select class="rounded-lg border border-gray-300 px-3 py-2 text-sm">
+            <option>Newest First</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+            <option>Highest Rated</option>
+        </select>
+    </div>
+</div>

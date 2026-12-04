@@ -3,9 +3,9 @@ import { lastValueFrom } from "rxjs";
 
 import { IRecipeAdapter, RecipeAdapter } from "../demo.app.cms.model.adapter";
 import { DemoAppCmsRecipeListSortService } from "./demo.app.cms.recipe.list.sort.service";
-import { DemoAppCmsRecipeFilterService } from "../filter/demo.app.cms.recipe.filter.service";
+import { DemoAppCmsRecipeFilterService } from "./filter/demo.app.cms.recipe.list.filter.service";
 import { DemoAppCmsRecipeListPaginationService } from "./demo.app.cms.recipe.list.pagination.service";
-import { DemoAppCmsRecipeFilterSearchService } from "../filter/demo.app.cms.recipe.filter.search.service";
+import { DemoAppCmsRecipeFilterSearchService } from "./filter/demo.app.cms.recipe.list.filter.search.service";
 import { DummyJsonRecipeService } from "../../../../shared/external-api/dummyjson/dummyjson.recipe.service";
 import { DataCollatorPagedService, IDataCollatorPaged, toPaged } from "../../../../shared/data-collator/data.collator.paged.service";
 import { DemoAppCmsRecipeListDataFactory, DemoAppCmsRecipeListDataHandlerVisitor, IRecipeListResourceParam } from "./demo.app.cms.recipe.list.adapter";

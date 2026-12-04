@@ -1,0 +1,353 @@
+<div class="space-y-6">
+    <!-- Header -->
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+            <div class="mb-2 flex items-center gap-2 text-sm text-gray-500">
+                <a routerLink="/products" class="hover:text-blue-600">Products</a>
+                <span>/</span>
+                <span class="text-gray-700">Product Details</span>
+            </div>
+
+            <h1 class="text-2xl font-semibold text-gray-900">Product Details</h1>
+            <p class="mt-1 text-sm text-gray-500">View complete product information</p>
+        </div>
+
+        <div class="flex gap-2">
+            <button
+                type="button"
+                routerLink="/products"
+                class="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+            >
+                Back
+            </button>
+
+            <button
+                type="button"
+                class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+            >
+                Edit Product
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Product Information -->
+    <div class="grid grid-cols-1 gap-6 xl:grid-cols-12">
+        <!-- Left Column -->
+        <div class="space-y-6 xl:col-span-5">
+            <!-- Product Gallery -->
+            <div class="overflow-hidden rounded-lg border border-gray-200 bg-white">
+                <div class="flex h-96 items-center justify-center bg-gray-50 p-6">
+                    <img
+                        src="https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp"
+                        alt="Essence Mascara Lash Princess"
+                        class="h-full w-full object-contain"
+                    />
+                </div>
+
+                <div class="grid grid-cols-4 gap-3 border-t border-gray-100 p-4">
+                    <div
+                        class="flex h-20 items-center justify-center rounded-lg border-2 border-blue-500 bg-gray-50 p-2"
+                    >
+                        <img
+                            src="https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp"
+                            class="h-full w-full object-contain"
+                            alt="Product image 1"
+                        />
+                    </div>
+
+                    <div
+                        class="flex h-20 items-center justify-center rounded-lg border border-gray-200 p-2"
+                    >
+                        <img
+                            src="https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/2.webp"
+                            class="h-full w-full object-contain"
+                            alt="Product image 2"
+                        />
+                    </div>
+
+                    <div
+                        class="flex h-20 items-center justify-center rounded-lg border border-gray-200 p-2"
+                    >
+                        <img
+                            src="https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/3.webp"
+                            class="h-full w-full object-contain"
+                            alt="Product image 3"
+                        />
+                    </div>
+
+                    <div
+                        class="flex h-20 items-center justify-center rounded-lg border border-gray-200 p-2"
+                    >
+                        <img
+                            src="https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/4.webp"
+                            class="h-full w-full object-contain"
+                            alt="Product image 4"
+                        />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tags -->
+            <div class="rounded-lg border border-gray-200 bg-white p-5">
+                <h3 class="mb-4 font-semibold text-gray-900">Product Tags</h3>
+
+                <div class="flex flex-wrap gap-2">
+                    <span
+                        class="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-medium text-blue-700"
+                        >beauty</span
+                    >
+                    <span
+                        class="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-medium text-blue-700"
+                        >mascara</span
+                    >
+                    <span
+                        class="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-medium text-blue-700"
+                        >eyelashes</span
+                    >
+                </div>
+            </div>
+
+            <!-- Reviews -->
+            <div class="rounded-lg border border-gray-200 bg-white p-5">
+                <div class="mb-5 flex items-center justify-between">
+                    <h3 class="font-semibold text-gray-900">Customer Reviews</h3>
+                    <span class="text-sm text-gray-500">3 reviews</span>
+                </div>
+
+                <div class="mb-5 flex items-center gap-4 rounded-lg bg-gray-50 p-4">
+                    <div>
+                        <p class="text-3xl font-bold text-gray-900">2.56</p>
+                        <div class="mt-1 text-yellow-500">★★★☆☆</div>
+                        <p class="mt-1 text-xs text-gray-500">Average rating</p>
+                    </div>
+                    <div class="h-14 border-l border-gray-200"></div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-900">Customer feedback</p>
+                        <p class="mt-1 text-xs text-gray-500">Based on 3 customer reviews</p>
+                    </div>
+                </div>
+
+                <div class="divide-y divide-gray-100">
+                    <div class="py-4 first:pt-0">
+                        <div class="flex items-center justify-between gap-3">
+                            <p class="text-sm font-semibold text-gray-900">John Doe</p>
+                            <span class="text-xs text-gray-400">2024-05-10</span>
+                        </div>
+                        <div class="mt-1 text-sm text-yellow-500">★★★★☆</div>
+                        <p class="mt-2 text-sm leading-6 text-gray-600">
+                            Great product! Works as expected.
+                        </p>
+                    </div>
+
+                    <div class="py-4">
+                        <div class="flex items-center justify-between gap-3">
+                            <p class="text-sm font-semibold text-gray-900">Jane Smith</p>
+                            <span class="text-xs text-gray-400">2024-05-12</span>
+                        </div>
+                        <div class="mt-1 text-sm text-yellow-500">★★★☆☆</div>
+                        <p class="mt-2 text-sm leading-6 text-gray-600">
+                            Decent quality for the price.
+                        </p>
+                    </div>
+
+                    <div class="py-4 last:pb-0">
+                        <div class="flex items-center justify-between gap-3">
+                            <p class="text-sm font-semibold text-gray-900">Mike Johnson</p>
+                            <span class="text-xs text-gray-400">2024-05-15</span>
+                        </div>
+                        <div class="mt-1 text-sm text-yellow-500">★☆☆☆☆</div>
+                        <p class="mt-2 text-sm leading-6 text-gray-600">
+                            Not quite what I expected.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="space-y-6 xl:col-span-7">
+            <!-- Basic Information and Pricing -->
+            <div class="rounded-lg border border-gray-200 bg-white p-5">
+                <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+                    <span
+                        class="rounded-full bg-purple-50 px-2.5 py-1 text-xs font-medium text-purple-700"
+                    >
+                        Beauty
+                    </span>
+
+                    <span
+                        class="rounded-full bg-green-50 px-2.5 py-1 text-xs font-medium text-green-700"
+                    >
+                        In Stock
+                    </span>
+                </div>
+
+                <h2 class="text-2xl font-semibold text-gray-900">Essence Mascara Lash Princess</h2>
+
+                <p class="mt-2 text-sm leading-7 text-gray-500">
+                    The Essence Mascara Lash Princess is a popular mascara known for its volumizing
+                    and lengthening effects.
+                </p>
+
+                <div class="mt-5 flex flex-wrap items-center gap-3">
+                    <span class="text-3xl font-bold text-gray-900">$9.99</span>
+                    <span class="text-lg text-gray-400 line-through">$11.16</span>
+                    <span
+                        class="rounded-md bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-600"
+                    >
+                        10.5% OFF
+                    </span>
+                </div>
+
+                <div
+                    class="mt-5 grid grid-cols-2 gap-4 border-t border-gray-100 pt-5 sm:grid-cols-4"
+                >
+                    <div>
+                        <p class="text-xs text-gray-500">Product ID</p>
+                        <p class="mt-1 text-sm font-semibold text-gray-900">#1</p>
+                    </div>
+
+                    <div>
+                        <p class="text-xs text-gray-500">SKU</p>
+                        <p class="mt-1 text-sm font-semibold text-gray-900">RCH45Q1A</p>
+                    </div>
+
+                    <div>
+                        <p class="text-xs text-gray-500">Brand</p>
+                        <p class="mt-1 text-sm font-semibold text-gray-900">Essence</p>
+                    </div>
+
+                    <div>
+                        <p class="text-xs text-gray-500">Rating</p>
+                        <p class="mt-1 text-sm font-semibold text-gray-900">★ 2.56</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inventory -->
+            <div class="rounded-lg border border-gray-200 bg-white p-5">
+                <h3 class="mb-5 font-semibold text-gray-900">Inventory Information</h3>
+
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    <div>
+                        <p class="text-xs text-gray-500">Available Stock</p>
+                        <p class="mt-1 text-xl font-semibold text-gray-900">99</p>
+                        <p class="mt-1 text-xs text-green-600">Units available</p>
+                    </div>
+
+                    <div>
+                        <p class="text-xs text-gray-500">Minimum Order Quantity</p>
+                        <p class="mt-1 text-xl font-semibold text-gray-900">1</p>
+                        <p class="mt-1 text-xs text-gray-500">Units per order</p>
+                    </div>
+
+                    <div>
+                        <p class="text-xs text-gray-500">Weight</p>
+                        <p class="mt-1 text-xl font-semibold text-gray-900">0.5 kg</p>
+                        <p class="mt-1 text-xs text-gray-500">Product weight</p>
+                    </div>
+                </div>
+
+                <div class="mt-5 border-t border-gray-100 pt-5">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="text-sm text-gray-500">Stock availability</span>
+                        <span class="text-sm font-medium text-green-600">In Stock</span>
+                    </div>
+
+                    <div class="mt-2 h-2 overflow-hidden rounded-full bg-gray-100">
+                        <div class="h-full w-3/4 rounded-full bg-green-500"></div>
+                    </div>
+                    <p class="mt-2 text-xs text-gray-400">99 units in inventory</p>
+                </div>
+            </div>
+
+            <!-- Product Specifications -->
+            <div class="rounded-lg border border-gray-200 bg-white p-5">
+                <h3 class="mb-5 font-semibold text-gray-900">Product Specifications</h3>
+
+                <div class="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
+                    <div>
+                        <p class="text-xs text-gray-500">Width</p>
+                        <p class="mt-1 text-sm font-medium text-gray-900">15 cm</p>
+                    </div>
+
+                    <div>
+                        <p class="text-xs text-gray-500">Height</p>
+                        <p class="mt-1 text-sm font-medium text-gray-900">10 cm</p>
+                    </div>
+
+                    <div>
+                        <p class="text-xs text-gray-500">Depth</p>
+                        <p class="mt-1 text-sm font-medium text-gray-900">5 cm</p>
+                    </div>
+
+                    <div>
+                        <p class="text-xs text-gray-500">Barcode</p>
+                        <p class="mt-1 text-sm font-medium text-gray-900">1234567890123</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shipping and Returns -->
+            <div class="rounded-lg border border-gray-200 bg-white p-5">
+                <h3 class="mb-5 font-semibold text-gray-900">Shipping & Returns</h3>
+
+                <div class="space-y-5">
+                    <div>
+                        <p class="text-xs text-gray-500">Shipping Information</p>
+                        <p class="mt-1 text-sm leading-6 text-gray-800">
+                            Ships in 1-2 business days.
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="text-xs text-gray-500">Warranty Information</p>
+                        <p class="mt-1 text-sm leading-6 text-gray-800">No warranty.</p>
+                    </div>
+
+                    <div>
+                        <p class="text-xs text-gray-500">Return Policy</p>
+                        <p class="mt-1 text-sm leading-6 text-gray-800">No return policy.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Metadata -->
+            <div class="rounded-lg border border-gray-200 bg-white p-5">
+                <h3 class="mb-5 font-semibold text-gray-900">System Information</h3>
+
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div>
+                        <p class="text-xs text-gray-500">Created At</p>
+                        <p class="mt-1 text-sm font-medium text-gray-900">2024-05-15 10:30 AM</p>
+                    </div>
+
+                    <div>
+                        <p class="text-xs text-gray-500">Last Updated</p>
+                        <p class="mt-1 text-sm font-medium text-gray-900">2024-06-01 02:15 PM</p>
+                    </div>
+
+                    <div>
+                        <p class="text-xs text-gray-500">Barcode</p>
+                        <p class="mt-1 break-all text-sm font-medium text-gray-900">
+                            1234567890123
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="text-xs text-gray-500">QR Code</p>
+                        <div
+                            class="mt-2 flex h-24 w-24 items-center justify-center rounded border border-gray-200 bg-white p-2"
+                        >
+                            <img
+                                src="https://cdn.dummyjson.com/public/qr-code.png"
+                                alt="Product QR Code"
+                                class="h-full w-full object-contain"
+                            />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
