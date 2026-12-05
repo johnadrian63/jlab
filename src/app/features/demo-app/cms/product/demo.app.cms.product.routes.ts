@@ -17,6 +17,10 @@ export const demoAppCmsProductRoutes: Routes = [
                 path: "view/:id",
                 loadComponent: () => import("./view/demo.app.cms.product.view").then((c) => c.DemoAppCmsProductView),
             },
+            {
+                path: "categories",
+                loadComponent: () => import("./category/demo.app.cms.product.category").then((c) => c.DemoAppCmsProductCategory),
+            },
         ]
     }
 ];

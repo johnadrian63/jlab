@@ -5,17 +5,17 @@ import { DummyJsonRecipeService } from "../../../../shared/external-api/dummyjso
 import { IRecipeDefaultFilter, IRecipeSearchFilter } from "../../../../shared/external-api/dummyjson/model/recipe/recipe.filter.model";
 
 export interface IDemoAppCmsRecipeListAdapter<T> {
-    visitGetRecipes(handler: DemoAppCmsRecipeListGetRecipesDataHandler): T;
-    visitSearchRecipes(handler: DemoAppCmsRecipeListSearchRecipesDataHandler): T;
-    visitGetRecipesByTag(handler: DemoAppCmsRecipeListGetRecipesByTagDataHandler): T;
-    visitGetRecipesByMealType(handler: DemoAppCmsRecipeListGetRecipesByMealTypeDataHandler): T;
+    visitGetRecipes(handler: DemoAppCmsRecipeListDataHandler): T;
+    visitSearchRecipes(handler: DemoAppCmsRecipeListSearchDataHandler): T;
+    visitGetRecipesByTag(handler: DemoAppCmsRecipeListByTagDataHandler): T;
+    visitGetRecipesByMealType(handler: DemoAppCmsRecipeListByMealTypeDataHandler): T;
 }
 
 export interface IDemoAppCmsRecipeListDataHandler {
     accept<T>(visitor: IDemoAppCmsRecipeListAdapter<T>): T;
 }
 
-export class DemoAppCmsRecipeListGetRecipesDataHandler implements IDemoAppCmsRecipeListDataHandler {
+export class DemoAppCmsRecipeListDataHandler implements IDemoAppCmsRecipeListDataHandler {
     constructor(public readonly filter: IRecipeDefaultFilter) { }
 
     public accept<T>(visitor: IDemoAppCmsRecipeListAdapter<T>): T {
@@ -23,14 +23,14 @@ export class DemoAppCmsRecipeListGetRecipesDataHandler implements IDemoAppCmsRec
     }
 }
 
-export class DemoAppCmsRecipeListSearchRecipesDataHandler implements IDemoAppCmsRecipeListDataHandler {
+export class DemoAppCmsRecipeListSearchDataHandler implements IDemoAppCmsRecipeListDataHandler {
     constructor(public readonly filter: IRecipeSearchFilter) { }
 
     public accept<T>(visitor: IDemoAppCmsRecipeListAdapter<T>): T {
         return visitor.visitSearchRecipes(this);
     }
 }
-export class DemoAppCmsRecipeListGetRecipesByTagDataHandler implements IDemoAppCmsRecipeListDataHandler {
+export class DemoAppCmsRecipeListByTagDataHandler implements IDemoAppCmsRecipeListDataHandler {
     constructor(
         public readonly tag: string,
         public readonly filter: IRecipeDefaultFilter,
@@ -41,7 +41,7 @@ export class DemoAppCmsRecipeListGetRecipesByTagDataHandler implements IDemoAppC
     }
 }
 
-export class DemoAppCmsRecipeListGetRecipesByMealTypeDataHandler implements IDemoAppCmsRecipeListDataHandler {
+export class DemoAppCmsRecipeListByMealTypeDataHandler implements IDemoAppCmsRecipeListDataHandler {
     constructor(
         public readonly mealType: string,
         public readonly filter: IRecipeDefaultFilter
@@ -68,35 +68,35 @@ export class DemoAppCmsRecipeListDataFactory {
         if (q) {
             const searchFilter: IRecipeSearchFilter = { ...defaultFilter, q };
 
-            return new DemoAppCmsRecipeListSearchRecipesDataHandler(searchFilter);
+            return new DemoAppCmsRecipeListSearchDataHandler(searchFilter);
         }
 
         if (tag) {
             const { tag } = filter;
 
-            return new DemoAppCmsRecipeListGetRecipesByTagDataHandler(tag, defaultFilter);
+            return new DemoAppCmsRecipeListByTagDataHandler(tag, defaultFilter);
         }
 
-        return new DemoAppCmsRecipeListGetRecipesDataHandler(defaultFilter);
+        return new DemoAppCmsRecipeListDataHandler(defaultFilter);
     }
 }
 
 export class DemoAppCmsRecipeListDataHandlerVisitor implements IDemoAppCmsRecipeListAdapter<Observable<IRecipeCollection>> {
     constructor(public readonly recipeService: DummyJsonRecipeService) { }
 
-    public visitGetRecipes(handler: DemoAppCmsRecipeListGetRecipesDataHandler): Observable<IRecipeCollection> {
+    public visitGetRecipes(handler: DemoAppCmsRecipeListDataHandler): Observable<IRecipeCollection> {
         return this.recipeService.getRecipes(handler.filter);
     }
 
-    public visitSearchRecipes(handler: DemoAppCmsRecipeListSearchRecipesDataHandler): Observable<IRecipeCollection> {
+    public visitSearchRecipes(handler: DemoAppCmsRecipeListSearchDataHandler): Observable<IRecipeCollection> {
         return this.recipeService.searchRecipes(handler.filter);
     }
 
-    public visitGetRecipesByTag(handler: DemoAppCmsRecipeListGetRecipesByTagDataHandler): Observable<IRecipeCollection> {
+    public visitGetRecipesByTag(handler: DemoAppCmsRecipeListByTagDataHandler): Observable<IRecipeCollection> {
         return this.recipeService.getRecipesByTag(handler.tag, handler.filter);
     }
 
-    public visitGetRecipesByMealType(handler: DemoAppCmsRecipeListGetRecipesByMealTypeDataHandler): Observable<IRecipeCollection> {
+    public visitGetRecipesByMealType(handler: DemoAppCmsRecipeListByMealTypeDataHandler): Observable<IRecipeCollection> {
         return this.recipeService.getRecipesByMealType(handler.mealType, handler.filter);
     }
 }

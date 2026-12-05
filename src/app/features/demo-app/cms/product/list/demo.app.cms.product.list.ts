@@ -5,17 +5,20 @@ import { ProductAdapter } from "../demo.app.cms.product.model.adapter";
 import { DemoAppCmsProductListCard } from "./card/demo.app.cms.product.list.card";
 import { DemoAppCmsProductListService } from "./demo.app.cms.product.list.service";
 import { DemoAppCmsProductListFilter } from "./filter/demo.app.cms.product.list.filter";
+import { DemoAppCmsProductListSkeleton } from "./skeleton/demo.app.cms.product.list.skeleton";
 import { DemoAppCmsProductListPaginationService } from "./demo.app.cms.product.list.pagination.service";
 import { PageSizeOptions, UiPaginatorComponent } from "../../../../shared/ui/paginator/ui.paginator.component";
+import { DemoAppCmsProductFilterSearchService } from "./filter/demo.app.cms.product.list.filter.search.service";
 
 @Component({
     selector: "app-demo-app-cms-product-list",
     templateUrl: "./demo.app.cms.product.list.html",
+    imports: [DemoAppCmsProductListCard, UiPaginatorComponent, DemoAppCmsProductListFilter, DemoAppCmsProductListSkeleton],
     providers: [
         DemoAppCmsProductListService,
-        DemoAppCmsProductListPaginationService
+        DemoAppCmsProductListPaginationService,
+        DemoAppCmsProductFilterSearchService
     ],
-    imports: [DemoAppCmsProductListCard, UiPaginatorComponent, DemoAppCmsProductListFilter]
 })
 export class DemoAppCmsProductList {
 

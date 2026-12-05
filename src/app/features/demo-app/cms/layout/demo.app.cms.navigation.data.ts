@@ -21,6 +21,20 @@ export const demoAppCmsNavigationData: ICmsMenuItem[] = [
         text: "Product Management",
         path: "/demo/cms/products",
         icon: faBoxesStacked,
+        children: [
+            {
+                label: "post_list",
+                text: "List",
+                path: "/demo/cms/products/list",
+                icon: faTableList,
+            },
+            {
+                label: "post_tags",
+                text: "Categories",
+                path: "/demo/cms/products/categories",
+                icon: faTags,
+            }
+        ]
     },
     {
         label: "post",

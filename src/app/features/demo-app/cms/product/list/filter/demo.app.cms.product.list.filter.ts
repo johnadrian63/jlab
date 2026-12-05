@@ -3,6 +3,7 @@ import { FieldTree, FormField, FormRoot } from "@angular/forms/signals";
 
 import { ISearchForm } from "../../../../../shared/search-form/search.form.model";
 import { DemoAppCmsProductFilterSearchService } from "./demo.app.cms.product.list.filter.search.service";
+import { DemoAppCmsProductListPaginationService } from "../demo.app.cms.product.list.pagination.service";
 
 @Component({
     selector: "app-demo-app-cms-product-list-filter",
@@ -11,7 +12,6 @@ import { DemoAppCmsProductFilterSearchService } from "./demo.app.cms.product.lis
         class: "block"
     },
     imports: [FormRoot, FormField],
-    providers: [DemoAppCmsProductFilterSearchService]
 })
 export class DemoAppCmsProductListFilter {
 
@@ -19,5 +19,11 @@ export class DemoAppCmsProductListFilter {
         return this.searchService.searchForm;
     }
 
+    public get count(): number {
+        return this.paginationService.count;
+    }
+
     private readonly searchService: DemoAppCmsProductFilterSearchService = inject(DemoAppCmsProductFilterSearchService);
+    private readonly paginationService: DemoAppCmsProductListPaginationService = inject(DemoAppCmsProductListPaginationService);
+
 }
