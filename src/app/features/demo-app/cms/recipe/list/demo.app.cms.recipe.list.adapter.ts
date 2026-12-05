@@ -4,6 +4,8 @@ import { IRecipeCollection } from "../../../../shared/external-api/dummyjson/mod
 import { DummyJsonRecipeService } from "../../../../shared/external-api/dummyjson/dummyjson.recipe.service";
 import { IRecipeDefaultFilter, IRecipeSearchFilter } from "../../../../shared/external-api/dummyjson/model/recipe/recipe.filter.model";
 
+export type IRecipeListResourceParam = IRecipeDefaultFilter & IRecipeSearchFilter & { tag: string };
+
 export interface IDemoAppCmsRecipeListAdapter<T> {
     visitGetRecipes(handler: DemoAppCmsRecipeListDataHandler): T;
     visitSearchRecipes(handler: DemoAppCmsRecipeListSearchDataHandler): T;
@@ -51,8 +53,6 @@ export class DemoAppCmsRecipeListByMealTypeDataHandler implements IDemoAppCmsRec
         return visitor.visitGetRecipesByMealType(this);
     }
 }
-
-export type IRecipeListResourceParam = IRecipeDefaultFilter & IRecipeSearchFilter & { tag: string };
 
 export class DemoAppCmsRecipeListDataFactory {
     public static create(filter: IRecipeListResourceParam): IDemoAppCmsRecipeListDataHandler {

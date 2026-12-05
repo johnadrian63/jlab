@@ -9,29 +9,28 @@
             />
         </form>
 
-        <select class="rounded-lg border border-gray-300 px-3 py-2 text-sm">
-            <option>All Categories</option>
-            <option>Beauty</option>
-            <option>Fragrances</option>
-            <option>Furniture</option>
+        <select
+            [formField]="filterForm.category"
+            (change)="selectCategoryFilter(categoryFilter.value)"
+            #categoryFilter
+            class="rounded-lg border border-gray-300 px-3 py-2 text-sm cursor-pointer"
+        >
+            <option value="">All Categories</option>
+            @for (category of categoryResource.value(); track category.slug) {
+                <option [value]="category.slug">{{ category.name }}</option>
+            }
         </select>
-
-        <select class="rounded-lg border border-gray-300 px-3 py-2 text-sm">
-            <option>All Availability</option>
-            <option>In Stock</option>
-            <option>Low Stock</option>
-            <option>Out of Stock</option>
-        </select>
-    </div>
-
-    <!-- Results information -->
-    <div class="flex items-center justify-between">
-        <p class="text-sm">Showing  {{count}} products</p>
-        <select class="rounded-lg border border-gray-300 px-3 py-2 text-sm">
-            <option>Newest First</option>
-            <option>Price: Low to High</option>
-            <option>Price: High to Low</option>
-            <option>Highest Rated</option>
+        <select
+            [formField]="filterForm.sort"
+            (change)="selectRatingFilter(sortFilter.value)"
+            #sortFilter
+            class="rounded-lg border border-gray-300 px-3 py-2 text-sm cursor-pointer"
+        >
+            <option value="">Sort</option>
+            <option value="newest_product">Newest First</option>
+            <option value="lowest_price">Price: Low to High</option>
+            <option value="highest_price">Price: High to Low</option>
+            <option value="highest_rating">Highest Rated</option>
         </select>
     </div>
 </div>

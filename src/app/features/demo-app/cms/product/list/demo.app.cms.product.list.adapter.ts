@@ -5,6 +5,7 @@ import { DummyJsonProductService } from "../../../../shared/external-api/dummyjs
 import { IProductDefaultFilter, IProductSearchFilter } from "../../../../shared/external-api/dummyjson/model/product/product.filter.model";
 
 export type IProductListResourceParam = IProductDefaultFilter & IProductSearchFilter & { category: string };
+
 export interface IDemoAppCmsProductListAdapter<T> {
     visitGetProducts(handler: DemoAppCmsProductListDataHandler): T;
     visitSearchProducts(handler: DemoAppCmsProductListSearchDataHandler): T;

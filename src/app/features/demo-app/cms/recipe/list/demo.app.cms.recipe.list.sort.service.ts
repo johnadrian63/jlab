@@ -5,14 +5,13 @@ import { DataCollatorSortRouteService } from "../../../../shared/data-collator/s
 @Injectable()
 export class DemoAppCmsRecipeListSortService extends DataCollatorSortRouteService {
     private readonly sortToRatingMap = new Map<string, string>([
-        ["rating_asc", "lowest"],
-        ["rating_desc", "highest"],
+        ["rating_desc", "highest_rating"],
+        ["rating_asc", "lowest_rating"],
     ]);
     public readonly ratingToSortMap = new Map<string, string[]>([
-        ["lowest", ["rating", "asc"]],
-        ["highest", ["rating", "desc"]],
+        ["highest_rating", ["rating", "desc"]],
+        ["lowest_rating", ["rating", "asc"]],
     ]);
-
     public readonly rating = computed<string | undefined>(() => {
         const sortBy = this.sortBy;
         const order = this.order;
