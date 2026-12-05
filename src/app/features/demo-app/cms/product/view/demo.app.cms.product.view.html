@@ -36,17 +36,24 @@
                     </div>
 
                     <div class="grid grid-cols-4 gap-3 border-t border-gray-100 p-4">
-                        <div
-                            class="flex h-20 items-center justify-center rounded-lg border-2 border-blue-500 p-2"
-                        >
-                            <img
-                                src="https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp"
-                                class="h-full w-full object-contain"
-                                alt="Product image 1"
-                            />
-                        </div>
+                        @for (image of product?.images; track image) {
+                            <div
+                                class="flex h-20 items-center justify-center rounded-lg border-2 border-blue-500 p-2"
+                            >
+                                <app-data-display-thumbnail
+                                    [url]="image"
+                                    classes="h-full w-full object-contain"
+                                ></app-data-display-thumbnail>
+                                <!-- <img
 
-                        <div
+                                    src="https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp"
+                                    class="h-full w-full object-contain"
+                                    alt="Product image 1"
+                                /> -->
+                            </div>
+                        }
+
+                        <!-- <div
                             class="flex h-20 items-center justify-center rounded-lg border border-gray-200 p-2"
                         >
                             <img
@@ -74,7 +81,7 @@
                                 class="h-full w-full object-contain"
                                 alt="Product image 4"
                             />
-                        </div>
+                        </div> -->
                     </div>
                 </div>
 
@@ -93,7 +100,7 @@
                 </div>
 
                 <!-- Reviews -->
-                <div class="rounded-lg border border-gray-200 shadow-sm p-5">
+                <div class="rounded-lg border border-gray-200 shadow-sm p-5 text-x">
                     <div class="mb-5 flex items-center justify-between">
                         <h3 class="font-semibold">Customer Reviews</h3>
                         <span class="text-sm">3 reviews</span>
@@ -118,20 +125,43 @@
                         <div class="h-14 border-l border-gray-200"></div>
                         <div>
                             <p class="text-sm font-medium">Customer feedback</p>
-                            <p class="mt-1 text-xs">Based on 3 customer reviews</p>
+                            <p class="mt-1 text-xs">Based on {{product?.reviews?.length}} customer reviews
+
+                            </p>
                         </div>
                     </div>
 
                     <div class="divide-y divide-gray-100">
-                        <div class="py-4 first:pt-0">
-                            <div class="flex items-center justify-between gap-3">
-                                <p class="text-sm font-semibold">John Doe</p>
-                                <span class="text-xs">2024-05-10</span>
+                        @for (review of product?.reviews; track review.date) {
+                            <div class="py-4 first:pt-0">
+                                <div class="flex items-center justify-between gap-3">
+                                    <p class="text-sm font-semibold">
+                                        <app-data-display-text
+                                            [text]="review.reviewerName!"
+                                        ></app-data-display-text>
+                                    </p>
+                                    <span class="text-xs">
+                                        <!-- 2024-05-10 -->
+                                        <app-data-display-text
+                                            [text]="review.date"
+                                        ></app-data-display-text>
+                                    </span>
+                                </div>
+                                <div class="mt-1 text-sm text-yellow-500">
+                                    <app-data-display-rating
+                                        classes="text-xs"
+                                        [rating]="review.rating"
+                                        [showRatingCount]="false"
+                                    ></app-data-display-rating>
+                                </div>
+                                <p class="mt-2 text-sm leading-6">
+                                    <app-data-display-text
+                                        [text]="review.comment!"
+                                    ></app-data-display-text>
+                                </p>
                             </div>
-                            <div class="mt-1 text-sm text-yellow-500">★★★★☆</div>
-                            <p class="mt-2 text-sm leading-6">Great product! Works as expected.</p>
-                        </div>
-
+                        }
+                        <!--
                         <div class="py-4">
                             <div class="flex items-center justify-between gap-3">
                                 <p class="text-sm font-semibold">Jane Smith</p>
@@ -148,7 +178,7 @@
                             </div>
                             <div class="mt-1 text-sm text-yellow-500">★☆☆☆☆</div>
                             <p class="mt-2 text-sm leading-6">Not quite what I expected.</p>
-                        </div>
+                        </div> -->
                     </div>
                 </div>
             </div>
