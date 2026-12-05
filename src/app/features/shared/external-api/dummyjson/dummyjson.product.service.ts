@@ -2,7 +2,7 @@ import { HttpClient } from "@angular/common/http";
 import { inject, Service } from "@angular/core";
 import { Observable } from "rxjs";
 
-import { IProductCollection } from "./model/product/product.model";
+import { IProduct, IProductCollection } from "./model/product/product.model";
 import { IProductCategory } from "./model/product/product.category.model";
 import { IProductDefaultFilter, IProductSearchFilter } from "./model/product/product.filter.model";
 
@@ -17,6 +17,10 @@ export class DummyJsonProductService {
                 ...filter
             }
         });
+    }
+
+    public getProduct(productId: number): Observable<IProduct> {
+        return this.httpClient.get<IProduct>(`${this.apiUrl}/${productId}`);
     }
 
     public searchProducts(filter: IProductSearchFilter): Observable<IProductCollection> {

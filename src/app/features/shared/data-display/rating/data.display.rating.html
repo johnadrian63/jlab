@@ -1,15 +1,22 @@
-@for (counter of maxRatings; track $index) {
-    @let ratingIndex = $index + 1;
+<div [ngClass]="classes" class="inline-flex items-center">
+    @for (counter of maxRatings; track $index) {
+        @let ratingIndex = $index + 1;
 
-    @if (ratingIndex <= rating() && ratingIndex < rounded()) {
-        @if (ratingIndex === rating()) {
-            <fa-icon [icon]="halfStarIcon" class="text-amber-500"></fa-icon>
+        @if (ratingIndex <= rating() && ratingIndex < rounded()) {
+            @if (ratingIndex === rating()) {
+                <fa-icon [icon]="halfStarIcon" class="text-amber-500"></fa-icon>
+            } @else {
+                <fa-icon [icon]="fullStarIcon" class="text-amber-500"></fa-icon>
+            }
         } @else {
-            <fa-icon [icon]="fullStarIcon" class="text-amber-500"></fa-icon>
+            <fa-icon [icon]="emptyStarIcon" class="text-amber-500"></fa-icon>
         }
-    } @else {
-        <fa-icon [icon]="emptyStarIcon" class="text-amber-500"></fa-icon>
     }
-}
 
-<app-data-display-text classes="font-semibold ml-1" [text]="rating()"></app-data-display-text>
+    @if (showRatingCount()) {
+        <app-data-display-text
+            classes="font-semibold ml-1"
+            [text]="rating()"
+        ></app-data-display-text>
+    }
+</div>

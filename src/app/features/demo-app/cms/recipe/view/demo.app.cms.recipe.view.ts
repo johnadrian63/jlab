@@ -4,6 +4,7 @@ import { IRecipeAdapter } from "../demo.app.cms.model.adapter";
 import { DataDisplayLinkComponent } from "../../../../shared/data-display/link";
 import { DataDisplayTextComponent } from "../../../../shared/data-display/text";
 import { DemoAppCmsRecipeViewService } from "./demo.app.cms.recipe.view.service";
+import { DataDisplayThumbnailComponent } from "../../../../shared/data-display/thumbnail";
 import { DemoAppCmsRecipeViewSkeleton } from "./skeleton/demo.app.cms.recipe.view.skeleton";
 import { DataDisplayRating } from "../../../../shared/data-display/rating/data.display.rating";
 
@@ -11,7 +12,7 @@ import { DataDisplayRating } from "../../../../shared/data-display/rating/data.d
     selector: "app-demo-app-cms-recipe-view",
     templateUrl: "./demo.app.cms.recipe.view.html",
     providers: [DemoAppCmsRecipeViewService],
-    imports: [DataDisplayLinkComponent, DataDisplayTextComponent, DataDisplayRating, DemoAppCmsRecipeViewSkeleton]
+    imports: [DataDisplayLinkComponent, DataDisplayTextComponent, DataDisplayRating, DemoAppCmsRecipeViewSkeleton, DataDisplayThumbnailComponent]
 })
 export class DemoAppCmsRecipeView {
 

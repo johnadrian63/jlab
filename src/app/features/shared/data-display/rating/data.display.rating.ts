@@ -1,4 +1,5 @@
 import { Component, input } from "@angular/core";
+import { NgClass } from "@angular/common";
 import { faStar } from "@fortawesome/free-regular-svg-icons";
 import { FaIconComponent } from "@fortawesome/angular-fontawesome";
 import { faStar as faStarSolid, faStarHalfStroke } from "@fortawesome/free-solid-svg-icons";
@@ -11,7 +12,7 @@ import { DataDisplayAbstractComponent } from "../data.display.abstract.component
 @Component({
     selector: "app-data-display-rating",
     templateUrl: "./data.display.rating.html",
-    imports: [FaIconComponent, DataDisplayTextComponent]
+    imports: [NgClass, FaIconComponent, DataDisplayTextComponent],
 })
 export class DataDisplayRating extends DataDisplayAbstractComponent {
 
@@ -20,6 +21,7 @@ export class DataDisplayRating extends DataDisplayAbstractComponent {
     }
 
     public readonly rating = input.required<number>();
+    public readonly showRatingCount = input<boolean>(true);
     public readonly fullStarIcon = faStarSolid;
     public readonly emptyStarIcon = faStar;
     public readonly halfStarIcon = faStarHalfStroke;
