@@ -1,6 +1,8 @@
 import { Component, computed, effect, inject, model, ModelSignal, signal, WritableSignal } from "@angular/core";
 import { RouterLink, RouterLinkActive, ActivatedRoute, Params, Router } from "@angular/router";
 import { NgClass, NgTemplateOutlet } from "@angular/common";
+import { IconDefinition } from "@fortawesome/free-solid-svg-icons";
+import { FaIconComponent } from "@fortawesome/angular-fontawesome";
 
 import { IDataDisplayVisitor } from "../data.display.visitor.interface";
 import { DataDisplayAbstractComponent } from "../data.display.abstract.component";
@@ -12,7 +14,8 @@ import { DataDisplayAbstractComponent } from "../data.display.abstract.component
         RouterLink,
         RouterLinkActive,
         NgClass,
-        NgTemplateOutlet
+        NgTemplateOutlet,
+        FaIconComponent
     ]
 })
 export class DataDisplayLinkComponent extends DataDisplayAbstractComponent {
@@ -29,17 +32,18 @@ export class DataDisplayLinkComponent extends DataDisplayAbstractComponent {
 
     public readonly text: ModelSignal<string> = model<string>("");
     public readonly url: ModelSignal<string> = model<string>("");
+    public readonly iconRight: ModelSignal<IconDefinition | null> = model<IconDefinition | null>(null);
+    public readonly iconLeft: ModelSignal<IconDefinition | null> = model<IconDefinition | null>(null);
+    public readonly target = model<string>("_self");
+    public readonly returnUrlEnabled: ModelSignal<boolean> = model<boolean>(false);
+    public readonly activeClass: ModelSignal<string> = model<string>("underline");
     public readonly redirectUrl = computed(() => {
         return `${this.url()}${this.returnUrl()}`;
     });
 
-    public readonly returnUrlEnabled: ModelSignal<boolean> = model<boolean>(false);
-    public readonly target = model<string>("_self");
-    public readonly activeClass: ModelSignal<string> = model<string>("underline");
-
     public override classes: string = "hover:underline";
-
     public readonly activatedRoute: ActivatedRoute = inject<ActivatedRoute>(ActivatedRoute);
+
     private readonly router: Router = inject<Router>(Router);
     private readonly returnUrl: WritableSignal<string> = signal<string>("");
 

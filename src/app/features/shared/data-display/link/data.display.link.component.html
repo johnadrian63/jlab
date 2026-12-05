@@ -15,5 +15,11 @@
     </a>
 }
 <ng-template #linkContent>
+    @if (iconLeft()) {
+        <fa-icon class="mr-1" [icon]="iconLeft()!"></fa-icon>
+    }
     <span>{{ text() }}</span>
+    @if (iconRight()) {
+        <fa-icon class="ml-1" [icon]="iconRight()!"></fa-icon>
+    }
 </ng-template>

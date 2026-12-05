@@ -5,17 +5,29 @@ import { ProductAdapter } from "../demo.app.cms.product.model.adapter";
 import { DemoAppCmsProductListCard } from "./card/demo.app.cms.product.list.card";
 import { DemoAppCmsProductListService } from "./demo.app.cms.product.list.service";
 import { DemoAppCmsProductListFilter } from "./filter/demo.app.cms.product.list.filter";
+import { DemoAppCmsProductListSortService } from "./demo.app.cms.product.list.sort.service";
+import { DemoAppCmsProductListSkeleton } from "./skeleton/demo.app.cms.product.list.skeleton";
+import { DemoAppCmsProductFilterService } from "./filter/demo.app.cms.product.list.filter.service";
 import { DemoAppCmsProductListPaginationService } from "./demo.app.cms.product.list.pagination.service";
 import { PageSizeOptions, UiPaginatorComponent } from "../../../../shared/ui/paginator/ui.paginator.component";
+import { DemoAppCmsProductFilterSearchService } from "./filter/demo.app.cms.product.list.filter.search.service";
 
 @Component({
     selector: "app-demo-app-cms-product-list",
     templateUrl: "./demo.app.cms.product.list.html",
+    imports: [
+        UiPaginatorComponent,
+        DemoAppCmsProductListCard,
+        DemoAppCmsProductListFilter,
+        DemoAppCmsProductListSkeleton,
+    ],
     providers: [
         DemoAppCmsProductListService,
-        DemoAppCmsProductListPaginationService
+        DemoAppCmsProductListPaginationService,
+        DemoAppCmsProductFilterSearchService,
+        DemoAppCmsProductFilterService,
+        DemoAppCmsProductListSortService,
     ],
-    imports: [DemoAppCmsProductListCard, UiPaginatorComponent, DemoAppCmsProductListFilter]
 })
 export class DemoAppCmsProductList {
 
@@ -45,7 +57,6 @@ export class DemoAppCmsProductList {
 
     private readonly productListService: DemoAppCmsProductListService = inject(DemoAppCmsProductListService);
     private readonly paginationService: DemoAppCmsProductListPaginationService = inject(DemoAppCmsProductListPaginationService);
-
 
     public handlePageChanged(pageEvent: PageEvent): void {
         this.paginationService.setPaging(pageEvent.pageIndex, pageEvent.pageSize);

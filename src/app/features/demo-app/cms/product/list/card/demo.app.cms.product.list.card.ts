@@ -1,4 +1,5 @@
 import { Component, input } from "@angular/core";
+import { CurrencyPipe } from "@angular/common";
 
 import { DataDisplayTextComponent } from "../../../../../shared/data-display/text";
 import { DataDisplayLinkComponent } from "../../../../../shared/data-display/link";
@@ -8,7 +9,12 @@ import { IProduct } from '../../../../../shared/external-api/dummyjson/model/pro
 @Component({
     selector: "app-demo-app-cms-product-list-card",
     templateUrl: "./demo.app.cms.product.list.card.html",
-    imports: [DataDisplayTextComponent, DataDisplayRating, DataDisplayLinkComponent],
+    imports: [
+        CurrencyPipe,
+        DataDisplayTextComponent,
+        DataDisplayRating,
+        DataDisplayLinkComponent,
+    ],
 })
 export class DemoAppCmsProductListCard {
     public readonly product = input.required<IProduct>();

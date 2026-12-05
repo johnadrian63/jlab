@@ -2,11 +2,11 @@
     class="group overflow-hidden rounded-xl border border-gray-200 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
 >
     <div class="relative aspect-16/10 overflow-hidden">
-        <img
-            [src]="recipe().image"
-            loading="lazy"
-            class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-        />
+        <app-data-display-thumbnail
+            [url]="recipe().image!"
+            classes="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+        ></app-data-display-thumbnail>
+
         <app-data-display-difficulty
             class="absolute left-3 top-3 text-xs font-semibold"
             [value]="recipe().difficulty"
@@ -58,11 +58,13 @@
             </div>
         </div>
 
-        <div class="flex items-center justify-between border-t border-gray-100 pt-4">
+        <div class="border-t border-gray-100 pt-4">
             <app-data-display-link
                 [url]="url"
                 text="View Details"
-                classes="text-sm font-semibold text-cyan-600 hover:text-cyan-700"
+                activeClass=""
+                [returnUrlEnabled]="true"
+                classes="w-full rounded-lg border border-gray-300 py-2 text-sm font-medium block text-center"
             ></app-data-display-link>
         </div>
     </div>

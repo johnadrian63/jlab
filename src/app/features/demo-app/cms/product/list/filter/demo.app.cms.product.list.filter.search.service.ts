@@ -4,5 +4,5 @@ import { SearchFormRouteService } from "../../../../../shared/search-form/search
 
 @Injectable()
 export class DemoAppCmsProductFilterSearchService extends SearchFormRouteService {
-    protected override excludedParams: string[] = ["cuisine"];
+    protected override excludedParams: string[] = ["category"];
 }

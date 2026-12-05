@@ -7,16 +7,16 @@ import { TableBuilderDataDisplayHeaderComponent } from "../../../../../shared/ta
 export const demoAppCmsPostTagsTableBuilderHeaderMapper: Map<keyof IPostTagAdapter, ITableBuilderColumnHeaderConfig>
     = new Map<keyof IPostTagAdapter, ITableBuilderColumnHeaderConfig>([
         [
-            "slug",
+            "name",
             {
-                label: "Slug",
+                label: "Name",
                 renderer: TableBuilderDataDisplayHeaderComponent
             }
         ],
         [
-            "name",
+            "slug",
             {
-                label: "Name",
+                label: "Slug",
                 renderer: TableBuilderDataDisplayHeaderComponent
             }
         ],
@@ -32,13 +32,13 @@ export const demoAppCmsPostTagsTableBuilderHeaderMapper: Map<keyof IPostTagAdapt
 export const demoAppCmsPostTagsTableBuilderMapper: Map<keyof IPostTagAdapter, ITableBuilderColumnConfig>
     = new Map<keyof IPostTagAdapter, ITableBuilderColumnConfig>([
         [
-            "slug",
+            "name",
             {
                 renderer: DataDisplayTextComponent
             }
         ],
         [
-            "name",
+            "slug",
             {
                 renderer: DataDisplayTextComponent
             }
