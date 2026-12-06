@@ -13,7 +13,7 @@
                 <app-data-display-link
                     [iconLeft]="backIcon"
                     text="Back"
-                    url="list"
+                    url="list-view"
                     activeClass="''"
                     [returnUrlEnabled]="true"
                     classes="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium"
@@ -26,64 +26,9 @@
             <!-- Left Column -->
             <div class="space-y-6 xl:col-span-5">
                 <!-- Product Gallery -->
-                <div class="overflow-hidden rounded-lg border border-gray-200 shadow-sm">
-                    <div class="flex h-96 items-center justify-center bg-gray-50 p-6">
-                        <img
-                            [src]="product?.thumbnail"
-                            loading="lazy"
-                            class="h-full w-full object-contain"
-                        />
-                    </div>
-
-                    <div class="grid grid-cols-4 gap-3 border-t border-gray-100 p-4">
-                        @for (image of product?.images; track image) {
-                            <div
-                                class="flex h-20 items-center justify-center rounded-lg border-2 border-blue-500 p-2"
-                            >
-                                <app-data-display-thumbnail
-                                    [url]="image"
-                                    classes="h-full w-full object-contain"
-                                ></app-data-display-thumbnail>
-                                <!-- <img
-
-                                    src="https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp"
-                                    class="h-full w-full object-contain"
-                                    alt="Product image 1"
-                                /> -->
-                            </div>
-                        }
-
-                        <!-- <div
-                            class="flex h-20 items-center justify-center rounded-lg border border-gray-200 p-2"
-                        >
-                            <img
-                                src="https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/2.webp"
-                                class="h-full w-full object-contain"
-                                alt="Product image 2"
-                            />
-                        </div>
-
-                        <div
-                            class="flex h-20 items-center justify-center rounded-lg border border-gray-200 p-2"
-                        >
-                            <img
-                                src="https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/3.webp"
-                                class="h-full w-full object-contain"
-                                alt="Product image 3"
-                            />
-                        </div>
-
-                        <div
-                            class="flex h-20 items-center justify-center rounded-lg border border-gray-200 p-2"
-                        >
-                            <img
-                                src="https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/4.webp"
-                                class="h-full w-full object-contain"
-                                alt="Product image 4"
-                            />
-                        </div> -->
-                    </div>
-                </div>
+                <app-demo-cms-product-gallery
+                    [images]="product?.images!"
+                ></app-demo-cms-product-gallery>
 
                 <!-- Tags -->
                 <div class="rounded-lg border border-gray-200 p-5 shadow-sm">
@@ -125,8 +70,8 @@
                         <div class="h-14 border-l border-gray-200"></div>
                         <div>
                             <p class="text-sm font-medium">Customer feedback</p>
-                            <p class="mt-1 text-xs">Based on {{product?.reviews?.length}} customer reviews
-
+                            <p class="mt-1 text-xs">
+                                Based on {{ product?.reviews?.length }} customer reviews
                             </p>
                         </div>
                     </div>
@@ -161,24 +106,6 @@
                                 </p>
                             </div>
                         }
-                        <!--
-                        <div class="py-4">
-                            <div class="flex items-center justify-between gap-3">
-                                <p class="text-sm font-semibold">Jane Smith</p>
-                                <span class="text-xs">2024-05-12</span>
-                            </div>
-                            <div class="mt-1 text-sm text-yellow-500">★★★☆☆</div>
-                            <p class="mt-2 text-sm leading-6">Decent quality for the price.</p>
-                        </div>
-
-                        <div class="py-4 last:pb-0">
-                            <div class="flex items-center justify-between gap-3">
-                                <p class="text-sm font-semibold">Mike Johnson</p>
-                                <span class="text-xs">2024-05-15</span>
-                            </div>
-                            <div class="mt-1 text-sm text-yellow-500">★☆☆☆☆</div>
-                            <p class="mt-2 text-sm leading-6">Not quite what I expected.</p>
-                        </div> -->
                     </div>
                 </div>
             </div>
@@ -193,12 +120,10 @@
                         >
                             Beauty
                         </span>
-
-                        <span
-                            class="rounded-full bg-green-50 px-2.5 py-1 text-xs font-medium text-green-700"
-                        >
-                            In Stock
-                        </span>
+                        <app-data-display-stock-status
+                            [status]="product?.availabilityStatus!"
+                            classes="text-xs font-medium"
+                        ></app-data-display-stock-status>
                     </div>
 
                     <h2 class="text-2xl font-semibold">

@@ -1,0 +1,17 @@
+<app-data-display-thumbnail
+    (click)="open()"
+    [url]="thumbnail()"
+    height="100px"
+    width="100px"
+    classes="cursor-pointer"
+></app-data-display-thumbnail>
+
+<ng-template #galleryTmpl>
+    <h2 mat-dialog-title>{{ title() }}</h2>
+    <mat-dialog-content class="max-h-screen!">
+        <app-demo-cms-product-gallery [images]="images()"></app-demo-cms-product-gallery>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <button matButton mat-dialog-close cdkFocusInitial>Close</button>
+    </mat-dialog-actions>
+</ng-template>

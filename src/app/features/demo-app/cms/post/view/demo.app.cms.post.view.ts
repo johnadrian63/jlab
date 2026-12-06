@@ -8,14 +8,14 @@ import { PostAdapter } from "../demo.app.cms.post.model.adapter";
 import { DataDisplayTextComponent } from "../../../../shared/data-display/text";
 import { DataDisplayLinkComponent } from "../../../../shared/data-display/link";
 import { DemoAppCmsPostViewComment } from "./comments/demo.app.cms.post.view.comment";
-import { DemoAppCmsPostDisplayTags } from "../display/tags/demo.app.cms.post.display.tags";
+import { DataDisplayTags } from "../../../../shared/data-display/tags/data.display.tags";
 
 @Component({
     selector: "app-demo-cms-app-post-view",
     templateUrl: "./demo.app.cms.post.view.html",
     imports: [
         DataDisplayTextComponent,
-        DemoAppCmsPostDisplayTags,
+        DataDisplayTags,
         FaIconComponent,
         DataDisplayLinkComponent,
         DemoAppCmsPostViewComment

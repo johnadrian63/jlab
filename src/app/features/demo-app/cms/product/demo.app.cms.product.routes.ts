@@ -10,7 +10,11 @@ export const demoAppCmsProductRoutes: Routes = [
                 pathMatch: "full"
             },
             {
-                path: "list",
+                path: "list-view",
+                loadComponent: () => import("./table/demo.app.cms.product.table").then((c) => c.DemoAppCmsProductTable),
+            },
+            {
+                path: "gallery-view",
                 loadComponent: () => import("./list/demo.app.cms.product.list").then((c) => c.DemoAppCmsProductList),
             },
             {

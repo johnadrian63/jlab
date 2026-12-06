@@ -14,8 +14,8 @@ import { DataDisplayThumbnailComponent } from "../../../../../shared/data-displa
 import { DataDisplayRadioButtonComponent } from "../../../../../shared/data-display/radio-button";
 import { demoAppCmsPostListTableBuilderMapper } from "./demo.app.cms.post.list.table.builder.config";
 import { IDataDisplayVisitor } from "../../../../../shared/data-display/data.display.visitor.interface";
+import { DataDisplayTags, IDataDisplayTagsVisitor } from "../../../../../shared/data-display/tags/data.display.tags";
 import { DemoAppCmsPostDisplayView, IDemoAppCmsPostDisplayViewVisitor } from "../../display/view/demo.app.cms.post.display.view";
-import { DemoAppCmsPostDisplayTags, IDemoAppCmsPostDisplayTagsVisitor } from "../../display/tags/demo.app.cms.post.display.tags";
 import { DemoAppCmsPostDisplayReaction, IDemoAppCmsPostDisplayReactionVisitor } from "../../display/reaction/demo.app.cms.post.display.reaction";
 import { DemoAppCmsPostDisplayTextPreview, IDemoAppCmsPostDisplayTextPreviewVisitor } from "../../display/text-preview/demo.app.cms.post.display.text.preview";
 
@@ -40,7 +40,8 @@ export class DemoAppCmsPostListTableBuilderColumnDataVisitor
     IDemoAppCmsPostDisplayReactionVisitor<void>,
     IDemoAppCmsPostDisplayViewVisitor<void>,
     IDemoAppCmsPostDisplayTextPreviewVisitor<void>,
-    IDemoAppCmsPostDisplayTagsVisitor<void> {
+    IDataDisplayTagsVisitor<void> {
+
     constructor(
         protected readonly columnKey: keyof IPostAdapter,
         protected readonly row: IPostAdapter
@@ -65,7 +66,7 @@ export class DemoAppCmsPostListTableBuilderColumnDataVisitor
         component.maxLength.set(30);
     }
 
-    public visitTags(component: DemoAppCmsPostDisplayTags): void {
+    public visitTags(component: DataDisplayTags): void {
         component.tags.set(this.row.tags);
     }
 

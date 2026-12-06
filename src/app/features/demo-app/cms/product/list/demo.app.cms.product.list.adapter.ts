@@ -47,6 +47,11 @@ export class DemoAppCmsProductListDataFactory {
         const { limit, skip, sortBy, order, category, q } = filter;
 
         const defaultFilter: IProductDefaultFilter = { limit, skip };
+        
+        if (limit !== undefined && skip !== undefined) {
+            defaultFilter.limit = limit;
+            defaultFilter.skip = limit * skip;
+        }
 
         if (sortBy && order) {
             defaultFilter.sortBy = sortBy;

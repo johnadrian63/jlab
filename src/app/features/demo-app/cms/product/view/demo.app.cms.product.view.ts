@@ -6,10 +6,12 @@ import { CurrencyPipe } from "@angular/common";
 import { ProductAdapter } from "../demo.app.cms.product.model.adapter";
 import { DataDisplayTextComponent } from "../../../../shared/data-display/text";
 import { DataDisplayLinkComponent } from "../../../../shared/data-display/link";
+import { DemoAppCmsProductGallery } from "../gallery/demo.app.cms.product.gallery";
 import { DemoAppCmsProductViewService } from "./demo.app.cms.product.view.service";
 import { DataDisplayThumbnailComponent } from "../../../../shared/data-display/thumbnail";
 import { DemoAppCmsProductViewSkeleton } from "./skeleton/demo.app.cms.product.view.skeleton";
 import { DataDisplayRating } from "../../../../shared/data-display/rating/data.display.rating";
+import { DataDisplayStockStatusComponent } from "../display/stock-status/data.display.stock.status.component";
 
 @Component({
     selector: "app-demo-app-cms-product-view",
@@ -21,7 +23,9 @@ import { DataDisplayRating } from "../../../../shared/data-display/rating/data.d
         DataDisplayLinkComponent,
         CurrencyPipe,
         DataDisplayRating,
-        DataDisplayThumbnailComponent
+        DataDisplayThumbnailComponent,
+        DataDisplayStockStatusComponent,
+        DemoAppCmsProductGallery
     ],
     providers: [
         DemoAppCmsProductViewService

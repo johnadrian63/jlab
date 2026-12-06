@@ -1,0 +1,20 @@
+<div class="rounded-lg border border-gray-200 shadow-sm">
+    <div class="flex items-center justify-center p-6 max-h-[45vh]">
+        <img [src]="thumbnail()" loading="lazy" class="h-full w-full object-contain max-h-[45vh]" />
+    </div>
+
+    <div class="grid grid-cols-4 gap-3 border-t border-gray-100 p-4">
+        @for (image of images(); track image) {
+            <div
+                [ngClass]="{ 'border-blue-500! -translate-y-1': image === thumbnail() }"
+                class="flex hs-20 items-center justify-center rounded-lg border-2 border-gray-200 p-2 transition hover:-translate-y-1 hover:shadow-md cursor-pointer"
+            >
+                <app-data-display-thumbnail
+                    (click)="setImage(image)"
+                    [url]="image"
+                    classes="h-full w-full object-contain max-h-[calc(10vh)]"
+                ></app-data-display-thumbnail>
+            </div>
+        }
+    </div>
+</div>

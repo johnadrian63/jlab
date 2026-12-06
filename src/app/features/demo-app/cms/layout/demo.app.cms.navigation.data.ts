@@ -24,8 +24,14 @@ export const demoAppCmsNavigationData: ICmsMenuItem[] = [
         children: [
             {
                 label: "post_list",
-                text: "Products",
-                path: "/demo/cms/products/list",
+                text: "List View",
+                path: "/demo/cms/products/list-view",
+                icon: faTableList,
+            },
+            {
+                label: "post_list",
+                text: "Gallery View",
+                path: "/demo/cms/products/gallery-view",
                 icon: faTableList,
             },
             {

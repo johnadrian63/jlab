@@ -1,6 +1,11 @@
+import { ITableBuilderRowData } from "../../../shared/table-builder";
 import { IProduct, IProductDimension, IProductMeta, IProductReview } from "../../../shared/external-api/dummyjson/model/product/product.model";
 
-export class ProductAdapter implements IProduct {
+export class ProductAdapter implements IProduct, ITableBuilderRowData {
+
+    public get rowId(): number {
+        return this.data.id;
+    }
 
     public get id(): number {
         return this.data.id;
