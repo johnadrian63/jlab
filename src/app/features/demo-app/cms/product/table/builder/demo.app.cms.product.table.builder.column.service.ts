@@ -58,6 +58,7 @@ class DemoAppCmsUserListTableBuilderDataVisitor implements
     public visitLink(component: DataDisplayLinkComponent): void {
         component.text.set(this.row.title);
         component.url.set(`view/${this.row.id}`);
+        component.returnUrlEnabled.set(true);
     }
 
     public visitRating(component: DataDisplayRating): void {

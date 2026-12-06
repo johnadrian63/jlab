@@ -47,6 +47,13 @@ export const demoAppCmsProductTableBuilderHeaderMapper: Map<keyof ProductAdapter
             }
         ],
         [
+            "availabilityStatus",
+            {
+                label: "Availability Status",
+                renderer: TableBuilderDataDisplayHeaderComponent
+            }
+        ],
+        [
             "category",
             {
                 label: "Category",
@@ -85,13 +92,6 @@ export const demoAppCmsProductTableBuilderHeaderMapper: Map<keyof ProductAdapter
             "minimumOrderQuantity",
             {
                 label: "Min. Order Qty.",
-                renderer: TableBuilderDataDisplayHeaderComponent
-            }
-        ],
-        [
-            "availabilityStatus",
-            {
-                label: "Availability Status",
                 renderer: TableBuilderDataDisplayHeaderComponent
             }
         ],
@@ -160,6 +160,12 @@ export const demoAppCmsProductTableBuilderMapper: Map<keyof ProductAdapter, ITab
             }
         ],
         [
+            "availabilityStatus",
+            {
+                renderer: DataDisplayStockStatusComponent
+            }
+        ],
+        [
             "category",
             {
                 renderer: DataDisplayTextComponent
@@ -193,12 +199,6 @@ export const demoAppCmsProductTableBuilderMapper: Map<keyof ProductAdapter, ITab
             "minimumOrderQuantity",
             {
                 renderer: DataDisplayTextComponent
-            }
-        ],
-        [
-            "availabilityStatus",
-            {
-                renderer: DataDisplayStockStatusComponent
             }
         ],
         [

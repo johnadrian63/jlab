@@ -6,9 +6,9 @@ import { faArrowLeftLong } from "@fortawesome/free-solid-svg-icons";
 import { UserAdapter } from "../demo.app.cms.user.model.adapter";
 import { DemoAppCmsUserViewPost } from "./post/demo.app.cms.user.view.post";
 import { DataDisplayTextComponent } from "../../../../shared/data-display/text";
-import { DataDisplayLinkComponent } from "../../../../shared/data-display/link";
 import { DataDisplayThumbnailComponent } from "../../../../shared/data-display/thumbnail";
 import { DemoAppCmsUserDisplayRole } from "../display/role/demo.app.cms.user.display.role";
+import { DataDisplayNavigateBackComponent } from "../../../../shared/data-display/navigate-link/data.display.navigate.back";
 
 @Component({
     selector: "app-demo-app-cms-user-view",
@@ -18,8 +18,8 @@ import { DemoAppCmsUserDisplayRole } from "../display/role/demo.app.cms.user.dis
         DataDisplayTextComponent,
         DemoAppCmsUserDisplayRole,
         DataDisplayThumbnailComponent,
-        DataDisplayLinkComponent,
-        DemoAppCmsUserViewPost
+        DemoAppCmsUserViewPost,
+        DataDisplayNavigateBackComponent
     ],
 })
 export class DemoAppCmsUserView {
@@ -30,7 +30,7 @@ export class DemoAppCmsUserView {
     });
 
     public readonly backIcon = faArrowLeftLong;
-    
+
     private readonly route: ActivatedRoute = inject<ActivatedRoute>(ActivatedRoute);
     private readonly data: Signal<Data> = toSignal(this.route.data, { requireSync: true });
 }

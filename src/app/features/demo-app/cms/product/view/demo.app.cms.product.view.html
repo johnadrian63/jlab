@@ -10,14 +10,12 @@
             </div>
 
             <div class="flex gap-2">
-                <app-data-display-link
-                    [iconLeft]="backIcon"
+                <app-data-display-navigate-back
+                    defaultPath="../../list-view"
                     text="Back"
-                    url="list-view"
-                    activeClass="''"
-                    [returnUrlEnabled]="true"
+                    [iconLeft]="backIcon"
                     classes="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium"
-                ></app-data-display-link>
+                ></app-data-display-navigate-back>
             </div>
         </div>
 
