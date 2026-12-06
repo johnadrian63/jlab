@@ -11,7 +11,7 @@ import { DataDisplayAbstractComponent } from "../data.display.abstract.component
 })
 export class DataDisplayTags extends DataDisplayAbstractComponent {
     public readonly tags: ModelSignal<string[]> = model.required<string[]>();
-    public override classes: string = "border border-gray-300 inline-flex  px-2 py-1 rounded-3xl mr-1 mb-1 text-xs";
+    public override classes: string = "border border-gray-300 inline-flex  px-2 py-1 rounded mr-1 mb-1 text-xs";
 
     public override accept<T>(visitor: IDataDisplayTagsVisitor<T>): T {
         return visitor.visitTags(this);

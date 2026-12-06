@@ -1,17 +1,6 @@
 <!-- Filters -->
 <div class="rounded-xl border border-gray-200 p-5">
-    <div class="flex flex-wrap items-center justify-between gap-4">
-        <h2 class="text-sm font-semibold">Filters</h2>
-
-        <button
-            (click)="clearFilters()"
-            class="text-sm cursor-pointer font-medium text-blue-600 hover:text-blue-700"
-        >
-            Clear filters
-        </button>
-    </div>
-
-    <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <!-- Role -->
         <div>
             <label for="role" class="mb-2 block text-sm font-medium">Role</label>
@@ -27,13 +16,14 @@
             </select>
         </div>
 
-        <!-- Hair Color -->
+        <!-- Eye Color -->
         <div>
-            <label for="hair" class="mb-2 block text-sm font-medium">Eye Color</label>
+            <label for="eyeColor" class="mb-2 block text-sm font-medium">Eye Color</label>
             <select
                 [value]="filterModel().eyeColor"
                 (change)="selectFilter('eyeColor', $any($event.target).value)"
                 class="w-full cursor-pointer rounded-lg border border-gray-200 bg-transparent px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                id="eyeColor"
             >
                 <option value="">All eye colors</option>
                 <option value="Blue">Blue</option>
@@ -54,6 +44,7 @@
                 [value]="filterModel().gender"
                 (change)="selectFilter('gender', $any($event.target).value)"
                 class="w-full cursor-pointer rounded-lg border border-gray-200 bg-transparent px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                id="gender"
             >
                 <option value="">All genders</option>
                 <option value="male">Male</option>
@@ -61,19 +52,30 @@
             </select>
         </div>
 
-        <!-- Age -->
+        <!-- Age Range and Clear Filters -->
         <div>
             <label for="age" class="mb-2 block text-sm font-medium">Age Range</label>
-            <select
-                [value]="filterModel().age"
-                (change)="selectFilter('age', $any($event.target).value)"
-                class="w-full cursor-pointer rounded-lg border border-gray-200 bg-transparent px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
-            >
-                <option value="">All ages</option>
-                @for (age of getAgeValues(); track age) {
-                    <option [value]="age">{{ age }}</option>
-                }
-            </select>
+            <div class="flex items-center gap-2">
+                <select
+                    [value]="filterModel().age"
+                    (change)="selectFilter('age', $any($event.target).value)"
+                    class="min-w-0 flex-1 cursor-pointer rounded-lg border border-gray-200 bg-transparent px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                    id="age"
+                >
+                    <option value="">All ages</option>
+                    @for (age of getAgeValues(); track age) {
+                        <option [value]="age">{{ age }}</option>
+                    }
+                </select>
+
+                <button
+                    type="button"
+                    (click)="clearFilters()"
+                    class="shrink-0 cursor-pointer text-sm font-medium text-blue-600 hover:text-blue-700"
+                >
+                    Clear
+                </button>
+            </div>
         </div>
     </div>
 </div>
