@@ -18,12 +18,10 @@ export class DemoAppCmsProductTableBuilderColumnHeaderService extends TableBuild
             let sortable = false;
             let movable = false;
             let freezed = false;
-            let width = "";
+            let width = "170px";
 
-            if (["firstName", "email", "university", "companyName"].includes(key)) {
-                width = "250px";
-            } else {
-                width = "170px";
+            if (key === "id") {
+                width = "130px";
             }
 
             this.headers.set(key, new TableBuilderHeaderCellData(
