@@ -9,14 +9,13 @@
                 <p class="mt-1 text-sm">View recipe information and cooking instructions.</p>
             </div>
 
-            <app-data-display-link
-                text="Back to Recipes"
-                url="../recipes"
-                activeClass="''"
-                [returnUrlEnabled]="true"
+            <app-data-display-navigate-back
+                defaultPath="../recipes"
+                text="Back"
+                [iconLeft]="backIcon"
                 class="inline-flex items-center justify-center"
                 classes="rounded-lg cursor-pointer border border-gray-300 px-4 py-2 text-sm font-medium "
-            />
+            ></app-data-display-navigate-back>
         </div>
 
         <!-- Recipe Overview -->

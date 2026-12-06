@@ -7,13 +7,13 @@
         </div>
 
         <div class="flex gap-2">
-            <app-data-display-link
+            <app-data-display-navigate-back
+                defaultPath="../../"
                 text="Back"
-                url="../../"
-                activeClass="''"
-                [returnUrlEnabled]="true"
+                activeClass=""
+                [iconLeft]="backIcon"
                 classes="rounded-lg cursor-pointer border border-gray-300 px-4 py-2 text-sm font-medium"
-            ></app-data-display-link>
+            ></app-data-display-navigate-back>
         </div>
     </div>
 

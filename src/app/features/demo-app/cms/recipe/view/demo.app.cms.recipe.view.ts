@@ -1,4 +1,5 @@
 import { Component, inject } from "@angular/core";
+import { faArrowLeftLong } from "@fortawesome/free-solid-svg-icons";
 
 import { IRecipeAdapter } from "../demo.app.cms.model.adapter";
 import { DataDisplayLinkComponent } from "../../../../shared/data-display/link";
@@ -7,12 +8,13 @@ import { DemoAppCmsRecipeViewService } from "./demo.app.cms.recipe.view.service"
 import { DataDisplayThumbnailComponent } from "../../../../shared/data-display/thumbnail";
 import { DemoAppCmsRecipeViewSkeleton } from "./skeleton/demo.app.cms.recipe.view.skeleton";
 import { DataDisplayRating } from "../../../../shared/data-display/rating/data.display.rating";
+import { DataDisplayNavigateBackComponent } from "../../../../shared/data-display/navigate-link/data.display.navigate.back";
 
 @Component({
     selector: "app-demo-app-cms-recipe-view",
     templateUrl: "./demo.app.cms.recipe.view.html",
     providers: [DemoAppCmsRecipeViewService],
-    imports: [DataDisplayLinkComponent, DataDisplayTextComponent, DataDisplayRating, DemoAppCmsRecipeViewSkeleton, DataDisplayThumbnailComponent]
+    imports: [DataDisplayLinkComponent, DataDisplayTextComponent, DataDisplayRating, DemoAppCmsRecipeViewSkeleton, DataDisplayThumbnailComponent, DataDisplayNavigateBackComponent]
 })
 export class DemoAppCmsRecipeView {
 
@@ -27,6 +29,8 @@ export class DemoAppCmsRecipeView {
     public get isLoading(): boolean {
         return this.recipeViewService.isLoading();
     }
+
+    public readonly backIcon = faArrowLeftLong;
 
     private readonly recipeViewService = inject<DemoAppCmsRecipeViewService>(DemoAppCmsRecipeViewService);
 }

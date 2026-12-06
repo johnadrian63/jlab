@@ -10,14 +10,12 @@
             </div>
 
             <div class="flex gap-2">
-                <app-data-display-link
-                    [iconLeft]="backIcon"
+                <app-data-display-navigate-back
+                    defaultPath="../../list-view"
                     text="Back"
-                    url="list-view"
-                    activeClass="''"
-                    [returnUrlEnabled]="true"
+                    [iconLeft]="backIcon"
                     classes="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium"
-                ></app-data-display-link>
+                ></app-data-display-navigate-back>
             </div>
         </div>
 
@@ -52,7 +50,6 @@
                 >
                     <div class="mb-5 flex items-center justify-between">
                         <h3 class="font-semibold">Customer Reviews</h3>
-                        <span class="text-sm">3 reviews</span>
                     </div>
 
                     <div class="mb-5 flex items-center gap-4 rounded-lg p-4">
@@ -119,11 +116,15 @@
                 <!-- Basic Information and Pricing -->
                 <div class="order-2 rounded-lg border border-gray-200 p-5 shadow-sm xl:order-none">
                     <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-                        <span
+                        <!-- <span
                             class="rounded-full bg-purple-50 px-2.5 py-1 text-xs font-medium text-purple-700"
                         >
                             Beauty
-                        </span>
+                        </span> -->
+                        <app-data-display-text
+                            class="rounded bg-purple-50 px-2.5 py-1 text-xs font-medium text-purple-700 border border-purple-700"
+                            [text]="product?.category!"
+                        ></app-data-display-text>
                         <app-data-display-stock-status
                             [status]="product?.availabilityStatus!"
                             classes="text-xs font-medium"
@@ -141,19 +142,19 @@
                     </p>
 
                     <div class="mt-5 flex flex-wrap items-center gap-3">
+                        <app-data-display-product-discount
+                            [price]="product?.price!"
+                            [discount]="product?.discountPercentage!"
+                            classes="text-3xl font-bold"
+                        ></app-data-display-product-discount>
+                        <app-data-display-currency
+                            classes="text-lg line-through"
+                            [value]="product?.price!"
+                        ></app-data-display-currency>
                         <app-data-display-text
-                            class="text-3xl font-bold"
-                            [text]="`${(product?.price! | currency: 'USD')}`"
+                            classes="rounded-md bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-600"
+                            [text]="`${product?.discountPercentage!}% OFF`"
                         ></app-data-display-text>
-                        <app-data-display-text
-                            class="text-lg line-through"
-                            [text]="`${(product?.discountPercentage! | currency: 'USD')}`"
-                        ></app-data-display-text>
-                        <span
-                            class="rounded-md bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-600"
-                        >
-                            10.5% OFF
-                        </span>
                     </div>
 
                     <div
@@ -231,25 +232,6 @@
                             </p>
                             <p class="mt-1 text-xs">Product weight</p>
                         </div>
-                    </div>
-
-                    <div class="mt-5 border-t border-gray-100 pt-5">
-                        <div class="flex items-center justify-between gap-3">
-                            <span class="text-sm">Stock availability</span>
-                            <app-data-display-text
-                                class="text-sm font-medium text-green-600"
-                                [text]="product?.availabilityStatus!"
-                            ></app-data-display-text>
-                        </div>
-
-                        <div class="mt-2 h-2 overflow-hidden rounded-full">
-                            <div class="h-full w-3/4 rounded-full bg-green-500"></div>
-                        </div>
-                        <p class="mt-2 text-xs">
-                            <app-data-display-text
-                                [text]="`${product?.stock} units in inventory`"
-                            ></app-data-display-text>
-                        </p>
                     </div>
                 </div>
 

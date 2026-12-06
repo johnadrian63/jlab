@@ -6,7 +6,7 @@
     <a
         [routerLink]="url()"
         [routerLinkActive]="activeClass()"
-        [queryParams]="returnUrlEnabled() ? queryParams : {}"
+        [queryParams]="returnUrlEnabled() ? { returnUrl: returnUrl() } : {}"
         [target]="target()"
         [relativeTo]="activatedRoute.parent"
         [ngClass]="classes"
