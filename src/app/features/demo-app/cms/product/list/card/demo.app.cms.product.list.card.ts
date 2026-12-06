@@ -5,6 +5,7 @@ import { DataDisplayTextComponent } from "../../../../../shared/data-display/tex
 import { DataDisplayLinkComponent } from "../../../../../shared/data-display/link";
 import { DataDisplayRating } from "../../../../../shared/data-display/rating/data.display.rating";
 import { IProduct } from '../../../../../shared/external-api/dummyjson/model/product/product.model';
+import { DataDisplayStockStatusComponent } from "../../display/stock-status/data.display.stock.status.component";
 
 @Component({
     selector: "app-demo-app-cms-product-list-card",
@@ -14,6 +15,7 @@ import { IProduct } from '../../../../../shared/external-api/dummyjson/model/pro
         DataDisplayTextComponent,
         DataDisplayRating,
         DataDisplayLinkComponent,
+        DataDisplayStockStatusComponent
     ],
 })
 export class DemoAppCmsProductListCard {

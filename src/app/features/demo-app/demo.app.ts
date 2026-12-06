@@ -3,7 +3,6 @@ import { ActivatedRoute, RouterModule, RouterOutlet } from "@angular/router";
 
 @Component({
     selector: "app-demo-app",
-    styleUrl: "./demo.app.css",
     templateUrl: "./demo.app.html",
     imports: [RouterOutlet, RouterModule],
 })

@@ -14,10 +14,10 @@
                 classes="rounded-full bg-purple-50 px-2.5 py-1 text-xs font-medium text-purple-700"
                 [text]="product().category"
             ></app-data-display-text>
-            <app-data-display-text
-                classes="rounded-full bg-green-50 px-2.5 py-1 text-xs font-medium text-green-700"
-                [text]="product().availabilityStatus"
-            ></app-data-display-text>
+            <app-data-display-stock-status
+                [status]="product().availabilityStatus"
+                classes="text-xs font-medium"
+            ></app-data-display-stock-status>
         </div>
 
         <div>
