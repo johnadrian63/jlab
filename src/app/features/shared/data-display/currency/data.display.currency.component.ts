@@ -1,5 +1,5 @@
 import { Component, model, ModelSignal } from "@angular/core";
-import { CurrencyPipe } from "@angular/common";
+import { CurrencyPipe, NgClass } from "@angular/common";
 
 import { IDataDisplayVisitor } from "../data.display.visitor.interface";
 import { DataDisplayAbstractComponent } from "../data.display.abstract.component";
@@ -7,7 +7,7 @@ import { DataDisplayAbstractComponent } from "../data.display.abstract.component
 @Component({
     selector: "app-data-display-currency",
     templateUrl: "./data.display.currency.component.html",
-    imports: [CurrencyPipe]
+    imports: [NgClass, CurrencyPipe]
 })
 export class DataDisplayCurrencyComponent extends DataDisplayAbstractComponent {
     public readonly value: ModelSignal<number> = model<number>(0);

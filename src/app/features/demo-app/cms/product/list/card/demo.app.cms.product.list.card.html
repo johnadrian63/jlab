@@ -31,14 +31,15 @@
 
         <div class="flex items-center justify-between">
             <div>
-                <app-data-display-text
+                <app-data-display-product-discount
+                    [price]="product().price"
+                    [discount]="product().discountPercentage"
                     classes="text-lg font-bold"
-                    [text]="`${(product().price | currency: 'USD')}`"
-                ></app-data-display-text>
-                <app-data-display-text
+                ></app-data-display-product-discount>
+                <app-data-display-currency
                     classes="ml-1 text-sm line-through"
-                    [text]="`${(product().discountPercentage | currency: 'USD')}`"
-                ></app-data-display-text>
+                    [value]="product().price"
+                ></app-data-display-currency>
             </div>
 
             <div class="flex items-center gap-1 text-sm">

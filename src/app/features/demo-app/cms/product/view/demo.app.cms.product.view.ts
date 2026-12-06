@@ -1,6 +1,5 @@
 import { Component, inject } from "@angular/core";
 import { faArrowLeftLong } from "@fortawesome/free-solid-svg-icons";
-import { CurrencyPipe } from "@angular/common";
 
 import { ProductAdapter } from "../demo.app.cms.product.model.adapter";
 import { DataDisplayTextComponent } from "../../../../shared/data-display/text";
@@ -9,7 +8,9 @@ import { DemoAppCmsProductViewService } from "./demo.app.cms.product.view.servic
 import { DataDisplayThumbnailComponent } from "../../../../shared/data-display/thumbnail";
 import { DemoAppCmsProductViewSkeleton } from "./skeleton/demo.app.cms.product.view.skeleton";
 import { DataDisplayRating } from "../../../../shared/data-display/rating/data.display.rating";
+import { DataDisplayProductDiscount } from "../display/product-discount/data.display.product.discount";
 import { DataDisplayStockStatusComponent } from "../display/stock-status/data.display.stock.status.component";
+import { DataDisplayCurrencyComponent } from "../../../../shared/data-display/currency/data.display.currency.component";
 import { DataDisplayNavigateBackComponent } from "../../../../shared/data-display/navigate-link/data.display.navigate.back";
 
 @Component({
@@ -18,12 +19,13 @@ import { DataDisplayNavigateBackComponent } from "../../../../shared/data-displa
     imports: [
         DataDisplayTextComponent,
         DemoAppCmsProductViewSkeleton,
-        CurrencyPipe,
         DataDisplayRating,
         DataDisplayThumbnailComponent,
         DataDisplayStockStatusComponent,
         DemoAppCmsProductGallery,
-        DataDisplayNavigateBackComponent
+        DataDisplayNavigateBackComponent,
+        DataDisplayProductDiscount,
+        DataDisplayCurrencyComponent
     ],
     providers: [
         DemoAppCmsProductViewService
