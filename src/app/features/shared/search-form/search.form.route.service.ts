@@ -35,7 +35,6 @@ export abstract class SearchFormRouteService extends SearchFormService {
 
     public override handleSearch(searchText: string): void {
         const queryParams = this.activatedRoute.snapshot.queryParams;
-
         const filteredParams: Params = {};
 
         for (let key of Object.keys(queryParams)) {
