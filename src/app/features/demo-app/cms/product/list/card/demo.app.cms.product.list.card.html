@@ -31,11 +31,10 @@
 
         <div class="flex items-center justify-between">
             <div>
-                <app-data-display-product-discount
-                    [price]="product().price"
-                    [discount]="product().discountPercentage"
+                <app-data-display-currency
+                    [value]="product().discountedPrice"
                     classes="text-lg font-bold"
-                ></app-data-display-product-discount>
+                ></app-data-display-currency>
                 <app-data-display-currency
                     classes="ml-1 text-sm line-through"
                     [value]="product().price"

@@ -1,12 +1,12 @@
 import { Injectable } from "@angular/core";
 
-import { ProductAdapter } from "../../demo.app.cms.product.model.adapter";
+import { IProductAdapter } from "../../demo.app.cms.product.model.adapter";
 import { demoAppCmsProductTableBuilderHeaderMapper } from "./demo.app.cms.product.table.builder.config";
 import { TableBuilderColumnHeaderService, TableBuilderHeaderCellData } from "../../../../../shared/table-builder";
 
 @Injectable()
-export class DemoAppCmsProductTableBuilderColumnHeaderService extends TableBuilderColumnHeaderService<ProductAdapter> {
-    public override headers: Map<keyof ProductAdapter, TableBuilderHeaderCellData> = new Map<keyof ProductAdapter, TableBuilderHeaderCellData>();
+export class DemoAppCmsProductTableBuilderColumnHeaderService extends TableBuilderColumnHeaderService<IProductAdapter> {
+    public override headers: Map<keyof IProductAdapter, TableBuilderHeaderCellData> = new Map<keyof IProductAdapter, TableBuilderHeaderCellData>();
 
     private readonly userListColumnKeys = "productTableColumnKey";
 
@@ -35,7 +35,7 @@ export class DemoAppCmsProductTableBuilderColumnHeaderService extends TableBuild
         }
     }
 
-    protected override resolveColumnKeys(columnKeys: (keyof ProductAdapter)[]): void {
+    protected override resolveColumnKeys(columnKeys: (keyof IProductAdapter)[]): void {
         const cachedColumns = localStorage.getItem(this.userListColumnKeys);
 
         if (cachedColumns) {
@@ -45,7 +45,7 @@ export class DemoAppCmsProductTableBuilderColumnHeaderService extends TableBuild
         }
     }
 
-    public override handleColumnOrder(columns: (keyof ProductAdapter)[]): void {
+    public override handleColumnOrder(columns: (keyof IProductAdapter)[]): void {
         localStorage.setItem(this.userListColumnKeys, JSON.stringify(columns));
     }
 

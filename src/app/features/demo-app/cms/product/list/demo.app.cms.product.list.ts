@@ -1,7 +1,7 @@
 import { Component, inject } from "@angular/core";
 import { PageEvent } from "@angular/material/paginator";
 
-import { ProductAdapter } from "../demo.app.cms.product.model.adapter";
+import { IProductAdapter } from "../demo.app.cms.product.model.adapter";
 import { DemoAppCmsProductListCard } from "./card/demo.app.cms.product.list.card";
 import { DemoAppCmsProductListService } from "./demo.app.cms.product.list.service";
 import { DemoAppCmsProductListFilter } from "./filter/demo.app.cms.product.list.filter";
@@ -31,7 +31,7 @@ import { DemoAppCmsProductFilterSearchService } from "./filter/demo.app.cms.prod
 })
 export class DemoAppCmsProductList {
 
-    public get products(): ProductAdapter[] {
+    public get products(): IProductAdapter[] {
         return this.productListService.items;
     }
 

@@ -4,7 +4,7 @@ import { lastValueFrom, skip } from "rxjs";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 
 import { TableBuilderService } from "../../../../../shared/table-builder";
-import { ProductAdapter } from "../../demo.app.cms.product.model.adapter";
+import { IProductAdapter, ProductAdapter } from "../../demo.app.cms.product.model.adapter";
 import { DemoAppCmsProductFilterService } from "../../list/filter/demo.app.cms.product.list.filter.service";
 import { DemoAppCmsProductTableBuilderSortService } from "./demo.app.cms.product.table.builder.sort.service";
 import { DummyJsonProductService } from "../../../../../shared/external-api/dummyjson/dummyjson.product.service";
@@ -35,7 +35,7 @@ export class DemoAppCmsProductTableBuilderService extends TableBuilderService {
     }
 
 
-    public override async getData(): Promise<ProductAdapter[]> {
+    public override async getData(): Promise<IProductAdapter[]> {
         try {
             this.setLoading(true);
             const params: IProductListResourceParam = {
@@ -53,7 +53,7 @@ export class DemoAppCmsProductTableBuilderService extends TableBuilderService {
 
             this.tableBuilderPaginationService.setCount(result.total);
 
-            const products: ProductAdapter[] = [];
+            const products: IProductAdapter[] = [];
 
             for (let product of result.products) {
                 products.push(new ProductAdapter(product));
