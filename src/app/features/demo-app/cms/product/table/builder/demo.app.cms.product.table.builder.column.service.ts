@@ -1,6 +1,6 @@
 import { Injectable, ViewContainerRef } from "@angular/core";
 
-import { ProductAdapter } from "../../demo.app.cms.product.model.adapter";
+import { IProductAdapter } from "../../demo.app.cms.product.model.adapter";
 import { TableBuilderColumnService } from "../../../../../shared/table-builder";
 import { DataDisplayTextComponent } from "../../../../../shared/data-display/text";
 import { DataDisplayLinkComponent } from "../../../../../shared/data-display/link";
@@ -22,7 +22,7 @@ import { DataDisplayCurrencyComponent, IDataDisplayCurrency } from "../../../../
 
 @Injectable()
 export class DemoAppCmsProductTableBuilderColumnService extends TableBuilderColumnService {
-    public handle(vcr: ViewContainerRef, columnKey: keyof ProductAdapter, row: ProductAdapter): void {
+    public handle(vcr: ViewContainerRef, columnKey: keyof IProductAdapter, row: IProductAdapter): void {
         const mapper = demoAppCmsProductTableBuilderMapper.get(columnKey);
 
         this.render(
@@ -45,8 +45,8 @@ class DemoAppCmsUserListTableBuilderDataVisitor implements
     IDataDisplayGallery<void> {
 
     constructor(
-        private readonly columnKey: keyof ProductAdapter,
-        private readonly row: ProductAdapter
+        private readonly columnKey: keyof IProductAdapter,
+        private readonly row: IProductAdapter
     ) { }
 
     public visitText(component: DataDisplayTextComponent): void {

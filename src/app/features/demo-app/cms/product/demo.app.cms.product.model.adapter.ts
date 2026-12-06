@@ -1,7 +1,11 @@
 import { ITableBuilderRowData } from "../../../shared/table-builder";
 import { IProduct, IProductDimension, IProductMeta, IProductReview } from "../../../shared/external-api/dummyjson/model/product/product.model";
 
-export class ProductAdapter implements IProduct, ITableBuilderRowData {
+export interface IProductAdapter extends IProduct, ITableBuilderRowData {
+    discountedPrice: number;
+}
+
+export class ProductAdapter implements IProductAdapter {
 
     public get rowId(): number {
         return this.data.id;
@@ -25,6 +29,10 @@ export class ProductAdapter implements IProduct, ITableBuilderRowData {
 
     public get price(): number {
         return this.data.price;
+    }
+
+    public get discountedPrice(): number {
+        return this.data.price - (this.data.price * this.data.discountPercentage / 100);
     }
 
     public get discountPercentage(): number {

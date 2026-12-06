@@ -1,6 +1,5 @@
 import { Component } from "@angular/core";
 import { faPlus } from "@fortawesome/free-solid-svg-icons";
-import { FaIconComponent } from "@fortawesome/angular-fontawesome";
 
 import { SearchForm } from "../../../../shared/search-form/search.form";
 import { DemoAppCmsPostListView } from "./view/demo.app.cms.post.list.view";
@@ -18,7 +17,6 @@ import { DemoAppCmsPostListTableBuilderPaginationService } from "./table-builder
     selector: "app-demo-app-cms-post-list",
     templateUrl: "./demo.app.cms.post.list.html",
     imports: [
-        FaIconComponent,
         DemoAppCmsPostListView,
         SearchForm
     ],

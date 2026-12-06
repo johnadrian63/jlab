@@ -4,7 +4,7 @@ import { ActivatedRoute } from "@angular/router";
 import { lastValueFrom } from "rxjs";
 
 import { createRegistry } from "../../../../shared/util/registry";
-import { ProductAdapter } from "../demo.app.cms.product.model.adapter";
+import { IProductAdapter, ProductAdapter } from "../demo.app.cms.product.model.adapter";
 import { DataCollatorService } from "../../../../shared/data-collator/data.collator.service";
 import { DummyJsonProductService } from "../../../../shared/external-api/dummyjson/dummyjson.product.service";
 
@@ -17,9 +17,9 @@ interface IInputDeps {
 }
 
 @Injectable()
-export class DemoAppCmsProductViewService extends DataCollatorService<ProductAdapter> {
+export class DemoAppCmsProductViewService extends DataCollatorService<IProductAdapter> {
 
-    protected override resource: ResourceRef<ProductAdapter | undefined> = resource({
+    protected override resource: ResourceRef<IProductAdapter | undefined> = resource({
         params: () => {
             const productId = this.params()["id"];
 
@@ -40,7 +40,7 @@ export class DemoAppCmsProductViewService extends DataCollatorService<ProductAda
         initialValue: { id: undefined }
     });
 
-    protected async fetchData(params: IProductResourceParam): Promise<ProductAdapter> {
+    protected async fetchData(params: IProductResourceParam): Promise<IProductAdapter> {
         const request = this.productService.getProduct(params.productId);
         const result = await lastValueFrom(request);
 

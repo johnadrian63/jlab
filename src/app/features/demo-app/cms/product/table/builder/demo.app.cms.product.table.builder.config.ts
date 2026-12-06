@@ -1,4 +1,4 @@
-import { ProductAdapter } from "../../demo.app.cms.product.model.adapter";
+import { IProductAdapter } from "../../demo.app.cms.product.model.adapter";
 import { DataDisplayTextComponent } from "../../../../../shared/data-display/text";
 import { DataDisplayLinkComponent } from "../../../../../shared/data-display/link";
 import { DataDisplayGalleryComponent } from "../../display/gallery/data.display.gallery";
@@ -9,8 +9,8 @@ import { DataDisplayStockStatusComponent } from "../../display/stock-status/data
 import { TableBuilderDataDisplayHeaderComponent } from "../../../../../shared/table-builder/component/data-display/header";
 import { DataDisplayCurrencyComponent } from "../../../../../shared/data-display/currency/data.display.currency.component";
 
-export const demoAppCmsProductTableBuilderHeaderMapper: Map<keyof ProductAdapter, ITableBuilderColumnHeaderConfig>
-    = new Map<keyof ProductAdapter, ITableBuilderColumnHeaderConfig>([
+export const demoAppCmsProductTableBuilderHeaderMapper: Map<keyof IProductAdapter, ITableBuilderColumnHeaderConfig>
+    = new Map<keyof IProductAdapter, ITableBuilderColumnHeaderConfig>([
         [
             "id",
             {
@@ -33,20 +33,6 @@ export const demoAppCmsProductTableBuilderHeaderMapper: Map<keyof ProductAdapter
             }
         ],
         [
-            "brand",
-            {
-                label: "Brand",
-                renderer: TableBuilderDataDisplayHeaderComponent
-            }
-        ],
-        [
-            "sku",
-            {
-                label: "SKU",
-                renderer: TableBuilderDataDisplayHeaderComponent
-            }
-        ],
-        [
             "availabilityStatus",
             {
                 label: "Availability Status",
@@ -54,23 +40,16 @@ export const demoAppCmsProductTableBuilderHeaderMapper: Map<keyof ProductAdapter
             }
         ],
         [
-            "category",
-            {
-                label: "Category",
-                renderer: TableBuilderDataDisplayHeaderComponent
-            }
-        ],
-        [
-            "tags",
-            {
-                label: "Tags",
-                renderer: TableBuilderDataDisplayHeaderComponent
-            }
-        ],
-        [
             "price",
             {
                 label: "Price",
+                renderer: TableBuilderDataDisplayHeaderComponent
+            }
+        ],
+        [
+            "discountedPrice",
+            {
+                label: "Discounted Price",
                 renderer: TableBuilderDataDisplayHeaderComponent
             }
         ],
@@ -85,6 +64,34 @@ export const demoAppCmsProductTableBuilderHeaderMapper: Map<keyof ProductAdapter
             "stock",
             {
                 label: "Stock",
+                renderer: TableBuilderDataDisplayHeaderComponent
+            }
+        ],
+        [
+            "brand",
+            {
+                label: "Brand",
+                renderer: TableBuilderDataDisplayHeaderComponent
+            }
+        ],
+        [
+            "sku",
+            {
+                label: "SKU",
+                renderer: TableBuilderDataDisplayHeaderComponent
+            }
+        ],
+        [
+            "category",
+            {
+                label: "Category",
+                renderer: TableBuilderDataDisplayHeaderComponent
+            }
+        ],
+        [
+            "tags",
+            {
+                label: "Tags",
                 renderer: TableBuilderDataDisplayHeaderComponent
             }
         ],
@@ -126,8 +133,8 @@ export const demoAppCmsProductTableBuilderHeaderMapper: Map<keyof ProductAdapter
 
     ]);
 
-export const demoAppCmsProductTableBuilderMapper: Map<keyof ProductAdapter, ITableBuilderColumnConfig>
-    = new Map<keyof ProductAdapter, ITableBuilderColumnConfig>([
+export const demoAppCmsProductTableBuilderMapper: Map<keyof IProductAdapter, ITableBuilderColumnConfig>
+    = new Map<keyof IProductAdapter, ITableBuilderColumnConfig>([
 
         [
             "id",
@@ -142,21 +149,9 @@ export const demoAppCmsProductTableBuilderMapper: Map<keyof ProductAdapter, ITab
             }
         ],
         [
-            "brand",
-            {
-                renderer: DataDisplayTextComponent
-            }
-        ],
-        [
             "thumbnail",
             {
                 renderer: DataDisplayGalleryComponent
-            }
-        ],
-        [
-            "sku",
-            {
-                renderer: DataDisplayTextComponent
             }
         ],
         [
@@ -166,21 +161,15 @@ export const demoAppCmsProductTableBuilderMapper: Map<keyof ProductAdapter, ITab
             }
         ],
         [
-            "category",
-            {
-                renderer: DataDisplayTextComponent
-            }
-        ],
-        [
             "price",
             {
                 renderer: DataDisplayCurrencyComponent
             }
         ],
         [
-            "tags",
+            "discountedPrice",
             {
-                renderer: DataDisplayTags
+                renderer: DataDisplayCurrencyComponent
             }
         ],
         [
@@ -193,6 +182,30 @@ export const demoAppCmsProductTableBuilderMapper: Map<keyof ProductAdapter, ITab
             "stock",
             {
                 renderer: DataDisplayTextComponent
+            }
+        ],
+        [
+            "brand",
+            {
+                renderer: DataDisplayTextComponent
+            }
+        ],
+        [
+            "sku",
+            {
+                renderer: DataDisplayTextComponent
+            }
+        ],
+        [
+            "category",
+            {
+                renderer: DataDisplayTextComponent
+            }
+        ],
+        [
+            "tags",
+            {
+                renderer: DataDisplayTags
             }
         ],
         [

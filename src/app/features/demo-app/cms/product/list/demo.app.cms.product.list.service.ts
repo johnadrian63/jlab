@@ -1,7 +1,7 @@
 import { computed, inject, Injectable, resource, ResourceRef, Signal } from "@angular/core";
 import { lastValueFrom } from "rxjs";
 
-import { ProductAdapter } from "../demo.app.cms.product.model.adapter";
+import { IProductAdapter, ProductAdapter } from "../demo.app.cms.product.model.adapter";
 import { DemoAppCmsProductListSortService } from "./demo.app.cms.product.list.sort.service";
 import { DemoAppCmsProductFilterService } from "./filter/demo.app.cms.product.list.filter.service";
 import { DemoAppCmsProductListPaginationService } from "./demo.app.cms.product.list.pagination.service";
@@ -11,13 +11,13 @@ import { DataCollatorPagedService, IDataCollatorPaged, toPaged } from "../../../
 import { DemoAppCmsProductListDataFactory, DemoAppCmsProductListDataHandlerVisitor, IProductListResourceParam } from "./demo.app.cms.product.list.adapter";
 
 @Injectable()
-export class DemoAppCmsProductListService extends DataCollatorPagedService<ProductAdapter> {
+export class DemoAppCmsProductListService extends DataCollatorPagedService<IProductAdapter> {
 
     public override count: Signal<number> = computed(() => {
         return this.value?.count ?? 0;
     });
 
-    protected override resource: ResourceRef<IDataCollatorPaged<ProductAdapter> | undefined> = resource({
+    protected override resource: ResourceRef<IDataCollatorPaged<IProductAdapter> | undefined> = resource({
         params: () => {
             return {
                 limit: this.paginationService.pageSize,
@@ -43,11 +43,11 @@ export class DemoAppCmsProductListService extends DataCollatorPagedService<Produ
         this.paginationService.bindCount(this.count);
     }
 
-    public async fetchData(param: IProductListResourceParam): Promise<IDataCollatorPaged<ProductAdapter> | undefined> {
+    public async fetchData(param: IProductListResourceParam): Promise<IDataCollatorPaged<IProductAdapter> | undefined> {
         const visitor = DemoAppCmsProductListDataFactory.create(param);
         const request = visitor.accept(new DemoAppCmsProductListDataHandlerVisitor(this.productService));
         const result = await lastValueFrom(request);
-        const products: ProductAdapter[] = [];
+        const products: IProductAdapter[] = [];
 
         for (let recipe of result.products) {
             products.push(new ProductAdapter(recipe));

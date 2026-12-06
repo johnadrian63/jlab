@@ -137,11 +137,10 @@
                     </p>
 
                     <div class="mt-5 flex flex-wrap items-center gap-3">
-                        <app-data-display-product-discount
-                            [price]="product?.price!"
-                            [discount]="product?.discountPercentage!"
+                        <app-data-display-currency
                             classes="text-3xl font-bold"
-                        ></app-data-display-product-discount>
+                            [value]="product?.discountedPrice!"
+                        ></app-data-display-currency>
                         <app-data-display-currency
                             classes="text-lg line-through"
                             [value]="product?.price!"
