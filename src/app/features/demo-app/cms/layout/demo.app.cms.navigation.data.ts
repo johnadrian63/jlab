@@ -78,8 +78,8 @@ export const demoAppCmsNavigationData: ICmsMenuItem[] = [
 
 export const demoAppCmsProfileNavigationData: ICmsMenuItem[] = [
     {
-        label: "Main",
-        text: "Main",
+        label: "main",
+        text: "",
         icon: faHome,
         path: "/"
     },

@@ -1,0 +1,7 @@
+<div class="grid grid-cols-4 gap-2 border border-red-500">
+    @for (image of images(); track $index) {
+        <div class="mb-4 border border-gray-600 h-32">
+            <img [src]="image.src" class="h-full " />
+        </div>
+    }
+</div>
