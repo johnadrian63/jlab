@@ -5,6 +5,7 @@ import { demoAppCmsPostRoutes } from "./post/demo.app.cms.post.routes";
 import { demoAppCmsQuoteRoutes } from "./quote/demo.app.cms.quote.routes";
 import { demoAppCmsRecipeRoutes } from "./recipe/demo.app.cms.recipe.routes";
 import { demoAppCmsProductRoutes } from "./product/demo.app.cms.product.routes";
+import { demoAppCmsAuthRoutes } from "./auth/auth.routes";
 
 export const demoAppCmsRoutes: Routes = [
     {
@@ -43,6 +44,12 @@ export const demoAppCmsRoutes: Routes = [
                 path: "quotes",
                 children: [
                     ...demoAppCmsQuoteRoutes
+                ]
+            },
+            {
+                path:"login",
+                children: [
+                    ...demoAppCmsAuthRoutes
                 ]
             },
             {

@@ -12,6 +12,7 @@ import { materialRoutes } from "./features/material/material.routes";
 import { demoAppCmsRoutes } from "./features/demo-app/cms/demo.app.cms.routes";
 import { designPatternRoutes } from "./features/design-patterns/design.patterns.routes";
 import { demoAppLadderGameRoutes } from "./features/demo-app/ladder-game/demo.ladder.game.routes";
+import { demoAppCmsAuthRoutes } from "./features/demo-app/cms/auth/auth.routes";
 
 export const routes: Routes = [
     {
@@ -125,7 +126,18 @@ export const routes: Routes = [
                 children: [
                     ...demoAppLadderGameRoutes
                 ]
-            }
+            },
+            {
+                path: "demo",
+                children: [
+                    {
+                        path: "cms/login",
+                        children: [
+                            ...demoAppCmsAuthRoutes
+                        ]
+                    }
+                ]
+            },
         ]
     },
     {
