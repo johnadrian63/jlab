@@ -192,6 +192,11 @@ export const layoutDefaultNavigationData: IMenuItem[] = [
         path: "/material"
     },
     {
+        label: "design_patterns",
+        text: "Design Patterns",
+        path: "/design-patterns"
+    },
+    {
         label: "demo_app",
         text: "Demo App",
         path: "/demo",
@@ -209,11 +214,24 @@ export const layoutDefaultNavigationData: IMenuItem[] = [
             }
         ]
     },
-    {
-        label: "design_patterns",
-        text: "Design Patterns",
-        path: "/design-patterns"
-    },
+    // {
+    //     label: "aot",
+    //     text: "AOT",
+    //     path: "/aot",
+    //     handler: NavigationHorizontalCdkDropdownLinkDisplayHandler,
+    //     children: [
+    //         {
+    //             label: "aot_afk_tracker",
+    //             text: "AFK Tracker",
+    //             path: "/aot/afk-tracker",
+    //         },
+    //         // {
+    //         //     label: "demo_app_ladder_game",
+    //         //     text: "Ladder Game",
+    //         //     path: "/ladder-game",
+    //         // },
+    //     ]
+    // },
     {
         label: "responsive_layout",
         text: "CMS Layout",

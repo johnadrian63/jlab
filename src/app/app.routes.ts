@@ -1,15 +1,16 @@
 import { Routes } from "@angular/router";
 
-import { buttonRoutes } from "./features/button/button.routes";
-import { flexRoutes } from "./features/flex/flex.routes";
-import { themeRoutes } from "./features/theme/theme.routes";
-import { gridRoutes } from "./features/grid/grid.routes";
-import { exampleRoutes } from "./features/example/example.routes";
-import { materialRoutes } from "./features/material/material.routes";
-import { designPatternRoutes } from "./features/design-patterns/design.patterns.routes";
 import { ngRoutes } from "./features/ng/ng.routes";
 import { pocRoutes } from "./features/poc/poc.routes";
+import { aotRoutes } from "./features/aot/aot.routes";
+import { flexRoutes } from "./features/flex/flex.routes";
+import { gridRoutes } from "./features/grid/grid.routes";
+import { themeRoutes } from "./features/theme/theme.routes";
+import { buttonRoutes } from "./features/button/button.routes";
+import { exampleRoutes } from "./features/example/example.routes";
+import { materialRoutes } from "./features/material/material.routes";
 import { demoAppCmsRoutes } from "./features/demo-app/cms/demo.app.cms.routes";
+import { designPatternRoutes } from "./features/design-patterns/design.patterns.routes";
 import { demoAppLadderGameRoutes } from "./features/demo-app/ladder-game/demo.ladder.game.routes";
 
 export const routes: Routes = [
@@ -73,6 +74,12 @@ export const routes: Routes = [
                 path: "demo",
                 pathMatch: "full",
                 redirectTo: "/demo/cms",
+            },
+            {
+                path: "aot",
+                children: [
+                    ...aotRoutes
+                ]
             },
             {
                 path: "not-found",
