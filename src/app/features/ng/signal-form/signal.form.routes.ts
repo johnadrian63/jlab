@@ -18,4 +18,8 @@ export const signalFormRoutes: Routes = [
         path: "advance",
         loadComponent: () => import("./advance/signal.form.advance").then((c) => c.SignalFormAdvance),
     },
+    {
+        path: "error",
+        loadComponent: () => import("./errors/signal.form.error").then((c) => c.SignalFormError),
+    },
 ];

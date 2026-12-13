@@ -1,0 +1,54 @@
+<div class="flex min-h-screen items-center justify-center px-5 py-10">
+    <div class="w-full max-w-md rounded-2xl border border-gray-200 p-8 shadow-sm">
+        <!-- Header -->
+        <div class="mb-8 text-center">
+            <!-- <div class="mx-auto mb-4 flex h-12 items-center justify-center">
+                <a
+                    routerLink="/demo/cms"
+                    class="mr-2 block text-white text-shadow-2xs shadow-md italic text-5xl px-2 rounded-3xl font-bold border-2 border-lime-300 bg-emerald-500"
+                    >J316 Corp.</a
+                >
+            </div> -->
+
+            <h1 class="text-2xl font-bold tracking-tight">Welcome to J316 Corp.</h1>
+
+            <p class="mt-2 text-sm text-gray-500">Sign in to your account to continue.</p>
+        </div>
+
+        <!-- Login Form -->
+        <form [formRoot]="loginForm" class="space-y-5">
+            <!-- Email -->
+            <div>
+                <label for="email" class="mb-2 block text-sm font-medium">Email address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    [formField]="loginForm.email"
+                    placeholder="you@example.com"
+                    class="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                />
+            </div>
+
+            <!-- Password -->
+            <div>
+                <div class="mb-2 flex items-center justify-between">
+                    <label for="password" class="text-sm font-medium"> Password </label>
+                </div>
+
+                <input
+                    type="password"
+                    id="password"
+                    [formField]="loginForm.password"
+                    placeholder="Enter your password"
+                    class="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                />
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="w-full cursor-pointer btn-primary px-4 py-3 transition">
+                Sign in
+            </button>
+        </form>
+    </div>
+</div>
