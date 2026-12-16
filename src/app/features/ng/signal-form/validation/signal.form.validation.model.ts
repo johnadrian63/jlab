@@ -1,3 +1,11 @@
+export interface IKeyValue {
+    value: string;
+    text: string;
+}
+export interface ICheckbox extends IKeyValue {
+    checked: boolean;
+}
+
 export interface IRegister {
     firstName: string;
     lastName: string;

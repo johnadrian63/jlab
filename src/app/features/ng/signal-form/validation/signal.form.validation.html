@@ -1,0 +1,232 @@
+<div class="min-h-screen px-5 py-10">
+    <div class="mx-auto max-w-4xl">
+        <!-- Page Header -->
+        <div class="mb-8">
+            <h1 class="text-2xl font-bold tracking-tight ">
+                User Profile
+            </h1>
+            <p class="mt-2 text-sm ">
+                Manage your personal information and account preferences.
+            </p>
+        </div>
+
+        <form class="space-y-6" [formRoot]="form">
+            <!-- Personal Information -->
+            <section class="rounded-xl border border-gray-200 shadow-md p-6">
+                <div class="mb-6">
+                    <h2 class="text-base font-semibold">
+                        Personal Information
+                    </h2>
+                    <p class="mt-1 text-sm">
+                        Basic information about yourself.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <!-- First Name -->
+                    <div>
+                        <label for="firstName" class="mb-2 block text-sm font-medium">
+                            First Name
+                        </label>
+                        <input [formField]="form.firstName" formFieldValidate id="firstName" type="text"
+                            placeholder="John"
+                            class="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20" />
+                    </div>
+
+                    <!-- Last Name -->
+                    <div>
+                        <label for="lastName" class="mb-2 block text-sm font-medium ">
+                            Last Name
+                        </label>
+                        <input [formField]="form.lastName" formFieldValidate id="lastName" type="text" placeholder="Doe"
+                            class="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20" />
+                    </div>
+
+                    <!-- Email -->
+                    <div>
+                        <label for="email" class="mb-2 block text-sm font-medium ">
+                            Email Address
+                        </label>
+                        <input [formField]="form.email" formFieldValidate id="email" type="email"
+                            placeholder="john@example.com"
+                            class="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20" />
+                    </div>
+
+                    <!-- Phone -->
+                    <div>
+                        <label for="phone" class="mb-2 block text-sm font-medium">
+                            Phone Number
+                        </label>
+                        <input id="phone" type="tel" placeholder="+63 912 345 6789"
+                            class="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20" />
+                    </div>
+
+                    <!-- Age -->
+                    <div>
+                        <label for="age" class="mb-2 block text-sm font-medium ">Age</label>
+                        <input [formField]="form.age" formFieldValidate id="age" type="number" placeholder="25"
+                            class="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20" />
+                    </div>
+
+                    <!-- Date of Birth -->
+                    <div>
+                        <label for="birthDate" class="mb-2 block text-sm font-medium">Date of Birth</label>
+                        <input id="birthDate" type="date"
+                            class="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20" />
+                    </div>
+
+                    <!-- Gender -->
+                    <div>
+                        <label for="gender" class="mb-2 block text-sm font-medium ">
+                            Gender
+                        </label>
+                        <select [formField]="form.gender" formFieldValidate id="gender"
+                            class="w-full cursor-pointer rounded-lg border border-gray-200 px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20">
+                            <option value="">Select gender</option>
+                            @for (gender of genderList(); track gender.value) {
+                            <option value="male">{{gender.text}}</option>
+                            }
+                        </select>
+                    </div>
+
+                    <!-- Country -->
+                    <div>
+                        <label for="country" class="mb-2 block text-sm font-medium ">
+                            Country
+                        </label>
+                        <select [formField]="form.country" formFieldValidate id="country"
+                            class="w-full cursor-pointer rounded-lg border border-gray-200 px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20">
+                            <option value="">Select country</option>
+                            @for (country of countryList(); track country.value) {
+                            <option [value]="country.value">{{ country.text }}</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Account Preferences -->
+            <section class="rounded-xl border border-gray-200 p-6 shadow-md">
+                <div class="mb-6">
+                    <h2 class="text-base font-semibold">
+                        Account Preferences
+                    </h2>
+                    <p class="mt-1 text-sm ">
+                        Customize your account settings.
+                    </p>
+                </div>
+
+                <div class="space-y-6">
+
+                    <!-- Account Type - Radio Buttons -->
+                    <div>
+                        <label class="mb-3 block text-sm font-medium">
+                            Account Type
+                        </label>
+
+                        <div class="flex flex-wrap gap-5">
+                            @for (accountType of accountTypeList(); track accountType) {
+                            <label class="flex cursor-pointer items-center gap-2 text-sm">
+                                <input [formField]="form.accountType" type="radio" [value]="accountType.value"
+                                    class="h-4 w-4 accent-blue-600" />
+                                {{ accountType.text }}
+                            </label>
+                            }
+                        </div>
+                        <div>
+                            <app-signal-form-validation-display
+                                [field]="form.accountType()"></app-signal-form-validation-display>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-gray-100"></div>
+
+                    <!-- Interests - Checkboxes -->
+                    <div>
+                        <label class="mb-3 block text-sm font-medium">
+                            Interests
+                        </label>
+
+                        <div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
+                            @for (interest of interestList(); track interest.value) {
+                            <label class="flex cursor-pointer items-center gap-2 text-sm">
+                                <input [value]="interest.value"
+                                    (change)="toggleInterest(interest.value, interestElem.checked)" type="checkbox"
+                                    class="h-4 w-4 rounded accent-blue-600" #interestElem />
+                                {{ interest.text }}
+                            </label>
+                            }
+                        </div>
+                        <div>
+                            <app-signal-form-validation-display
+                                [field]="form.interest()"></app-signal-form-validation-display>
+                        </div>
+
+                    </div>
+
+                    <div class="border-t border-gray-100"></div>
+
+                    <!-- Notification Preferences -->
+                    <div>
+                        <label class="mb-3 block text-sm font-medium">
+                            Notifications
+                        </label>
+
+                        <div class="space-y-3">
+                            <label class="flex cursor-pointer items-center gap-3 text-sm">
+                                <input type="checkbox" class="h-4 w-4 rounded accent-blue-600" />
+                                Receive email notifications
+                            </label>
+
+                            <label class="flex cursor-pointer items-center gap-3 text-sm">
+                                <input type="checkbox" class="h-4 w-4 rounded accent-blue-600" />
+                                Receive product updates
+                            </label>
+
+                            <label class="flex cursor-pointer items-center gap-3 text-sm">
+                                <input type="checkbox" class="h-4 w-4 rounded accent-blue-600" />
+                                Receive promotional offers
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Me -->
+            <section class="rounded-xl border border-gray-200 p-6 shadow-md">
+                <div class="mb-6">
+                    <h2 class="text-base font-semibold">
+                        About Me
+                    </h2>
+                    <p class="mt-1 text-sm">
+                        Tell us a little about yourself.
+                    </p>
+                </div>
+
+                <div>
+                    <label for="bio" class="mb-2 block text-sm font-medium">
+                        Biography
+                    </label>
+                    <textarea id="bio" rows="4" placeholder="Write something about yourself..."
+                        class="w-full resize-y rounded-lg border border-gray-200 px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"></textarea>
+                    <p class="mt-2 text-xs">
+                        Briefly describe yourself and your interests.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Form Actions -->
+            <div class="flex flex-wrap items-center justify-end gap-3">
+                <button type="button"
+                    class="cursor-pointer rounded-lg border border-gray-200  px-5 py-2.5 text-sm font-medium  hover:bg-gray-50">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                    class="cursor-pointer rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">
+                    Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
