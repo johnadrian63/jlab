@@ -2,7 +2,7 @@ import { Routes } from "@angular/router";
 
 import { ngRoutes } from "./features/ng/ng.routes";
 import { pocRoutes } from "./features/poc/poc.routes";
-import { aotRoutes } from "./features/aot/aot.routes";
+import { iotRoutes } from "./features/iot/iot.routes";
 import { flexRoutes } from "./features/flex/flex.routes";
 import { gridRoutes } from "./features/grid/grid.routes";
 import { themeRoutes } from "./features/theme/theme.routes";
@@ -77,9 +77,9 @@ export const routes: Routes = [
                 redirectTo: "/demo/cms",
             },
             {
-                path: "aot",
+                path: "iot",
                 children: [
-                    ...aotRoutes
+                    ...iotRoutes
                 ]
             },
             {

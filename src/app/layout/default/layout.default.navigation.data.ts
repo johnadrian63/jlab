@@ -214,24 +214,24 @@ export const layoutDefaultNavigationData: IMenuItem[] = [
             }
         ]
     },
-    // {
-    //     label: "aot",
-    //     text: "AOT",
-    //     path: "/aot",
-    //     handler: NavigationHorizontalCdkDropdownLinkDisplayHandler,
-    //     children: [
-    //         {
-    //             label: "aot_afk_tracker",
-    //             text: "AFK Tracker",
-    //             path: "/aot/afk-tracker",
-    //         },
-    //         // {
-    //         //     label: "demo_app_ladder_game",
-    //         //     text: "Ladder Game",
-    //         //     path: "/ladder-game",
-    //         // },
-    //     ]
-    // },
+    {
+        label: "iot",
+        text: "IoT",
+        path: "/iot",
+        handler: NavigationHorizontalCdkDropdownLinkDisplayHandler,
+        children: [
+            {
+                label: "aot_afk_tracker",
+                text: "AFK Tracker",
+                path: "/iot/afk-tracker",
+            },
+            // {
+            //     label: "demo_app_ladder_game",
+            //     text: "Ladder Game",
+            //     path: "/ladder-game",
+            // },
+        ]
+    },
     {
         label: "responsive_layout",
         text: "CMS Layout",
