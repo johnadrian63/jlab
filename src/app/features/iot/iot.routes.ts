@@ -1,6 +1,6 @@
 import { Routes } from "@angular/router";
 
-export const aotRoutes: Routes = [
+export const iotRoutes: Routes = [
     {
         path: "",
         redirectTo: "afk-tracker",
@@ -8,6 +8,6 @@ export const aotRoutes: Routes = [
     },
     {
         path: "afk-tracker",
-        loadComponent: () => import("./afk-tracker/aot.afk.tracker").then((c) => c.AotAfkTracker)
+        loadComponent: () => import("./afk-tracker/iot.afk.tracker").then((c) => c.IotAfkTracker)
     }
 ];
