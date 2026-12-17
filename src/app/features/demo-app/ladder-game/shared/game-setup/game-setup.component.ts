@@ -1,10 +1,11 @@
 import { isUndefined } from "lodash-es";
 import { Component, OnInit, OnDestroy, Input, Output, EventEmitter, signal } from "@angular/core";
 import { NgClass } from "@angular/common";
+import { RouterLink } from "@angular/router";
 import { faUser } from "@fortawesome/free-regular-svg-icons";
 import { FaIconComponent } from "@fortawesome/angular-fontawesome";
 import { MatTooltip, MatTooltipModule } from "@angular/material/tooltip";
-import { faDice, faCircleArrowRight, faCircleArrowLeft, faSackDollar, faTableList } from "@fortawesome/free-solid-svg-icons";
+import { faDice, faCircleArrowRight, faCircleArrowLeft, faSackDollar, faTableList, faHouse } from "@fortawesome/free-solid-svg-icons";
 
 import { Rung } from "../../model/types/rung";
 import { GameSetupService } from "./game-setup.service";
@@ -20,6 +21,7 @@ import { GameSetupPreviewDetailsComponent } from "./game-setup-preview-details/g
     templateUrl: "./game-setup.component.html",
     styleUrls: ["./game-setup.component.scss"],
     imports: [
+        RouterLink,
         NgClass,
         FaIconComponent,
         MatTooltipModule,
@@ -41,6 +43,7 @@ export class GameSetupComponent implements OnInit, OnDestroy {
     public readonly userIcon = faUser;
     public readonly betIcon = faSackDollar;
     public readonly previewIcon = faTableList;
+    public readonly mainSiteIcon = faHouse;
     public readonly randomizeTooltipDisabled = signal<boolean>(true);
 
     constructor(
