@@ -184,6 +184,11 @@ export const layoutDefaultNavigationData: IMenuItem[] = [
                 text: "ViewContainerRef",
                 path: "/ng/vcr",
             },
+            {
+                label: "Interceptor",
+                text: "Interceptor",
+                path: "/ng/interceptor",
+            },
         ]
     },
     {

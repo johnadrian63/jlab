@@ -35,10 +35,13 @@ export const ngRoutes: Routes = [
                     ...signalRoutes
                 ]
             },
-
             {
                 path: "vcr",
                 loadComponent: () => import("./vcr/ng.vcr").then((c) => c.NgVcr),
+            },
+            {
+                path: "interceptor",
+                loadComponent: () => import("./interceptor/ng.interceptor").then((c) => c.NgInterceptor),
             },
         ]
     }
