@@ -225,11 +225,11 @@ export const layoutDefaultNavigationData: IMenuItem[] = [
                 text: "AFK Tracker",
                 path: "/iot/afk-tracker",
             },
-            // {
-            //     label: "demo_app_ladder_game",
-            //     text: "Ladder Game",
-            //     path: "/ladder-game",
-            // },
+            {
+                label: "aot_leanometer",
+                text: "Leanometer",
+                path: "/iot/leanometer",
+            },
         ]
     },
     {
