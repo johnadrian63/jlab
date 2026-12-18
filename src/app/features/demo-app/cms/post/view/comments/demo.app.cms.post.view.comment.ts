@@ -2,8 +2,8 @@ import { Component, inject, input } from "@angular/core";
 import { FaIconComponent } from "@fortawesome/angular-fontawesome";
 import { faComment, faThumbsUp } from "@fortawesome/free-solid-svg-icons";
 
+import { DataDisplayText } from "../../../../../shared/data-display/text";
 import { IPostCommentAdapter } from "./demo.app.cms.post.view.comment.adapter";
-import { DataDisplayTextComponent } from "../../../../../shared/data-display/text";
 import { DemoAppCmsPostViewCommentService } from "./demo.app.cms.post.view.comment.service";
 import { DemoAppCmsPostViewCommentSkeleton } from "./skeleton/demo.app.cms.post.view.comment.skeleton";
 import { DemoAppCmsPostViewPaginationService } from "./demo.app.cms.post.view.comment.pagination.service";
@@ -14,7 +14,7 @@ import { DemoAppCmsPostViewPaginationService } from "./demo.app.cms.post.view.co
     styleUrl: "./demo.app.cms.post.view.comment.css",
     imports: [
         FaIconComponent,
-        DataDisplayTextComponent,
+        DataDisplayText,
         DemoAppCmsPostViewCommentSkeleton
     ],
     providers: [

@@ -1,12 +1,12 @@
 import { Component, linkedSignal, model } from "@angular/core";
 import { NgClass } from "@angular/common";
 
-import { DataDisplayThumbnailComponent } from "../../../../shared/data-display/thumbnail";
+import { DataDisplayThumbnail } from "../../../../shared/data-display/thumbnail";
 
 @Component({
     selector: "app-demo-cms-product-gallery",
     templateUrl: "./demo.app.cms.product.gallery.html",
-    imports: [NgClass, DataDisplayThumbnailComponent],
+    imports: [NgClass, DataDisplayThumbnail],
     host: {
         class: "block"
     },

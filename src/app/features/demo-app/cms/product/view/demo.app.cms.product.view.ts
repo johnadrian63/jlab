@@ -1,15 +1,15 @@
 import { Component, inject } from "@angular/core";
 import { faArrowLeftLong } from "@fortawesome/free-solid-svg-icons";
 
+import { DataDisplayText } from "../../../../shared/data-display/text";
 import { IProductAdapter } from "../demo.app.cms.product.model.adapter";
-import { DataDisplayTextComponent } from "../../../../shared/data-display/text";
+import { DataDisplayThumbnail } from "../../../../shared/data-display/thumbnail";
 import { DemoAppCmsProductGallery } from "../gallery/demo.app.cms.product.gallery";
 import { DemoAppCmsProductViewService } from "./demo.app.cms.product.view.service";
-import { DataDisplayThumbnailComponent } from "../../../../shared/data-display/thumbnail";
 import { DemoAppCmsProductViewSkeleton } from "./skeleton/demo.app.cms.product.view.skeleton";
 import { DataDisplayRating } from "../../../../shared/data-display/rating/data.display.rating";
+import { DataDisplayCurrency } from "../../../../shared/data-display/currency/data.display.currency";
 import { DataDisplayStockStatusComponent } from "../display/stock-status/data.display.stock.status.component";
-import { DataDisplayCurrencyComponent } from "../../../../shared/data-display/currency/data.display.currency.component";
 import { DataDisplayNavigateBackComponent } from "../../../../shared/data-display/navigate-link/data.display.navigate.back";
 
 @Component({
@@ -17,11 +17,11 @@ import { DataDisplayNavigateBackComponent } from "../../../../shared/data-displa
     templateUrl: "./demo.app.cms.product.view.html",
     imports: [
         DataDisplayRating,
-        DataDisplayTextComponent,
+        DataDisplayText,
         DemoAppCmsProductGallery,
-        DataDisplayCurrencyComponent,
+        DataDisplayCurrency,
         DemoAppCmsProductViewSkeleton,
-        DataDisplayThumbnailComponent,
+        DataDisplayThumbnail,
         DataDisplayStockStatusComponent,
         DataDisplayNavigateBackComponent,
     ],

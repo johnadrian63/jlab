@@ -5,8 +5,8 @@ import { IconDefinition } from "@fortawesome/free-solid-svg-icons";
 import { FaIconComponent } from "@fortawesome/angular-fontawesome";
 import { toSignal } from "@angular/core/rxjs-interop";
 
+import { DataDisplayAbstract } from "../data.display.abstract";
 import { IDataDisplayVisitor } from "../data.display.visitor.interface";
-import { DataDisplayAbstractComponent } from "../data.display.abstract.component";
 
 interface ReturnUrlParams {
     path: string;
@@ -24,7 +24,7 @@ interface ReturnUrlParams {
         FaIconComponent
     ]
 })
-export class DataDisplayNavigateBackComponent extends DataDisplayAbstractComponent {
+export class DataDisplayNavigateBackComponent extends DataDisplayAbstract {
     public readonly text: ModelSignal<string> = model.required<string>();
     public readonly defaultPath: ModelSignal<string> = model.required<string>();
     public readonly activeClass: ModelSignal<string> = model<string>("underline");

@@ -1,15 +1,15 @@
 import { Component, model, ModelSignal } from "@angular/core";
 import { NgClass } from "@angular/common";
 
+import { DataDisplayAbstract } from "../data.display.abstract";
 import { IDataDisplayVisitor } from "../data.display.visitor.interface";
-import { DataDisplayAbstractComponent } from "../data.display.abstract.component";
 
 @Component({
     selector: "app-data-display-thumbnail",
-    templateUrl: "./data.display.thumbnail.component.html",
+    templateUrl: "./data.display.thumbnail.html",
     imports: [NgClass]
 })
-export class DataDisplayThumbnailComponent extends DataDisplayAbstractComponent {
+export class DataDisplayThumbnail extends DataDisplayAbstract {
     public readonly url: ModelSignal<string> = model<string>("");
     public readonly width: ModelSignal<string> = model<string>("");
     public readonly height: ModelSignal<string> = model<string>("");

@@ -5,19 +5,19 @@ import {
 } from "@angular/core";
 import { MatCheckboxChange } from "@angular/material/checkbox";
 
+import { DataDisplayAbstract } from "../data.display.abstract";
 import { IDataDisplayVisitor } from "../data.display.visitor.interface";
 import { TableBuilderSelectionService } from "../../table-builder/service";
-import { DataDisplayAbstractComponent } from "../data.display.abstract.component";
-import { DataDisplayCheckboxComponent } from "../checkbox/data.display.checkbox.component";
+import { DataDisplayCheckboxComponent } from "../checkbox/data.display.checkbox";
 
 @Component({
     selector: "app-data-display-selection",
-    templateUrl: "./data.display.selection.component.html",
+    templateUrl: "./data.display.selection.html",
     imports: [
         DataDisplayCheckboxComponent
     ]
 })
-export class DataDisplaySelectionComponent extends DataDisplayAbstractComponent {
+export class DataDisplaySelection extends DataDisplayAbstract {
     public readonly id: ModelSignal<string> = model<string>("");
 
     public get checked(): boolean {

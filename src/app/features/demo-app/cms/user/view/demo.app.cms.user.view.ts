@@ -4,9 +4,9 @@ import { ActivatedRoute, Data } from "@angular/router";
 import { faArrowLeftLong } from "@fortawesome/free-solid-svg-icons";
 
 import { UserAdapter } from "../demo.app.cms.user.model.adapter";
+import { DataDisplayText } from "../../../../shared/data-display/text";
 import { DemoAppCmsUserViewPost } from "./post/demo.app.cms.user.view.post";
-import { DataDisplayTextComponent } from "../../../../shared/data-display/text";
-import { DataDisplayThumbnailComponent } from "../../../../shared/data-display/thumbnail";
+import { DataDisplayThumbnail } from "../../../../shared/data-display/thumbnail";
 import { DemoAppCmsUserDisplayRole } from "../display/role/demo.app.cms.user.display.role";
 import { DataDisplayNavigateBackComponent } from "../../../../shared/data-display/navigate-link/data.display.navigate.back";
 
@@ -15,9 +15,9 @@ import { DataDisplayNavigateBackComponent } from "../../../../shared/data-displa
     styleUrl: "./demo.app.cms.user.view.css",
     templateUrl: "./demo.app.cms.user.view.html",
     imports: [
-        DataDisplayTextComponent,
+        DataDisplayText,
         DemoAppCmsUserDisplayRole,
-        DataDisplayThumbnailComponent,
+        DataDisplayThumbnail,
         DemoAppCmsUserViewPost,
         DataDisplayNavigateBackComponent
     ],

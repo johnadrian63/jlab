@@ -1,6 +1,6 @@
 @if (field().invalid() && field().touched()) {
 @for (validationError of field().errors(); track $index) {
-<span class="text-white px-1.5 py-1  bg-red-600 text-sm">
+<span class="text-white px-1.5 py-1  bg-red-500 text-sm">
   {{ validationError.message }}
 </span>
 }

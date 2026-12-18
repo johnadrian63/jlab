@@ -1,6 +1,6 @@
 
 import { IPostTagAdapter } from "../demo.app.cms.post.tags.adapter";
-import { DataDisplayTextComponent } from "../../../../../shared/data-display/text";
+import { DataDisplayText } from "../../../../../shared/data-display/text";
 import { ITableBuilderColumnConfig, ITableBuilderColumnHeaderConfig } from "../../../../../shared/table-builder";
 import { TableBuilderDataDisplayHeaderComponent } from "../../../../../shared/table-builder/component/data-display/header";
 
@@ -34,19 +34,19 @@ export const demoAppCmsPostTagsTableBuilderMapper: Map<keyof IPostTagAdapter, IT
         [
             "name",
             {
-                renderer: DataDisplayTextComponent
+                renderer: DataDisplayText
             }
         ],
         [
             "slug",
             {
-                renderer: DataDisplayTextComponent
+                renderer: DataDisplayText
             }
         ],
         [
             "url",
             {
-                renderer: DataDisplayTextComponent
+                renderer: DataDisplayText
             }
         ],
     ]);

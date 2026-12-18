@@ -5,7 +5,7 @@ import { FaIconComponent } from "@fortawesome/angular-fontawesome";
 import { faEye, faThumbsUp, faThumbsDown, faArrowLeftLong } from "@fortawesome/free-solid-svg-icons";
 
 import { PostAdapter } from "../demo.app.cms.post.model.adapter";
-import { DataDisplayTextComponent } from "../../../../shared/data-display/text";
+import { DataDisplayText } from "../../../../shared/data-display/text";
 import { DemoAppCmsPostViewComment } from "./comments/demo.app.cms.post.view.comment";
 import { DataDisplayTags } from "../../../../shared/data-display/tags/data.display.tags";
 import { DataDisplayNavigateBackComponent } from "../../../../shared/data-display/navigate-link/data.display.navigate.back";
@@ -14,7 +14,7 @@ import { DataDisplayNavigateBackComponent } from "../../../../shared/data-displa
     selector: "app-demo-cms-app-post-view",
     templateUrl: "./demo.app.cms.post.view.html",
     imports: [
-        DataDisplayTextComponent,
+        DataDisplayText,
         DataDisplayTags,
         FaIconComponent,
         DemoAppCmsPostViewComment,

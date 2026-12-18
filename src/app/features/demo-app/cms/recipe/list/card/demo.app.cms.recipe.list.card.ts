@@ -4,10 +4,10 @@ import { faMugHot } from "@fortawesome/free-solid-svg-icons";
 import { faClock } from "@fortawesome/free-regular-svg-icons";
 
 import { IRecipeAdapter } from "../../demo.app.cms.model.adapter";
-import { DataDisplayTextComponent } from "../../../../../shared/data-display/text";
-import { DataDisplayLinkComponent } from "../../../../../shared/data-display/link";
-import { DataDisplayThumbnailComponent } from "../../../../../shared/data-display/thumbnail";
-import { DataDisplayDifficultyComponent } from "../../../../../shared/data-display/difficulty";
+import { DataDisplayText } from "../../../../../shared/data-display/text";
+import { DataDisplayLink } from "../../../../../shared/data-display/link";
+import { DataDisplayThumbnail } from "../../../../../shared/data-display/thumbnail";
+import { DataDisplayDifficulty } from "../../../../../shared/data-display/difficulty";
 import { DataDisplayRating } from "../../../../../shared/data-display/rating/data.display.rating";
 
 @Component({
@@ -15,11 +15,11 @@ import { DataDisplayRating } from "../../../../../shared/data-display/rating/dat
     templateUrl: "./demo.app.cms.recipe.list.card.html",
     imports: [
         FaIconComponent,
-        DataDisplayTextComponent,
+        DataDisplayText,
         DataDisplayRating,
-        DataDisplayDifficultyComponent,
-        DataDisplayLinkComponent,
-        DataDisplayThumbnailComponent
+        DataDisplayDifficulty,
+        DataDisplayLink,
+        DataDisplayThumbnail
     ]
 })
 export class DemoAppCmsRecipeListCard {

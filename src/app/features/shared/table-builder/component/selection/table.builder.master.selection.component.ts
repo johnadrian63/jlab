@@ -3,8 +3,8 @@ import { MatCheckboxChange } from "@angular/material/checkbox";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 
 import { TableBuilderSelectionService } from "../../service";
+import { DataDisplayCheckboxComponent } from "../../../data-display/checkbox/data.display.checkbox";
 import { TableBuilderPaginationBaseService } from "../../service/table.builder.pagination.base.service";
-import { DataDisplayCheckboxComponent } from "../../../data-display/checkbox/data.display.checkbox.component";
 
 @Component({
     selector: "app-table-builder-master-selection",

@@ -5,9 +5,9 @@ import {
 import { MatCheckboxChange } from "@angular/material/checkbox";
 
 import { TableBuilderSelectionService } from "../../../service";
+import { DataDisplayAbstract } from "../../../../data-display/data.display.abstract";
 import { IDataDisplayVisitor } from "../../../../data-display/data.display.visitor.interface";
-import { DataDisplayAbstractComponent } from "../../../../data-display/data.display.abstract.component";
-import { DataDisplayCheckboxComponent } from "../../../../data-display/checkbox/data.display.checkbox.component";
+import { DataDisplayCheckboxComponent } from "../../../../data-display/checkbox/data.display.checkbox";
 
 @Component({
     selector: "app-table-builder-data-display-selection",
@@ -16,7 +16,7 @@ import { DataDisplayCheckboxComponent } from "../../../../data-display/checkbox/
         DataDisplayCheckboxComponent
     ]
 })
-export class TableBuilderDataDisplaySelectionComponent extends DataDisplayAbstractComponent implements OnInit {
+export class TableBuilderDataDisplaySelectionComponent extends DataDisplayAbstract implements OnInit {
 
     public get checked(): boolean {
         return this.tableBuilderSelectionService.isSelected(this.id);

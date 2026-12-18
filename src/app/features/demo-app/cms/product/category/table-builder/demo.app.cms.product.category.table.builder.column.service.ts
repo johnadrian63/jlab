@@ -1,17 +1,17 @@
 import { Injectable, ViewContainerRef } from "@angular/core";
 
+import { DataDisplayText } from "../../../../../shared/data-display/text";
+import { DataDisplayLink } from "../../../../../shared/data-display/link";
+import { DataDisplayNumber } from "../../../../../shared/data-display/number";
+import { DataDisplayButton } from "../../../../../shared/data-display/button";
+import { DataDisplayTextbox } from "../../../../../shared/data-display/textbox";
 import { IProductCategoryAdapter } from "../demo.app.cms.post.category.adapter";
 import { TableBuilderColumnService } from "../../../../../shared/table-builder";
-import { DataDisplayTextComponent } from "../../../../../shared/data-display/text";
-import { DataDisplayLinkComponent } from "../../../../../shared/data-display/link";
-import { DataDisplayButtonComponent } from "../../../../../shared/data-display/button";
-import { DataDisplayTextboxComponent } from "../../../../../shared/data-display/textbox";
-import { DataDisplayNumberComponent } from "../../../../../shared/data-display/number";
+import { DataDisplayDateTime } from "../../../../../shared/data-display/date-time";
+import { DataDisplayThumbnail } from "../../../../../shared/data-display/thumbnail";
+import { DataDisplaySelection } from "../../../../../shared/data-display/selection";
+import { DataDisplayRadioButton } from "../../../../../shared/data-display/radio-button";
 import { DataDisplayCheckboxComponent } from "../../../../../shared/data-display/checkbox";
-import { DataDisplayDateTimeComponent } from "../../../../../shared/data-display/date-time";
-import { DataDisplayThumbnailComponent } from "../../../../../shared/data-display/thumbnail";
-import { DataDisplaySelectionComponent } from "../../../../../shared/data-display/selection";
-import { DataDisplayRadioButtonComponent } from "../../../../../shared/data-display/radio-button";
 import { demoAppCmsProductCategoryTableBuilderMapper } from "./demo.app.cms.product.category.table.builder.config";
 import { IDataDisplayVisitor } from "../../../../../shared/data-display/data.display.visitor.interface";
 
@@ -37,17 +37,17 @@ export class DemoAppCmsPostListTableBuilderColumnDataVisitor implements IDataDis
         protected readonly row: IProductCategoryAdapter
     ) { }
 
-    public visitText(component: DataDisplayTextComponent): void {
+    public visitText(component: DataDisplayText): void {
         const value = <string>this.row[this.columnKey];
 
         component.text.set(value);
     }
 
-    public visitRadioButton(component: DataDisplayRadioButtonComponent): void {
+    public visitRadioButton(component: DataDisplayRadioButton): void {
         throw new Error("Method not implemented.");
     }
 
-    public visitSelection(component: DataDisplaySelectionComponent): void {
+    public visitSelection(component: DataDisplaySelection): void {
         throw new Error("Method not implemented.");
     }
 
@@ -55,27 +55,27 @@ export class DemoAppCmsPostListTableBuilderColumnDataVisitor implements IDataDis
         throw new Error("Method not implemented.");
     }
 
-    public visitLink(component: DataDisplayLinkComponent): void {
+    public visitLink(component: DataDisplayLink): void {
         throw new Error("Method not implemented.");
     }
 
-    public visitButton(component: DataDisplayButtonComponent): void {
+    public visitButton(component: DataDisplayButton): void {
         throw new Error("Method not implemented.");
     }
 
-    public visitNumber(component: DataDisplayNumberComponent): void {
+    public visitNumber(component: DataDisplayNumber): void {
         throw new Error("Method not implemented.");
     }
 
-    public visitTextbox(component: DataDisplayTextboxComponent): void {
+    public visitTextbox(component: DataDisplayTextbox): void {
         throw new Error("Method not implemented.");
     }
 
-    public visitDateTime(component: DataDisplayDateTimeComponent): void {
+    public visitDateTime(component: DataDisplayDateTime): void {
         throw new Error("Method not implemented.");
     }
 
-    public visitThumbnail(component: DataDisplayThumbnailComponent): void {
+    public visitThumbnail(component: DataDisplayThumbnail): void {
         throw new Error("Method not implemented.");
     }
 }

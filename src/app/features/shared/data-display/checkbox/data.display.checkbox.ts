@@ -6,22 +6,19 @@ import {
     ModelSignal,
     Output
 } from "@angular/core";
-import {
-    MatCheckboxChange,
-    MatCheckboxModule
-} from "@angular/material/checkbox";
+import { MatCheckboxChange, MatCheckboxModule } from "@angular/material/checkbox";
 
+import { DataDisplayAbstract } from "../data.display.abstract";
 import { IDataDisplayVisitor } from "../data.display.visitor.interface";
-import { DataDisplayAbstractComponent } from "../data.display.abstract.component";
 
 @Component({
     selector: "app-data-display-checkbox",
-    templateUrl: "./data.display.checkbox.component.html",
+    templateUrl: "./data.display.checkbox.html",
     imports: [
         MatCheckboxModule
     ]
 })
-export class DataDisplayCheckboxComponent extends DataDisplayAbstractComponent {
+export class DataDisplayCheckboxComponent extends DataDisplayAbstract {
     public readonly id: InputSignal<string> = model<string>("");
     public readonly checked: ModelSignal<boolean> = model<boolean>(false);
     public readonly indeterminate: ModelSignal<boolean> = model<boolean>(false);

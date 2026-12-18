@@ -54,6 +54,10 @@ export class UserAdapter implements IUserAdapter {
         return this.data.username;
     }
 
+    public get password(): string {
+        return this.data.password;
+    }
+
     public get birthDate(): string {
         return this.data.birthDate;
     }

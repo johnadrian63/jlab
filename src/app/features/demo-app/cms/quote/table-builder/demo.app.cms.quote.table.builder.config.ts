@@ -1,6 +1,6 @@
 
 import { IQuoteAdapter } from "../demo.app.cms.quote.adapter";
-import { DataDisplayTextComponent } from "../../../../shared/data-display/text";
+import { DataDisplayText } from "../../../../shared/data-display/text";
 import { ITableBuilderColumnConfig, ITableBuilderColumnHeaderConfig } from "../../../../shared/table-builder";
 import { TableBuilderDataDisplayHeaderComponent } from "../../../../shared/table-builder/component/data-display/header";
 
@@ -27,13 +27,13 @@ export const demoAppCmsQuoteTableBuilderMapper: Map<keyof IQuoteAdapter, ITableB
         [
             "quote",
             {
-                renderer: DataDisplayTextComponent
+                renderer: DataDisplayText
             }
         ],
         [
             "author",
             {
-                renderer: DataDisplayTextComponent
+                renderer: DataDisplayText
             }
         ],
     ]);

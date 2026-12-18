@@ -5,12 +5,12 @@ import { IconDefinition } from "@fortawesome/free-solid-svg-icons";
 import { FaIconComponent } from "@fortawesome/angular-fontawesome";
 import { toSignal } from "@angular/core/rxjs-interop";
 
+import { DataDisplayAbstract } from "../data.display.abstract";
 import { IDataDisplayVisitor } from "../data.display.visitor.interface";
-import { DataDisplayAbstractComponent } from "../data.display.abstract.component";
 
 @Component({
     selector: "app-data-display-link",
-    templateUrl: "./data.display.link.component.html",
+    templateUrl: "./data.display.link.html",
     imports: [
         RouterLink,
         RouterLinkActive,
@@ -19,7 +19,7 @@ import { DataDisplayAbstractComponent } from "../data.display.abstract.component
         FaIconComponent
     ]
 })
-export class DataDisplayLinkComponent extends DataDisplayAbstractComponent {
+export class DataDisplayLink extends DataDisplayAbstract {
 
     public get isExternal(): boolean {
         const path = this.url();

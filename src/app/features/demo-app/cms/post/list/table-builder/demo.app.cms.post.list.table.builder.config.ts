@@ -1,6 +1,6 @@
 
 import { IPostAdapter } from "../../demo.app.cms.post.model.adapter";
-import { DataDisplayLinkComponent } from "../../../../../shared/data-display/link";
+import { DataDisplayLink } from "../../../../../shared/data-display/link";
 import { DataDisplayTags } from "../../../../../shared/data-display/tags/data.display.tags";
 import { DemoAppCmsPostDisplayView } from "../../display/view/demo.app.cms.post.display.view";
 import { DemoAppCmsPostDisplayReaction } from "../../display/reaction/demo.app.cms.post.display.reaction";
@@ -52,7 +52,7 @@ export const demoAppCmsPostListTableBuilderMapper: Map<keyof IPostAdapter, ITabl
         [
             "title",
             {
-                renderer: DataDisplayLinkComponent
+                renderer: DataDisplayLink
             }
         ],
         [
