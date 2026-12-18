@@ -70,6 +70,10 @@ export class NgInterceptor implements OnInit {
             });
     }
 
+    public clear(): void {
+        this.statusList.set([]);
+    }
+
     public getCurrentUser(): void {
         this.service.getCurrentUser()
             .subscribe();
