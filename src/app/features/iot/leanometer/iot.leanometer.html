@@ -1,0 +1,378 @@
+<div class="min-h-screen">
+    <div class="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
+
+        <!-- Header -->
+        <section class="space-y-4">
+            <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                <div>
+                    <h1 class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+                        Leanometer
+                    </h1>
+
+                    <p class="mt-2 max-w-2xl">
+                        A motorcycle lean angle detection device powered by ESP32
+                        and MPU-6050, with angle readings displayed on an OLED screen.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Media -->
+        <section class="overflow-hidden rounded-2xl border border-gray-200">
+            <div class="flex aspect-video items-center justify-center">
+                <video class="h-full w-full object-cover" controls preload="metadata"
+                    [poster]="getImageUrl('1644296159589.jpg')" aria-label="AFK Tracker project video">
+                    <source [src]="getImageUrl('LeanAssistV1Demo.mp4')" type="video/mp4">
+                    Your browser does not support the video element.
+                </video>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 p-4">
+                <div>
+                    <h2 class="font-semibold">
+                        Leanometer Prototype
+                    </h2>
+                    <p class="text-sm">
+                        Motorcycle lean angle detection device
+                    </p>
+                </div>
+
+                <span class="rounded-lg px-3 py-2 text-xs font-medium">
+                    ESP32 · MPU-6050 · OLED
+                </span>
+            </div>
+        </section>
+
+        <!-- About Project -->
+        <section class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+
+            <div class="space-y-6 lg:col-span-2">
+                <div class="rounded-xl border p-6">
+                    <h2 class="text-lg font-semibold">
+                        About the Project
+                    </h2>
+
+                    <div class="mt-4 space-y-4 text-sm leading-7">
+                        <p>
+                            Leanometer is a motorcycle lean angle detection device
+                            designed to measure the motorcycle's inclination angle.
+                        </p>
+
+                        <p>
+                            Built around an ESP32 microcontroller and an MPU-6050
+                            motion sensor, the device processes motion data and
+                            displays the measured lean angle through an OLED display.
+                        </p>
+
+                        <p>
+                            The project explores the application of embedded
+                            electronics, motion sensing, and real-time data
+                            visualization in a motorcycle-related application.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- How It Works -->
+                <div class="rounded-xl border border-gray-200 p-6">
+                    <h2 class="text-lg font-semibold">
+                        How It Works
+                    </h2>
+
+                    <p class="mt-2 text-sm">
+                        The device uses motion sensing and an embedded
+                        microcontroller to determine and display lean angle.
+                    </p>
+
+                    <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+
+                        <div class="rounded-xl p-5">
+                            <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-100 text-xl">
+                                📡
+                            </div>
+                            <h3 class="mt-4 font-semibold">
+                                01. Detect
+                            </h3>
+                            <p class="mt-2 text-sm leading-6">
+                                The MPU-6050 captures acceleration and rotational
+                                motion data.
+                            </p>
+                        </div>
+
+                        <div class="rounded-xl p-5">
+                            <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-100 text-xl">
+                                ⚙️
+                            </div>
+                            <h3 class="mt-4 font-semibold">
+                                02. Process
+                            </h3>
+                            <p class="mt-2 text-sm leading-6">
+                                The ESP32 processes the sensor readings to
+                                determine the lean angle.
+                            </p>
+                        </div>
+
+                        <div class="rounded-xl p-5">
+                            <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-100 text-xl">
+                                📟
+                            </div>
+                            <h3 class="mt-4 font-semibold">
+                                03. Display
+                            </h3>
+                            <p class="mt-2 text-sm leading-6">
+                                The OLED screen displays the calculated
+                                lean angle.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project Information -->
+            <aside class="space-y-6">
+
+                <div class="rounded-xl border border-gray-200 p-6">
+                    <h2 class="font-semibold">
+                        Project Information
+                    </h2>
+
+                    <dl class="mt-5 space-y-4 text-sm">
+                        <div class="flex justify-between gap-4">
+                            <dt>Project</dt>
+                            <dd class="font-medium">Leanometer</dd>
+                        </div>
+
+                        <div class="flex justify-between gap-4">
+                            <dt>Category</dt>
+                            <dd class="font-medium">IoT / Embedded</dd>
+                        </div>
+
+                        <div class="flex justify-between gap-4">
+                            <dt>Platform</dt>
+                            <dd class="font-medium">ESP32</dd>
+                        </div>
+
+                        <div class="flex justify-between gap-4">
+                            <dt>Sensor</dt>
+                            <dd class="font-medium">MPU-6050</dd>
+                        </div>
+
+                        <div class="flex justify-between gap-4">
+                            <dt>Display</dt>
+                            <dd class="font-medium">OLED</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <!-- Hardware -->
+                <div class="rounded-xl border border-gray-200 p-6">
+                    <h2 class="font-semibold">
+                        Hardware Components
+                    </h2>
+
+                    <div class="mt-5 space-y-4">
+
+                        <div class="flex items-center gap-3">
+                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg">
+                                🔌
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold">ESP32</p>
+                                <p class="text-xs">Microcontroller</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg">
+                                📡
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold">MPU-6050</p>
+                                <p class="text-xs">Accelerometer and gyroscope</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg">
+                                📟
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold">OLED Display</p>
+                                <p class="text-xs">Visual output</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </aside>
+        </section>
+
+        <!-- Technical Details -->
+        <section class="rounded-xl border border-gray-200 p-6">
+            <h2 class="text-lg font-semibold">
+                Technical Details
+            </h2>
+
+            <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+                <div class="rounded-lg p-4">
+                    <p class="text-xs font-medium uppercase tracking-wide">
+                        Microcontroller
+                    </p>
+                    <p class="mt-2 font-semibold">ESP32</p>
+                </div>
+
+                <div class="rounded-lg p-4">
+                    <p class="text-xs font-medium uppercase tracking-wide">
+                        Motion Sensor
+                    </p>
+                    <p class="mt-2 font-semibold">MPU-6050</p>
+                </div>
+
+                <div class="rounded-lg p-4">
+                    <p class="text-xs font-medium uppercase tracking-wide">
+                        Display
+                    </p>
+                    <p class="mt-2 font-semibold">OLED</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Project Gallery -->
+        <!-- Gallery -->
+        <section class="mb-12">
+            <div class="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                    <h2 class="text-xl font-semibold">Project Gallery</h2>
+                    <p class="mt-2 text-sm ">
+                        Photos and videos documenting the project.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                <div class="group">
+                    <div
+                        class="flex aspect-square items-center justify-center rounded-xl border border-gray-200 text-sm ">
+                        <a [href]="getImageUrl('1640679491286.jpg')" target="_blank" rel="noopener noreferrer">
+                            <app-data-display-thumbnail classes="h-full w-full object-cover"
+                                [url]="getImageUrl('1640679491286.jpg')"></app-data-display-thumbnail>
+                        </a>
+                    </div>
+                    <p class="mt-2 text-xs font-medium ">Image 1</p>
+                </div>
+
+                <div class="group">
+                    <div
+                        class="flex aspect-square items-center justify-center rounded-xl border border-gray-200 text-sm ">
+                        <a [href]="getImageUrl('1644296232236.jpg')" target="_blank" rel="noopener noreferrer">
+                            <app-data-display-thumbnail classes="h-full w-full object-cover"
+                                [url]="getImageUrl('1644296232236.jpg')"></app-data-display-thumbnail>
+                        </a>
+                    </div>
+                    <p class="mt-2 text-xs font-medium ">Image 2</p>
+                </div>
+
+                <div class="group">
+                    <div
+                        class="flex aspect-square items-center justify-center rounded-xl border border-gray-200 text-sm ">
+                        <a [href]="getImageUrl('20211210_134820.jpg')" target="_blank" rel="noopener noreferrer">
+                            <app-data-display-thumbnail classes="h-full w-full object-cover"
+                                [url]="getImageUrl('20211210_134820.jpg')"></app-data-display-thumbnail>
+                        </a>
+                    </div>
+                    <p class="mt-2 text-xs font-medium ">Image 3</p>
+                </div>
+
+                <div class="group">
+                    <div
+                        class="flex aspect-square items-center justify-center rounded-xl border border-gray-200 text-sm ">
+                        <a [href]="getImageUrl('20211210_134836.jpg')" target="_blank" rel="noopener noreferrer">
+                            <app-data-display-thumbnail classes="h-full w-full object-cover"
+                                [url]="getImageUrl('20211210_134836.jpg')"></app-data-display-thumbnail>
+                        </a>
+                    </div>
+                    <p class="mt-2 text-xs font-medium ">Image 4</p>
+                </div>
+
+                <div class="group">
+                    <div
+                        class="flex aspect-square items-center justify-center rounded-xl border border-gray-200 text-sm ">
+                        <a [href]="getImageUrl('20211210_134904.jpg')" target="_blank" rel="noopener noreferrer">
+                            <app-data-display-thumbnail classes="h-full w-full object-cover"
+                                [url]="getImageUrl('20211210_134904.jpg')"></app-data-display-thumbnail>
+                        </a>
+                    </div>
+                    <p class="mt-2 text-xs font-medium ">Image 5</p>
+                </div>
+
+                <div class="group">
+                    <div
+                        class="flex aspect-square items-center justify-center rounded-xl border border-gray-200 text-sm ">
+                        <a [href]="getImageUrl('20211222_130403.jpg')" target="_blank" rel="noopener noreferrer">
+                            <app-data-display-thumbnail classes="h-full w-full object-cover"
+                                [url]="getImageUrl('20211222_130403.jpg')"></app-data-display-thumbnail>
+                        </a>
+                    </div>
+                    <p class="mt-2 text-xs font-medium ">Image 6</p>
+                </div>
+
+                <div class="group">
+                    <div
+                        class="flex aspect-square items-center justify-center rounded-xl border border-gray-200 text-sm ">
+                        <a [href]="getImageUrl('20211225_025720.jpg')" target="_blank" rel="noopener noreferrer">
+                            <app-data-display-thumbnail classes="h-full w-full object-cover"
+                                [url]="getImageUrl('20211225_025720.jpg')"></app-data-display-thumbnail>
+                        </a>
+                    </div>
+                    <p class="mt-2 text-xs font-medium ">Image 7</p>
+                </div>
+
+                <div class="group">
+                    <div
+                        class="flex aspect-square items-center justify-center rounded-xl border border-gray-200 text-sm ">
+                        <a [href]="getImageUrl('1644296157356.jpg')" target="_blank" rel="noopener noreferrer">
+                            <app-data-display-thumbnail classes="h-full w-full object-cover"
+                                [url]="getImageUrl('1644296157356.jpg')"></app-data-display-thumbnail>
+                        </a>
+                    </div>
+                    <p class="mt-2 text-xs font-medium ">Image 8</p>
+                </div>
+
+                <div class="group">
+                    <div
+                        class="flex aspect-square items-center justify-center rounded-xl border border-gray-200 text-sm ">
+                        <a [href]="getImageUrl('1644296157736.jpg')" target="_blank" rel="noopener noreferrer">
+                            <app-data-display-thumbnail classes="h-full w-full object-cover"
+                                [url]="getImageUrl('1644296157736.jpg')"></app-data-display-thumbnail>
+                        </a>
+                    </div>
+                    <p class="mt-2 text-xs font-medium ">Image 9</p>
+                </div>
+
+                <div class="group">
+                    <div
+                        class="flex aspect-square items-center justify-center rounded-xl border border-gray-200 text-sm ">
+                        <a [href]="getImageUrl('1644296159589.jpg')" target="_blank" rel="noopener noreferrer">
+                            <app-data-display-thumbnail classes="h-full w-full object-cover"
+                                [url]="getImageUrl('1644296159589.jpg')"></app-data-display-thumbnail>
+                        </a>
+                    </div>
+                    <p class="mt-2 text-xs font-medium ">Image 10</p>
+                </div>
+
+                <div class="group">
+                    <div
+                        class="flex aspect-square items-center justify-center rounded-xl border border-gray-200 text-sm ">
+                        <a [href]="getImageUrl('1644296159589.jpg')" target="_blank" rel="noopener noreferrer">
+                            <app-data-display-thumbnail classes="h-full w-full object-cover"
+                                [url]="getImageUrl('1644296159589.jpg')"></app-data-display-thumbnail>
+                        </a>
+                    </div>
+                    <p class="mt-2 text-xs font-medium ">Image 11</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>

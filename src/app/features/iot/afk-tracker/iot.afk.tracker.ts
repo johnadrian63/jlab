@@ -1,4 +1,6 @@
-import { Component, signal } from "@angular/core";
+import { Component, inject } from "@angular/core";
+
+import { CDN_URL_TOKEN } from "../../../../token";
 import { DataDisplayThumbnail } from "../../shared/data-display/thumbnail";
 
 interface IImageItem {
@@ -11,7 +13,7 @@ interface IImageItem {
     imports: [DataDisplayThumbnail],
 })
 export class IotAfkTracker {
-    private readonly cdnUrl: string = "https://d16bmbbfeesdag.cloudfront.net";
+    private readonly cdnUrl = inject(CDN_URL_TOKEN);
 
     public getImageUrl(fileName: string): string {
         return `${this.cdnUrl}/${fileName}`;
