@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal, WritableSignal } from "@angular/core";
+import { Component, ElementRef, inject, OnInit, signal, viewChild, WritableSignal } from "@angular/core";
 import { NgClass } from "@angular/common";
 import { CookieService } from "ngx-cookie-service";
 
@@ -17,6 +17,9 @@ export class NgInterceptor implements OnInit {
     private readonly service = inject(NgInterceptorService);
     private readonly loggerService = inject(NgInterceptorLoggerService);
     private readonly cookieService = inject(CookieService);
+    private readonly containerRef = viewChild("container", {
+        read: ElementRef<HTMLDivElement>,
+    });
 
     public ngOnInit(): void {
         this.loggerService.getLogs()
@@ -27,6 +30,8 @@ export class NgInterceptor implements OnInit {
 
                         return [...value];
                     });
+
+                    this.scrollToBottom();
                 }
             });
     }
@@ -81,5 +86,10 @@ export class NgInterceptor implements OnInit {
 
     public isErrorResponse(statusCode: number): boolean {
         return [401, 404, 500, 503].includes(statusCode);
+    }
+
+    private scrollToBottom(): void {
+        const el = this.containerRef()!.nativeElement;
+        el.scrollTop = el.scrollHeight;
     }
 }
