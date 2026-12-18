@@ -14,8 +14,6 @@ export function ngInterceptorProcess(req: HttpRequest<unknown>, next: HttpHandle
 
     return defer(() => {
         const accessToken = cookieService.get("accessToken");
-        console.log("current accessToken", accessToken);
-
         if (accessToken) {
             req = req.clone({
                 setHeaders: {
@@ -45,6 +43,10 @@ export function ngInterceptorProcess(req: HttpRequest<unknown>, next: HttpHandle
             count: maxRetryCount,
             delay: (response: HttpErrorResponse, retryCount) => {
                 if (response.status === 401 && (response.error.message === "Access Token is required" || response.error.message === "Token Expired!")) {
+                    loggerService.log({
+                        message: "refreshing token..",
+                        statusCode: response.status
+                    });
 
                     return timer(1500).pipe(
                         mergeMap(() => service.refreshToken())
