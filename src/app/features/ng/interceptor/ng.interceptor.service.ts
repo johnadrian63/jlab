@@ -6,7 +6,7 @@ import { map, Observable } from "rxjs";
 @Service()
 export class NgInterceptorService {
     private readonly apiUrl = "https://dummyjson.com";
-    private readonly mockUrl = `${this.apiUrl}/http}`;
+    private readonly mockUrl = `${this.apiUrl}/http`;
     private readonly httpClient = inject(HttpClient);
     private readonly cookieService = inject(CookieService);
 
