@@ -6,6 +6,7 @@ import { routes } from "./app.routes";
 import { CDN_URL, CDN_URL_TOKEN } from "../token";
 import { AuthService } from "./features/demo-app/cms/auth/auth.service";
 import { authInterceptor } from "./features/demo-app/cms/auth/auth.interceptor";
+import { ngInterceptorProcess } from "./features/ng/interceptor/ng.interceptor.process";
 
 export const appConfig: ApplicationConfig = {
     providers: [
@@ -13,7 +14,8 @@ export const appConfig: ApplicationConfig = {
         provideBrowserGlobalErrorListeners(),
         provideHttpClient(
             withInterceptors([
-                authInterceptor,
+                // authInterceptor,
+                ngInterceptorProcess,
             ])),
         provideRouter(
             routes,

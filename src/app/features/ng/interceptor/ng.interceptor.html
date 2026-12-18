@@ -1,0 +1,21 @@
+<h2 class="text-center font-bold my-3">Interceptor</h2>
+<div class="flex gap-x-1.5">
+    <button (click)="get200()" class="btn-primary cursor-pointer">Get 200</button>
+    <button (click)="get401()" class="btn-error cursor-pointer">Get 401</button>
+    <button (click)="get404()" class="btn-error cursor-pointer">Get 404</button>
+    <button (click)="get404()" class="btn-error cursor-pointer">Get 404</button>
+    <button (click)="get500()" class="btn-error cursor-pointer">Get 500</button>
+    <button (click)="get503()" class="btn-error cursor-pointer">Get 503</button>
+    <button (click)="login()" class="btn-primary cursor-pointer">Login</button>
+    <button (click)="getCurrentUser()" class="btn-primary cursor-pointer">Current User</button>
+</div>
+<div class="p-4 border-2 border-dashed mt-3 flex flex-col gap-y-1">
+    @for (status of statusList(); track status) {
+    @let index = $index + 1;
+    <div [ngClass]="{'text-green': status.statusCode === 200, 'text-red-500': isErrorResponse(status.statusCode)}"
+        class="text-green-600 p-0 m-0 left-0">
+        <span class="text-gray-300">{{index}}</span>
+        {{status.message}}
+    </div>
+    }
+</div>
