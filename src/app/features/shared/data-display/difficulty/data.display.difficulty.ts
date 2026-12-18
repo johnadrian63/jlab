@@ -1,15 +1,15 @@
 import { Component, computed, model, ModelSignal } from "@angular/core";
 
-import { DataDisplayTextComponent } from "../text";
+import { DataDisplayText } from "../text";
+import { DataDisplayAbstract } from "../data.display.abstract";
 import { IDataDisplayVisitor } from "../data.display.visitor.interface";
-import { DataDisplayAbstractComponent } from "../data.display.abstract.component";
 
 @Component({
     selector: "app-data-display-difficulty",
-    templateUrl: "./data.display.difficulty.component.html",
-    imports: [DataDisplayTextComponent]
+    templateUrl: "./data.display.difficulty.html",
+    imports: [DataDisplayText]
 })
-export class DataDisplayDifficultyComponent extends DataDisplayAbstractComponent {
+export class DataDisplayDifficulty extends DataDisplayAbstract {
     public readonly value: ModelSignal<string> = model.required<string>();
 
     public readonly colorClass = computed<string>(() => {
@@ -35,5 +35,5 @@ export class DataDisplayDifficultyComponent extends DataDisplayAbstractComponent
 }
 
 export interface IDataDisplayDifficulty<T> extends IDataDisplayVisitor<T> {
-    visitDifficulty(component: DataDisplayDifficultyComponent): T;
+    visitDifficulty(component: DataDisplayDifficulty): T;
 }

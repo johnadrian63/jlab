@@ -5,14 +5,14 @@ import {
 } from "@angular/core";
 
 import { ITableBuilderHeaderCellData } from "../../../model";
+import { DataDisplayAbstract } from "../../../../data-display/data.display.abstract";
 import { IDataDisplayVisitor } from "../../../../data-display/data.display.visitor.interface";
-import { DataDisplayAbstractComponent } from "../../../../data-display/data.display.abstract.component";
 
 @Component({
     selector: "app-table-builder-data-display-header",
     templateUrl: "./table.builder.data.display.header.component.html"
 })
-export class TableBuilderDataDisplayHeaderComponent extends DataDisplayAbstractComponent {
+export class TableBuilderDataDisplayHeaderComponent extends DataDisplayAbstract {
     public readonly column: ModelSignal<ITableBuilderHeaderCellData> = model.required<ITableBuilderHeaderCellData>();
 
     public override accept<T>(visitor: ITableBuilderDataDisplayHeaderVisitor<T>): T {

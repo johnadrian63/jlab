@@ -1,24 +1,24 @@
 import { Injectable, ViewContainerRef } from "@angular/core";
 
+import { DataDisplayLink } from "../../../../../shared/data-display/link";
+import { DataDisplayText } from "../../../../../shared/data-display/text";
 import { IProductAdapter } from "../../demo.app.cms.product.model.adapter";
+import { DataDisplayNumber } from "../../../../../shared/data-display/number";
+import { DataDisplayButton } from "../../../../../shared/data-display/button";
+import { DataDisplayTextbox } from "../../../../../shared/data-display/textbox";
 import { TableBuilderColumnService } from "../../../../../shared/table-builder";
-import { DataDisplayTextComponent } from "../../../../../shared/data-display/text";
-import { DataDisplayLinkComponent } from "../../../../../shared/data-display/link";
-import { DataDisplayNumberComponent } from "../../../../../shared/data-display/number";
-import { DataDisplayButtonComponent } from "../../../../../shared/data-display/button";
-import { DataDisplayTextboxComponent } from "../../../../../shared/data-display/textbox";
+import { DataDisplayDateTime } from "../../../../../shared/data-display/date-time";
+import { DataDisplaySelection } from "../../../../../shared/data-display/selection";
+import { DataDisplayThumbnail } from "../../../../../shared/data-display/thumbnail";
+import { DataDisplayRadioButton } from "../../../../../shared/data-display/radio-button";
 import { DataDisplayCheckboxComponent } from "../../../../../shared/data-display/checkbox";
-import { DataDisplayDateTimeComponent } from "../../../../../shared/data-display/date-time";
-import { DataDisplaySelectionComponent } from "../../../../../shared/data-display/selection";
-import { DataDisplayThumbnailComponent } from "../../../../../shared/data-display/thumbnail";
-import { DataDisplayRadioButtonComponent } from "../../../../../shared/data-display/radio-button";
 import { demoAppCmsProductTableBuilderMapper } from "./demo.app.cms.product.table.builder.config";
 import { IDataDisplayVisitor } from "../../../../../shared/data-display/data.display.visitor.interface";
 import { DataDisplayGalleryComponent, IDataDisplayGallery } from "../../display/gallery/data.display.gallery";
 import { DataDisplayTags, IDataDisplayTagsVisitor } from "../../../../../shared/data-display/tags/data.display.tags";
 import { DataDisplayRating, IDataDisplayRating } from "../../../../../shared/data-display/rating/data.display.rating";
 import { DataDisplayStockStatusComponent, IDataDisplayStockStatus } from "../../display/stock-status/data.display.stock.status.component";
-import { DataDisplayCurrencyComponent, IDataDisplayCurrency } from "../../../../../shared/data-display/currency/data.display.currency.component";
+import { DataDisplayCurrency, IDataDisplayCurrency } from "../../../../../shared/data-display/currency/data.display.currency";
 
 @Injectable()
 export class DemoAppCmsProductTableBuilderColumnService extends TableBuilderColumnService {
@@ -49,13 +49,13 @@ class DemoAppCmsUserListTableBuilderDataVisitor implements
         private readonly row: IProductAdapter
     ) { }
 
-    public visitText(component: DataDisplayTextComponent): void {
+    public visitText(component: DataDisplayText): void {
         const value = <string>this.row[this.columnKey];
 
         component.text.set(value);
     }
 
-    public visitLink(component: DataDisplayLinkComponent): void {
+    public visitLink(component: DataDisplayLink): void {
         component.text.set(this.row.title);
         component.url.set(`view/${this.row.id}`);
         component.returnUrlEnabled.set(true);
@@ -65,7 +65,7 @@ class DemoAppCmsUserListTableBuilderDataVisitor implements
         component.rating.set(this.row.rating);
     }
 
-    public visitCurrency(component: DataDisplayCurrencyComponent): void {
+    public visitCurrency(component: DataDisplayCurrency): void {
         const value = <number>this.row[this.columnKey];
 
         component.value.set(value);
@@ -86,34 +86,34 @@ class DemoAppCmsUserListTableBuilderDataVisitor implements
         component.images.set(this.row.images);
     }
 
-    public visitRadioButton(component: DataDisplayRadioButtonComponent): void {
+    public visitRadioButton(component: DataDisplayRadioButton): void {
         throw new Error("Method not implemented.");
     }
 
-    public visitSelection(component: DataDisplaySelectionComponent): void {
+    public visitSelection(component: DataDisplaySelection): void {
         throw new Error("Method not implemented.");
     }
 
     public visitCheckbox(component: DataDisplayCheckboxComponent): void {
         throw new Error("Method not implemented.");
     }
-    public visitButton(component: DataDisplayButtonComponent): void {
+    public visitButton(component: DataDisplayButton): void {
         throw new Error("Method not implemented.");
     }
 
-    public visitNumber(component: DataDisplayNumberComponent): void {
+    public visitNumber(component: DataDisplayNumber): void {
         throw new Error("Method not implemented.");
     }
 
-    public visitTextbox(component: DataDisplayTextboxComponent): void {
+    public visitTextbox(component: DataDisplayTextbox): void {
         throw new Error("Method not implemented.");
     }
 
-    public visitDateTime(component: DataDisplayDateTimeComponent): void {
+    public visitDateTime(component: DataDisplayDateTime): void {
         throw new Error("Method not implemented.");
     }
 
-    public visitThumbnail(component: DataDisplayThumbnailComponent): void {
+    public visitThumbnail(component: DataDisplayThumbnail): void {
         throw new Error("Method not implemented.");
     }
 }

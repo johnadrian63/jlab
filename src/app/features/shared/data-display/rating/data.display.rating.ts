@@ -4,17 +4,17 @@ import { faStar } from "@fortawesome/free-regular-svg-icons";
 import { FaIconComponent } from "@fortawesome/angular-fontawesome";
 import { faStar as faStarSolid, faStarHalfStroke } from "@fortawesome/free-solid-svg-icons";
 
-import { DataDisplayTextComponent } from "../text";
+import { DataDisplayText } from "../text";
 import { generateRange } from "../../util/range.generator";
+import { DataDisplayAbstract } from "../data.display.abstract";
 import { IDataDisplayVisitor } from "../data.display.visitor.interface";
-import { DataDisplayAbstractComponent } from "../data.display.abstract.component";
 
 @Component({
     selector: "app-data-display-rating",
     templateUrl: "./data.display.rating.html",
-    imports: [NgClass, FaIconComponent, DataDisplayTextComponent],
+    imports: [NgClass, FaIconComponent, DataDisplayText],
 })
-export class DataDisplayRating extends DataDisplayAbstractComponent {
+export class DataDisplayRating extends DataDisplayAbstract {
 
     public get maxRatings(): number[] {
         return generateRange(5);

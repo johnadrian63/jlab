@@ -3,9 +3,9 @@ import { MatDialog, MatDialogContent, MatDialogActions, MatDialogTitle, MatDialo
 import { MatButtonModule } from "@angular/material/button";
 
 import { DemoAppCmsProductGallery } from "../../gallery/demo.app.cms.product.gallery";
-import { DataDisplayThumbnailComponent } from "../../../../../shared/data-display/thumbnail";
+import { DataDisplayThumbnail } from "../../../../../shared/data-display/thumbnail";
+import { DataDisplayAbstract } from "../../../../../shared/data-display/data.display.abstract";
 import { IDataDisplayVisitor } from "../../../../../shared/data-display/data.display.visitor.interface";
-import { DataDisplayAbstractComponent } from "../../../../../shared/data-display/data.display.abstract.component";
 
 @Component({
     selector: "app-data-display-gallery",
@@ -17,10 +17,10 @@ import { DataDisplayAbstractComponent } from "../../../../../shared/data-display
         MatDialogTitle,
         MatButtonModule,
         DemoAppCmsProductGallery,
-        DataDisplayThumbnailComponent
+        DataDisplayThumbnail
     ],
 })
-export class DataDisplayGalleryComponent extends DataDisplayAbstractComponent {
+export class DataDisplayGalleryComponent extends DataDisplayAbstract {
     public readonly title: ModelSignal<string> = model<string>("");
     public readonly thumbnail: ModelSignal<string> = model<string>("");
     public readonly images: ModelSignal<string[]> = model<string[]>([]);

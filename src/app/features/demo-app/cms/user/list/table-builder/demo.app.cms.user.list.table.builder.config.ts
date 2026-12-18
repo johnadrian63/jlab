@@ -1,8 +1,9 @@
 import { IUserAdapter } from "../../demo.app.cms.user.model.adapter";
-import { DataDisplayTextComponent } from "../../../../../shared/data-display/text";
+import { DataDisplayText } from "../../../../../shared/data-display/text";
 import { DemoAppCmsUserDisplayRole } from "../../display/role/demo.app.cms.user.display.role";
 import { DemoAppCmsUserDisplayFullName } from "../../display/full-name/demo.app.cms.user.display.full.name";
 import { ITableBuilderColumnConfig, ITableBuilderColumnHeaderConfig } from "../../../../../shared/table-builder";
+import { DataDisplayMaskedField } from "../../../../../shared/data-display/masked-field/data.display.masked.field";
 import { TableBuilderDataDisplayHeaderComponent } from "../../../../../shared/table-builder/component/data-display/header";
 
 export const demoAppCmsUserListTableBuilderHeaderMapper: Map<keyof IUserAdapter, ITableBuilderColumnHeaderConfig>
@@ -25,6 +26,20 @@ export const demoAppCmsUserListTableBuilderHeaderMapper: Map<keyof IUserAdapter,
             "email",
             {
                 label: "Email",
+                renderer: TableBuilderDataDisplayHeaderComponent
+            }
+        ],
+        [
+            "username",
+            {
+                label: "Username",
+                renderer: TableBuilderDataDisplayHeaderComponent
+            }
+        ],
+        [
+            "password",
+            {
+                label: "Password",
                 renderer: TableBuilderDataDisplayHeaderComponent
             }
         ],
@@ -78,13 +93,6 @@ export const demoAppCmsUserListTableBuilderHeaderMapper: Map<keyof IUserAdapter,
             }
         ],
         [
-            "username",
-            {
-                label: "Username",
-                renderer: TableBuilderDataDisplayHeaderComponent
-            }
-        ],
-        [
             "university",
             {
                 label: "University",
@@ -111,13 +119,25 @@ export const demoAppCmsUserListTableBuilderMapper: Map<keyof IUserAdapter, ITabl
         [
             "phone",
             {
-                renderer: DataDisplayTextComponent
+                renderer: DataDisplayText
             }
         ],
         [
             "email",
             {
-                renderer: DataDisplayTextComponent
+                renderer: DataDisplayText
+            }
+        ],
+        [
+            "username",
+            {
+                renderer: DataDisplayText
+            }
+        ],
+        [
+            "password",
+            {
+                renderer: DataDisplayMaskedField
             }
         ],
         [
@@ -129,55 +149,49 @@ export const demoAppCmsUserListTableBuilderMapper: Map<keyof IUserAdapter, ITabl
         [
             "age",
             {
-                renderer: DataDisplayTextComponent
+                renderer: DataDisplayText
             }
         ],
         [
             "maidenName",
             {
-                renderer: DataDisplayTextComponent
+                renderer: DataDisplayText
             }
         ],
         [
             "height",
             {
-                renderer: DataDisplayTextComponent
+                renderer: DataDisplayText
             }
         ],
         [
             "weight",
             {
-                renderer: DataDisplayTextComponent
+                renderer: DataDisplayText
             }
         ],
         [
             "eyeColor",
             {
-                renderer: DataDisplayTextComponent
+                renderer: DataDisplayText
             }
         ],
         [
             "birthDate",
             {
-                renderer: DataDisplayTextComponent
-            }
-        ],
-        [
-            "username",
-            {
-                renderer: DataDisplayTextComponent
+                renderer: DataDisplayText
             }
         ],
         [
             "university",
             {
-                renderer: DataDisplayTextComponent
+                renderer: DataDisplayText
             }
         ],
         [
             "companyName",
             {
-                renderer: DataDisplayTextComponent
+                renderer: DataDisplayText
             }
         ],
     ]);

@@ -1,0 +1,11 @@
+<div class="inline-flex text-xs">
+    @if (!toggled()) {
+    @for (item of [1, 2, 3, 4,5, 6, 7]; track $index) {
+    <fa-icon [icon]="maskIcon" class="mr-0.5"></fa-icon>
+    }
+    <fa-icon (click)="toggle()" [icon]="showIcon" class="ml-1 cursor-pointer"></fa-icon>
+    } @else {
+    <span> {{ value() }}</span>
+    <fa-icon (click)="toggle()" [icon]="hideIcon" class="ml-1 cursor-pointer"></fa-icon>
+    }
+</div>

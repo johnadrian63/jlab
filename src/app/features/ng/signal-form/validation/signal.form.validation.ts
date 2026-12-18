@@ -1,10 +1,10 @@
 import { Component, Signal, signal } from "@angular/core";
-import { applyEach, email, form, FormField, FormRoot, max, min, minLength, required, SchemaPathTree, validate } from "@angular/forms/signals";
+import { email, form, FormField, FormRoot, max, min, minLength, required, SchemaPathTree, validate } from "@angular/forms/signals";
 
-import { IKeyValue, IRegister } from "./signal.form.validation.model";
-import { SignalFormErrorPipe } from "./display/signal.form.validation.pipe";
-import { SignalFormErrorDisplay } from "./display/signal.form.validation.display";
 import { validateInterest } from "./validator";
+import { IKeyValue, IRegister } from "./signal.form.validation.model";
+import { FormFieldValidatePipe } from "../../../shared/form-field-validate/form.field.validate.pipe";
+import { FormFieldValidate } from "../../../shared/form-field-validate/form.field.validate";
 
 function InterestSchema(interest: SchemaPathTree<IKeyValue>) {
     required(interest.value, {
@@ -15,7 +15,7 @@ function InterestSchema(interest: SchemaPathTree<IKeyValue>) {
 @Component({
     selector: "app-signal-form-validation",
     templateUrl: "./signal.form.validation.html",
-    imports: [FormRoot, FormField, SignalFormErrorPipe, SignalFormErrorDisplay]
+    imports: [FormRoot, FormField, FormFieldValidatePipe, FormFieldValidate]
 })
 export class SignalFormError {
     public readonly formModel = signal<IRegister>({

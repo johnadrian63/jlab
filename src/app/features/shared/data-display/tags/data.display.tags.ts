@@ -1,15 +1,15 @@
 import { Component, model, ModelSignal } from "@angular/core";
 
-import { DataDisplayTextComponent } from "../text";
+import { DataDisplayText } from "../text";
+import { DataDisplayAbstract } from "../data.display.abstract";
 import { IDataDisplayVisitor } from "../data.display.visitor.interface";
-import { DataDisplayAbstractComponent } from "../data.display.abstract.component";
 
 @Component({
     selector: "app-data-display-tags",
     templateUrl: "./data.display.tags.html",
-    imports: [DataDisplayTextComponent]
+    imports: [DataDisplayText]
 })
-export class DataDisplayTags extends DataDisplayAbstractComponent {
+export class DataDisplayTags extends DataDisplayAbstract {
     public readonly tags: ModelSignal<string[]> = model.required<string[]>();
     public override classes: string = "border border-gray-300 inline-flex  px-2 py-1 rounded mr-1 mb-1 text-xs";
 

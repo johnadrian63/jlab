@@ -1,25 +1,25 @@
 import {
-    DataDisplayTextComponent,
-    DataDisplayRadioButtonComponent,
+    DataDisplayText,
+    DataDisplayLink,
+    DataDisplayButton,
+    DataDisplayNumber,
+    DataDisplayTextbox,
+    DataDisplaySelection,
+    DataDisplayDateTime,
+    DataDisplayThumbnail,
+    DataDisplayRadioButton,
     DataDisplayCheckboxComponent,
-    DataDisplayLinkComponent,
-    DataDisplayButtonComponent,
-    DataDisplayNumberComponent,
-    DataDisplayTextboxComponent,
-    DataDisplaySelectionComponent,
-    DataDisplayDateTimeComponent,
-    DataDisplayThumbnailComponent
 } from "../table-builder/component";
 
 export interface IDataDisplayVisitor<T> {
-    visitText(component: DataDisplayTextComponent): T;
-    visitRadioButton(component: DataDisplayRadioButtonComponent): T;
-    visitSelection(component: DataDisplaySelectionComponent): T;
+    visitText(component: DataDisplayText): T;
+    visitRadioButton(component: DataDisplayRadioButton): T;
+    visitSelection(component: DataDisplaySelection): T;
     visitCheckbox(component: DataDisplayCheckboxComponent): T;
-    visitLink(component: DataDisplayLinkComponent): T;
-    visitButton(component: DataDisplayButtonComponent): T;
-    visitNumber(component: DataDisplayNumberComponent): T;
-    visitTextbox(component: DataDisplayTextboxComponent): T;
-    visitDateTime(component: DataDisplayDateTimeComponent): T;
-    visitThumbnail(component: DataDisplayThumbnailComponent): T;
+    visitLink(component: DataDisplayLink): T;
+    visitButton(component: DataDisplayButton): T;
+    visitNumber(component: DataDisplayNumber): T;
+    visitTextbox(component: DataDisplayTextbox): T;
+    visitDateTime(component: DataDisplayDateTime): T;
+    visitThumbnail(component: DataDisplayThumbnail): T;
 }

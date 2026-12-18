@@ -13,9 +13,9 @@ export class SidebarTogglerService {
 
     private readonly toggleSignal: WritableSignal<boolean> = signal<boolean>(true);
     private readonly isMobile: WritableSignal<boolean> = signal<boolean>(true);
-    private readonly toggleKey: string = "sidebarTogglerKey";
     private readonly breakpointObserver: BreakpointObserver = inject<BreakpointObserver>(BreakpointObserver);
     private readonly overlayService: OverlayService = inject<OverlayService>(OverlayService);
+    private readonly toggleKey: string = "sidebarTogglerKey";
 
     private element!: HTMLElement;
     constructor() {

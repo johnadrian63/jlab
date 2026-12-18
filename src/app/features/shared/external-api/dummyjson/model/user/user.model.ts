@@ -8,6 +8,7 @@ export interface IUser {
     phone: string;
     email: string;
     username: string;
+    password: string;
     birthDate: string;
     bloodGroup: string;
     height: string;

@@ -2,7 +2,6 @@ import { IconDefinition, faUsers, faQuoteLeft, faFilePen, faTags, faTableList, f
 
 import { IMenuItem } from "../../../shared/navigation/navigation.model";
 import { LayoutDisplayThemeSwitcherHandler } from "../../../../layout/shared/display/theme-switcher/layout.display.theme.switcher.handler";
-import { DemoAppCmsHeaderNavigationHorizontalMenuProfileDropdownDisplayHandler } from "./header/navigation/horizontal-utility/demo.app.cms.header.navigation.horizontal.utility.display.handler";
 
 export interface ICmsMenuItem extends IMenuItem {
     icon?: IconDefinition | null;
@@ -88,19 +87,4 @@ export const demoAppCmsProfileNavigationData: ICmsMenuItem[] = [
         text: "",
         handler: LayoutDisplayThemeSwitcherHandler
     },
-    {
-        label: "john",
-        text: "John",
-        handler: DemoAppCmsHeaderNavigationHorizontalMenuProfileDropdownDisplayHandler,
-        children: [
-            {
-                label: "profile",
-                text: "Profile",
-            },
-            {
-                label: "logout",
-                text: "Logout",
-            },
-        ]
-    }
 ];

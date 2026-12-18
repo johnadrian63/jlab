@@ -1,15 +1,15 @@
 import { Component, model, ModelSignal, OnInit } from "@angular/core";
 import { NgClass } from "@angular/common";
 
+import { DataDisplayAbstract } from "../../../../../shared/data-display/data.display.abstract";
 import { IDataDisplayVisitor } from "../../../../../shared/data-display/data.display.visitor.interface";
-import { DataDisplayAbstractComponent } from "../../../../../shared/data-display/data.display.abstract.component";
 
 @Component({
     selector: "app-data-display-stock-status",
     templateUrl: "./data.display.stock.status.component.html",
     imports: [NgClass],
 })
-export class DataDisplayStockStatusComponent extends DataDisplayAbstractComponent implements OnInit {
+export class DataDisplayStockStatusComponent extends DataDisplayAbstract implements OnInit {
     public readonly status: ModelSignal<string> = model<string>("");
 
     private readonly statusMapper = new Map<string, string>([

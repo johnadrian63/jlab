@@ -1,5 +1,5 @@
 import { Component, signal } from "@angular/core";
-import { DataDisplayThumbnailComponent } from "../../shared/data-display/thumbnail";
+import { DataDisplayThumbnail } from "../../shared/data-display/thumbnail";
 
 interface IImageItem {
     src: string;
@@ -8,7 +8,7 @@ interface IImageItem {
 @Component({
     selector: "app-iot-afk-tracker",
     templateUrl: "./iot.afk.tracker.html",
-    imports: [DataDisplayThumbnailComponent],
+    imports: [DataDisplayThumbnail],
 })
 export class IotAfkTracker {
     private readonly cdnUrl: string = "https://d16bmbbfeesdag.cloudfront.net";

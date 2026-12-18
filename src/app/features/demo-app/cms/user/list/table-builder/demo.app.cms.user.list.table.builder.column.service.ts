@@ -1,21 +1,22 @@
 import { Injectable, ViewContainerRef } from "@angular/core";
 
 import { IUserAdapter } from "../../demo.app.cms.user.model.adapter";
+import { DataDisplayLink } from "../../../../../shared/data-display/link";
+import { DataDisplayText } from "../../../../../shared/data-display/text";
+import { DataDisplayNumber } from "../../../../../shared/data-display/number";
+import { DataDisplayButton } from "../../../../../shared/data-display/button";
 import { TableBuilderColumnService } from "../../../../../shared/table-builder";
-import { DataDisplayTextComponent } from "../../../../../shared/data-display/text";
-import { DataDisplayButtonComponent } from "../../../../../shared/data-display/button";
+import { DataDisplayTextbox } from "../../../../../shared/data-display/textbox";
+import { DataDisplayDateTime } from "../../../../../shared/data-display/date-time";
+import { DataDisplayThumbnail } from "../../../../../shared/data-display/thumbnail";
+import { DataDisplaySelection } from "../../../../../shared/data-display/selection";
+import { DataDisplayRadioButton } from "../../../../../shared/data-display/radio-button";
 import { DataDisplayCheckboxComponent } from "../../../../../shared/data-display/checkbox";
-import { DataDisplayDateTimeComponent } from "../../../../../shared/data-display/date-time";
-import { DataDisplayLinkComponent } from "../../../../../shared/data-display/link";
-import { DataDisplayNumberComponent } from "../../../../../shared/data-display/number";
-import { DataDisplayRadioButtonComponent } from "../../../../../shared/data-display/radio-button";
-import { DataDisplaySelectionComponent } from "../../../../../shared/data-display/selection";
-import { DataDisplayTextboxComponent } from "../../../../../shared/data-display/textbox";
-import { DataDisplayThumbnailComponent } from "../../../../../shared/data-display/thumbnail";
 import { IDataDisplayVisitor } from "../../../../../shared/data-display/data.display.visitor.interface";
 import { demoAppCmsUserListTableBuilderMapper } from "./demo.app.cms.user.list.table.builder.config";
 import { DemoAppCmsUserDisplayRole, IDemoAppCmsUserDisplayRoleVisitor } from "../../display/role/demo.app.cms.user.display.role";
 import { DemoAppCmsUserDisplayFullName, IDemoAppCmsUserDisplayFullNameVisitor } from "../../display/full-name/demo.app.cms.user.display.full.name";
+import { DataDisplayMaskedField, IDataDisplayMaskedFieldVisitor } from "../../../../../shared/data-display/masked-field/data.display.masked.field";
 
 @Injectable()
 export class DemoAppCmsUserListTableBuilderColumnService extends TableBuilderColumnService {
@@ -36,14 +37,15 @@ export class DemoAppCmsUserListTableBuilderColumnService extends TableBuilderCol
 class DemoAppCmsUserListTableBuilderDataVisitor implements
     IDataDisplayVisitor<void>,
     IDemoAppCmsUserDisplayRoleVisitor<void>,
-    IDemoAppCmsUserDisplayFullNameVisitor<void> {
+    IDemoAppCmsUserDisplayFullNameVisitor<void>,
+    IDataDisplayMaskedFieldVisitor<void> {
 
     constructor(
         private readonly columnKey: keyof IUserAdapter,
         private readonly row: IUserAdapter
     ) { }
 
-    public visitText(component: DataDisplayTextComponent): void {
+    public visitText(component: DataDisplayText): void {
         const value = <string>this.row[this.columnKey];
 
         component.text.set(value);
@@ -60,11 +62,15 @@ class DemoAppCmsUserListTableBuilderDataVisitor implements
         component.classes = "rounded-full border-2 overflow-hidden";
     }
 
-    public visitRadioButton(component: DataDisplayRadioButtonComponent): void {
+    public visitMaskedField(component: DataDisplayMaskedField): void {
+        component.value.set(this.row.password);
+    }
+
+    public visitRadioButton(component: DataDisplayRadioButton): void {
         throw new Error("Method not implemented.");
     }
 
-    public visitSelection(component: DataDisplaySelectionComponent): void {
+    public visitSelection(component: DataDisplaySelection): void {
         throw new Error("Method not implemented.");
     }
 
@@ -72,27 +78,27 @@ class DemoAppCmsUserListTableBuilderDataVisitor implements
         throw new Error("Method not implemented.");
     }
 
-    public visitLink(component: DataDisplayLinkComponent): void {
+    public visitLink(component: DataDisplayLink): void {
         throw new Error("Method not implemented.");
     }
 
-    public visitButton(component: DataDisplayButtonComponent): void {
+    public visitButton(component: DataDisplayButton): void {
         throw new Error("Method not implemented.");
     }
 
-    public visitNumber(component: DataDisplayNumberComponent): void {
+    public visitNumber(component: DataDisplayNumber): void {
         throw new Error("Method not implemented.");
     }
 
-    public visitTextbox(component: DataDisplayTextboxComponent): void {
+    public visitTextbox(component: DataDisplayTextbox): void {
         throw new Error("Method not implemented.");
     }
 
-    public visitDateTime(component: DataDisplayDateTimeComponent): void {
+    public visitDateTime(component: DataDisplayDateTime): void {
         throw new Error("Method not implemented.");
     }
 
-    public visitThumbnail(component: DataDisplayThumbnailComponent): void {
+    public visitThumbnail(component: DataDisplayThumbnail): void {
         throw new Error("Method not implemented.");
     }
 }

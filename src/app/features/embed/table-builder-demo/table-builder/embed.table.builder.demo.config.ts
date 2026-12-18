@@ -1,6 +1,6 @@
+import { DataDisplayText } from "../../../shared/data-display/text";
+import { DataDisplayThumbnail } from "../../../shared/data-display/thumbnail";
 import { IUserAdapter } from "../../../poc/table-builder/poc.table.builder.model";
-import { DataDisplayTextComponent } from "../../../shared/data-display/text";
-import { DataDisplayThumbnailComponent } from "../../../shared/data-display/thumbnail";
 import { ITableBuilderColumnConfig, ITableBuilderColumnHeaderConfig } from "../../../shared/table-builder";
 import { TableBuilderDataDisplayHeaderComponent } from "../../../shared/table-builder/component/data-display/header";
 
@@ -63,43 +63,43 @@ export const embedTableBuilderMapper: Map<keyof IUserAdapter, ITableBuilderColum
         [
             "id",
             {
-                renderer: DataDisplayTextComponent
+                renderer: DataDisplayText
             }
         ],
         [
             "firstName",
             {
-                renderer: DataDisplayTextComponent
+                renderer: DataDisplayText
             }
         ],
         [
             "lastName",
             {
-                renderer: DataDisplayTextComponent
+                renderer: DataDisplayText
             }
         ],
         [
             "age",
             {
-                renderer: DataDisplayTextComponent
+                renderer: DataDisplayText
             }
         ],
         [
             "gender",
             {
-                renderer: DataDisplayTextComponent
+                renderer: DataDisplayText
             }
         ],
         [
             "email",
             {
-                renderer: DataDisplayTextComponent
+                renderer: DataDisplayText
             }
         ],
         [
             "image",
             {
-                renderer: DataDisplayThumbnailComponent
+                renderer: DataDisplayThumbnail
             }
         ],
     ]);

@@ -2,7 +2,7 @@ import { Injectable, ViewContainerRef } from "@angular/core";
 
 import { IPostAdapter } from "../../../../post/demo.app.cms.post.model.adapter";
 import { TableBuilderColumnService, } from "../../../../../../shared/table-builder";
-import { DataDisplayLinkComponent } from "../../../../../../shared/data-display/link";
+import { DataDisplayLink } from "../../../../../../shared/data-display/link";
 import { demoAppCmsPostListTableBuilderMapper } from "../../../../post/list/table-builder/demo.app.cms.post.list.table.builder.config";
 import { DemoAppCmsPostListTableBuilderColumnDataVisitor } from "../../../../post/list/table-builder/demo.app.cms.post.list.table.builder.column.service";
 
@@ -23,7 +23,7 @@ export class DemoAppCmsUserPostViewTableBuilderColumnService extends TableBuilde
 }
 
 class DemoAppCmsUserPostViewTableBuilderColumnDataVisitor extends DemoAppCmsPostListTableBuilderColumnDataVisitor {
-    public override visitLink(component: DataDisplayLinkComponent): void {
+    public override visitLink(component: DataDisplayLink): void {
         const value = <string>this.row[this.columnKey];
 
         component.url.set(`../posts/view/${this.row.id}`);

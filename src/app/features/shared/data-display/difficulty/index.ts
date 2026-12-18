@@ -1,1 +1,1 @@
-export * from "./data.display.difficulty.component";
+export * from "./data.display.difficulty";

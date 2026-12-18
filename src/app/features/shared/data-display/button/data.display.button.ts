@@ -9,17 +9,17 @@ import {
 
 import { Ui } from "../../ui/ui.theme";
 import { IDataDisplayVisitor } from "../data.display.visitor.interface";
-import { DataDisplayAbstractComponent } from "../data.display.abstract.component";
+import { DataDisplayAbstract } from "../data.display.abstract";
 import { UiButtonLinkComponent } from "../../ui/button-link/ui.button.link.component";
 
 @Component({
     selector: "app-data-display-button",
-    templateUrl: "./data.display.button.component.html",
+    templateUrl: "./data.display.button.html",
     imports: [
         UiButtonLinkComponent,
     ]
 })
-export class DataDisplayButtonComponent extends DataDisplayAbstractComponent {
+export class DataDisplayButton extends DataDisplayAbstract {
     public readonly text: ModelSignal<string> = model<string>("");
     public readonly className: ModelSignal<string> = model<string>("");
     public readonly theme: ModelSignal<keyof typeof Ui.Theme> = model<keyof typeof Ui.Theme>(Ui.Theme.DEFAULT);

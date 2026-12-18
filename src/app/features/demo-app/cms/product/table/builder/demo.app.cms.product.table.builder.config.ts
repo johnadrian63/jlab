@@ -1,13 +1,13 @@
 import { IProductAdapter } from "../../demo.app.cms.product.model.adapter";
-import { DataDisplayTextComponent } from "../../../../../shared/data-display/text";
-import { DataDisplayLinkComponent } from "../../../../../shared/data-display/link";
+import { DataDisplayText } from "../../../../../shared/data-display/text";
+import { DataDisplayLink } from "../../../../../shared/data-display/link";
 import { DataDisplayGalleryComponent } from "../../display/gallery/data.display.gallery";
 import { DataDisplayTags } from "../../../../../shared/data-display/tags/data.display.tags";
 import { DataDisplayRating } from "../../../../../shared/data-display/rating/data.display.rating";
+import { DataDisplayCurrency } from "../../../../../shared/data-display/currency/data.display.currency";
 import { ITableBuilderColumnConfig, ITableBuilderColumnHeaderConfig } from "../../../../../shared/table-builder";
 import { DataDisplayStockStatusComponent } from "../../display/stock-status/data.display.stock.status.component";
 import { TableBuilderDataDisplayHeaderComponent } from "../../../../../shared/table-builder/component/data-display/header";
-import { DataDisplayCurrencyComponent } from "../../../../../shared/data-display/currency/data.display.currency.component";
 
 export const demoAppCmsProductTableBuilderHeaderMapper: Map<keyof IProductAdapter, ITableBuilderColumnHeaderConfig>
     = new Map<keyof IProductAdapter, ITableBuilderColumnHeaderConfig>([
@@ -139,13 +139,13 @@ export const demoAppCmsProductTableBuilderMapper: Map<keyof IProductAdapter, ITa
         [
             "id",
             {
-                renderer: DataDisplayTextComponent
+                renderer: DataDisplayText
             }
         ],
         [
             "title",
             {
-                renderer: DataDisplayLinkComponent
+                renderer: DataDisplayLink
             }
         ],
         [
@@ -163,43 +163,43 @@ export const demoAppCmsProductTableBuilderMapper: Map<keyof IProductAdapter, ITa
         [
             "price",
             {
-                renderer: DataDisplayCurrencyComponent
+                renderer: DataDisplayCurrency
             }
         ],
         [
             "discountedPrice",
             {
-                renderer: DataDisplayCurrencyComponent
+                renderer: DataDisplayCurrency
             }
         ],
         [
             "discountPercentage",
             {
-                renderer: DataDisplayTextComponent
+                renderer: DataDisplayText
             }
         ],
         [
             "stock",
             {
-                renderer: DataDisplayTextComponent
+                renderer: DataDisplayText
             }
         ],
         [
             "brand",
             {
-                renderer: DataDisplayTextComponent
+                renderer: DataDisplayText
             }
         ],
         [
             "sku",
             {
-                renderer: DataDisplayTextComponent
+                renderer: DataDisplayText
             }
         ],
         [
             "category",
             {
-                renderer: DataDisplayTextComponent
+                renderer: DataDisplayText
             }
         ],
         [
@@ -211,25 +211,25 @@ export const demoAppCmsProductTableBuilderMapper: Map<keyof IProductAdapter, ITa
         [
             "minimumOrderQuantity",
             {
-                renderer: DataDisplayTextComponent
+                renderer: DataDisplayText
             }
         ],
         [
             "shippingInformation",
             {
-                renderer: DataDisplayTextComponent
+                renderer: DataDisplayText
             }
         ],
         [
             "warrantyInformation",
             {
-                renderer: DataDisplayTextComponent
+                renderer: DataDisplayText
             }
         ],
         [
             "returnPolicy",
             {
-                renderer: DataDisplayTextComponent
+                renderer: DataDisplayText
             }
         ],
         [

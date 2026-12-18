@@ -2,15 +2,15 @@ import { Component, model, ModelSignal } from "@angular/core";
 import { SlicePipe } from "@angular/common";
 import { faEye } from "@fortawesome/free-solid-svg-icons";
 
+import { DataDisplayAbstract } from "../../../../../shared/data-display/data.display.abstract";
 import { IDataDisplayVisitor } from "../../../../../shared/data-display/data.display.visitor.interface";
-import { DataDisplayAbstractComponent } from "../../../../../shared/data-display/data.display.abstract.component";
 
 @Component({
     selector: "app-demo-app-cms-post-display-text-preview",
     templateUrl: "./demo.app.cms.post.display.text.preview.html",
     imports: [SlicePipe]
 })
-export class DemoAppCmsPostDisplayTextPreview extends DataDisplayAbstractComponent {
+export class DemoAppCmsPostDisplayTextPreview extends DataDisplayAbstract {
     public readonly text: ModelSignal<string> = model.required<string>();
     public readonly maxLength: ModelSignal<number> = model<number>(60);
     public readonly icon = faEye;

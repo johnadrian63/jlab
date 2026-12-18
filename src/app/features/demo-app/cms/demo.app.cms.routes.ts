@@ -1,15 +1,19 @@
 import { Routes } from "@angular/router";
 
+// import { authGuard } from "./auth/auth.guard";
+import { demoAppCmsAuthRoutes } from "./auth/auth.routes";
 import { demoAppCmsUserRoutes } from "./user/demo.app.cms.user.routes";
 import { demoAppCmsPostRoutes } from "./post/demo.app.cms.post.routes";
 import { demoAppCmsQuoteRoutes } from "./quote/demo.app.cms.quote.routes";
 import { demoAppCmsRecipeRoutes } from "./recipe/demo.app.cms.recipe.routes";
 import { demoAppCmsProductRoutes } from "./product/demo.app.cms.product.routes";
-import { demoAppCmsAuthRoutes } from "./auth/auth.routes";
 
 export const demoAppCmsRoutes: Routes = [
     {
         path: "",
+        // canActivate: [
+        //     authGuard
+        // ],
         children: [
             {
                 path: "",
@@ -47,7 +51,7 @@ export const demoAppCmsRoutes: Routes = [
                 ]
             },
             {
-                path:"login",
+                path: "login",
                 children: [
                     ...demoAppCmsAuthRoutes
                 ]

@@ -1,15 +1,15 @@
 import { Component, effect, model, ModelSignal } from "@angular/core";
 
-import { DataDisplayTextComponent } from "../../../../../shared/data-display/text";
+import { DataDisplayText } from "../../../../../shared/data-display/text";
+import { DataDisplayAbstract } from "../../../../../shared/data-display/data.display.abstract";
 import { IDataDisplayVisitor } from "../../../../../shared/data-display/data.display.visitor.interface";
-import { DataDisplayAbstractComponent } from "../../../../../shared/data-display/data.display.abstract.component";
 
 @Component({
     selector: "app-demo-app-cms-user-display-role",
     templateUrl: "./demo.app.cms.user.display.role.html",
-    imports: [DataDisplayTextComponent]
+    imports: [DataDisplayText]
 })
-export class DemoAppCmsUserDisplayRole extends DataDisplayAbstractComponent {
+export class DemoAppCmsUserDisplayRole extends DataDisplayAbstract {
     public readonly role: ModelSignal<string> = model.required<string>();
     private readonly roleColorMapper = new Map<string, string>([
         ["admin", "bg-red-400",],

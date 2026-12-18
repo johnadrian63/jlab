@@ -2,21 +2,21 @@ import { Component, inject, model, ModelSignal } from "@angular/core";
 import { NgClass } from "@angular/common";
 import { ActivatedRoute } from "@angular/router";
 
-import { DataDisplayLinkComponent } from "../../../../../shared/data-display/link";
-import { DataDisplayThumbnailComponent } from "../../../../../shared/data-display/thumbnail";
+import { DataDisplayLink } from "../../../../../shared/data-display/link";
+import { DataDisplayThumbnail } from "../../../../../shared/data-display/thumbnail";
+import { DataDisplayAbstract } from "../../../../../shared/data-display/data.display.abstract";
 import { IDataDisplayVisitor } from "../../../../../shared/data-display/data.display.visitor.interface";
-import { DataDisplayAbstractComponent } from "../../../../../shared/data-display/data.display.abstract.component";
 
 @Component({
     selector: "app-demo-app-cms-user-display-full-name",
     templateUrl: "./demo.app.cms.user.display.full.name.html",
     imports: [
         NgClass,
-        DataDisplayThumbnailComponent,
-        DataDisplayLinkComponent
+        DataDisplayThumbnail,
+        DataDisplayLink
     ]
 })
-export class DemoAppCmsUserDisplayFullName extends DataDisplayAbstractComponent {
+export class DemoAppCmsUserDisplayFullName extends DataDisplayAbstract {
     public readonly name: ModelSignal<string> = model.required<string>();
     public readonly imageUrl: ModelSignal<string> = model.required<string>();
     public readonly url: ModelSignal<string> = model.required<string>();
