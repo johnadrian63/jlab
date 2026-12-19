@@ -32,6 +32,7 @@ export class PocSseService {
         const decoder = new TextDecoder();
 
         let buffer = signal("");
+        
         try {
             while (true) {
                 const { value, done } = await reader!.read();
