@@ -11,7 +11,8 @@
     <button (click)="login()" class="btn-primary cursor-pointer">Login</button>
     <button (click)="getCurrentUser()" class="btn-primary cursor-pointer">Current User</button>
 </div>
-<div class="p-4 border-2 border-dashed mt-3 flex flex-col gap-y-1">
+<div #container
+    class="p-4 border-2 border-dashed mt-3 flex flex-col gap-y-1 max-h-[calc(100vh-260px)] max-h overflow-y-auto">
     @for (status of statusList(); track status) {
     @let index = $index + 1;
     <div [ngClass]="{'text-green': status.statusCode === 200, 'text-red-500': isErrorResponse(status.statusCode)}"
