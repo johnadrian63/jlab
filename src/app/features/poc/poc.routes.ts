@@ -1,5 +1,7 @@
 import { Routes } from "@angular/router";
 
+import { pocSseRoutes } from "./sse/poc.sse.routes";
+
 export const pocRoutes: Routes = [
     {
         path: "",
@@ -48,7 +50,9 @@ export const pocRoutes: Routes = [
             },
             {
                 path: "sse",
-                loadComponent: () => import("./sse/poc.sse").then((c) => c.PocSse),
+                children: [
+                    ...pocSseRoutes
+                ],
             },
         ]
     }
