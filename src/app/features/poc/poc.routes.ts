@@ -46,6 +46,10 @@ export const pocRoutes: Routes = [
                 path: "websocket",
                 loadComponent: () => import("./websocket/poc.websocket").then((c) => c.PocWebsocket),
             },
+            {
+                path: "sse",
+                loadComponent: () => import("./sse/poc.sse").then((c) => c.PocSse),
+            },
         ]
     }
 ];

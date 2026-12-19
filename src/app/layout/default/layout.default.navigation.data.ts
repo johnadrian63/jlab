@@ -57,6 +57,11 @@ export const layoutDefaultNavigationData: IMenuItem[] = [
                 text: "Filter State",
                 path: "/poc/filter-state",
             },
+            {
+                label: "sse",
+                text: "Server-Side Events",
+                path: "/poc/sse",
+            },
             // TODO: disable for now. Investigate why WebSocket doesn't work on Vercel.
             // {
             //     label: "websocket",
