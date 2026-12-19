@@ -61,6 +61,18 @@ export const layoutDefaultNavigationData: IMenuItem[] = [
                 label: "sse",
                 text: "Server-Side Events",
                 path: "/poc/sse",
+                children: [
+                    {
+                        label: "sse_event_source",
+                        text: "Using Event Source",
+                        path: "/poc/sse/event-source",
+                    },
+                    {
+                        label: "sse_fetch",
+                        text: "Using Fetch",
+                        path: "/poc/sse/fetch",
+                    },
+                ]
             },
             // TODO: disable for now. Investigate why WebSocket doesn't work on Vercel.
             // {
