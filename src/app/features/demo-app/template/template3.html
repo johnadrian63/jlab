@@ -1,0 +1,230 @@
+<div
+    class="flex h-screen w-full flex-col overflow-hidden bg-[#008080] font-[Tahoma,Arial,sans-serif] text-[13px] text-black">
+
+    <!-- Compact Title Bar -->
+    <header class="flex h-8 shrink-0 items-center gap-2 bg-gradient-to-r from-[#000080] to-[#1084d0] px-3 text-white">
+        <span
+            class="flex h-5 w-5 items-center justify-center border border-white bg-[#c0c0c0] text-xs font-bold text-black">AI</span>
+        <span class="font-bold">AI Chat Assistant</span>
+        <span class="mx-2 text-blue-200">|</span>
+        <span class="truncate text-xs text-white">Understanding Angular Signals</span>
+        <span class="ml-auto shrink-0 text-[10px] text-blue-100">Qwen 3.5</span>
+    </header>
+
+    <!-- Main Application -->
+    <div class="flex min-h-0 flex-1 flex-col gap-2 overflow-hidden bg-[#c0c0c0] p-2 md:flex-row">
+
+        <!-- Conversation Sidebar -->
+        <aside
+            class="flex w-full shrink-0 flex-col border-2 border-t-[#808080] border-l-[#808080] border-r-white border-b-white bg-[#c0c0c0] md:w-64">
+
+            <div class="flex items-center justify-between border-b border-[#808080] px-3 py-2">
+                <span class="font-bold text-xs">Conversations</span>
+                <button
+                    class="border-2 border-t-white border-l-white border-r-[#808080] border-b-[#808080] px-2 text-xs">+</button>
+            </div>
+
+            <div class="p-2">
+                <input type="text" placeholder="Search conversations..."
+                    class="w-full border-2 border-t-[#808080] border-l-[#808080] border-r-white border-b-white bg-white px-2 py-1.5 text-xs outline-none" />
+            </div>
+
+            <div class="flex-1 overflow-y-auto px-2 pb-3">
+                <p class="mb-2 px-2 pt-2 text-[10px] font-bold uppercase text-[#555]">Today</p>
+
+                <button class="mb-1 w-full border border-[#000080] bg-[#000080] px-2 py-2 text-left text-white">
+                    <p class="truncate text-xs font-bold">Understanding Angular Signals</p>
+                    <p class="mt-1 text-[10px] text-blue-100">10:42 AM</p>
+                </button>
+
+                <button class="mb-1 w-full px-2 py-2 text-left hover:bg-[#d6d6d6]">
+                    <p class="truncate text-xs">Building a REST API with NestJS</p>
+                    <p class="mt-1 text-[10px] text-[#666]">9:15 AM</p>
+                </button>
+
+                <p class="mb-2 px-2 pt-4 text-[10px] font-bold uppercase text-[#555]">Yesterday</p>
+
+                <button class="mb-1 w-full px-2 py-2 text-left hover:bg-[#d6d6d6]">
+                    <p class="truncate text-xs">Introduction to Ollama</p>
+                    <p class="mt-1 text-[10px] text-[#666]">Dec 19</p>
+                </button>
+
+                <button class="mb-1 w-full px-2 py-2 text-left hover:bg-[#d6d6d6]">
+                    <p class="truncate text-xs">How HTTP streaming works</p>
+                    <p class="mt-1 text-[10px] text-[#666]">Dec 19</p>
+                </button>
+
+                <button class="mb-1 w-full px-2 py-2 text-left hover:bg-[#d6d6d6]">
+                    <p class="truncate text-xs">TypeScript best practices</p>
+                    <p class="mt-1 text-[10px] text-[#666]">Dec 19</p>
+                </button>
+
+                <button class="mb-1 w-full px-2 py-2 text-left hover:bg-[#d6d6d6]">
+                    <p class="truncate text-xs">Understanding HTTP interceptors</p>
+                    <p class="mt-1 text-[10px] text-[#666]">Dec 18</p>
+                </button>
+            </div>
+
+            <div class="border-t border-[#808080] p-2">
+                <div class="flex items-center gap-2">
+                    <div
+                        class="flex h-7 w-7 items-center justify-center border-2 border-t-white border-l-white border-r-[#808080] border-b-[#808080] bg-[#d6d6d6] text-xs font-bold">
+                        JD
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold">John Doe</p>
+                        <p class="text-[10px] text-[#555]">Personal Account</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Chat Workspace -->
+        <main
+            class="flex min-h-0 min-w-0 flex-1 flex-col border-2 border-t-[#808080] border-l-[#808080] border-r-white border-b-white bg-white">
+
+            <!-- Scrollable Messages -->
+            <section class="min-h-0 flex-1 overflow-y-auto p-3 sm:p-5">
+                <div class="mx-auto max-w-3xl space-y-5">
+
+                    <!-- User Message -->
+                    <div class="flex justify-end">
+                        <div class="max-w-[90%] border border-[#a5b8d0] bg-[#eaf2ff] p-3 sm:max-w-[80%]">
+                            <div class="mb-1.5 flex items-center justify-between gap-5">
+                                <span class="text-xs font-bold text-[#000080]">You</span>
+                                <span class="text-[10px] text-[#666]">10:42 AM</span>
+                            </div>
+                            <p class="text-xs leading-6 sm:text-[13px]">
+                                I've been working with Angular Signals recently. Can you explain when I should use
+                                Signals instead of RxJS?
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- AI Message -->
+                    <div class="flex justify-start">
+                        <div class="max-w-[98%] border border-[#c0c0c0] bg-[#fafafa] p-3 sm:max-w-[96%]">
+                            <div class="mb-2 flex items-center justify-between gap-5 border-b border-[#ddd] pb-2">
+                                <div class="flex items-center gap-2">
+                                    <div
+                                        class="flex h-5 w-5 items-center justify-center bg-[#000080] text-[9px] font-bold text-white">
+                                        AI</div>
+                                    <span class="text-xs font-bold text-[#000080]">Assistant</span>
+                                </div>
+                                <span class="text-[10px] text-[#666]">10:42 AM</span>
+                            </div>
+
+                            <div class="space-y-2 text-xs leading-6 sm:text-[13px]">
+                                <p>
+                                    Good question! Signals and RxJS are both important parts of modern Angular
+                                    development, but they solve different problems.
+                                </p>
+                                <p>
+                                    Think of Signals as a way to manage reactive state in your application. They're
+                                    especially useful when you want to store a value, derive another value from it, and
+                                    automatically update your UI when that value changes.
+                                </p>
+                                <p class="font-bold">Here are some common use cases for Signals:</p>
+                                <ul class="list-disc space-y-1 pl-6">
+                                    <li>Managing component state.</li>
+                                    <li>Tracking selected items or active tabs.</li>
+                                    <li>Deriving values using computed signals.</li>
+                                    <li>Sharing reactive state between services and components.</li>
+                                </ul>
+                                <p>
+                                    RxJS, on the other hand, is particularly useful when working with asynchronous
+                                    streams, events, HTTP workflows, and operations such as combining or cancelling
+                                    requests.
+                                </p>
+                                <p>
+                                    You don't need to choose only one. Angular provides tools like
+                                    <strong>toSignal()</strong> and <strong>toObservable()</strong> to work between the
+                                    two.
+                                </p>
+                            </div>
+
+                            <div class="mt-3 flex gap-3 border-t border-[#ddd] pt-2 text-[10px] text-[#555]">
+                                <button class="hover:text-[#000080]">Copy</button>
+                                <button class="hover:text-[#000080]">Like</button>
+                                <button class="hover:text-[#000080]">Dislike</button>
+                                <button class="hover:text-[#000080]">Regenerate</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User Message -->
+                    <div class="flex justify-end">
+                        <div class="max-w-[90%] border border-[#a5b8d0] bg-[#eaf2ff] p-3 sm:max-w-[80%]">
+                            <div class="mb-1.5 flex items-center justify-between gap-5">
+                                <span class="text-xs font-bold text-[#000080]">You</span>
+                                <span class="text-[10px] text-[#666]">10:43 AM</span>
+                            </div>
+                            <p class="text-xs leading-6 sm:text-[13px]">
+                                That makes sense. What about using Signals for API requests? Is that a good approach?
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- AI Message -->
+                    <div class="flex justify-start">
+                        <div class="max-w-[98%] border border-[#c0c0c0] bg-[#fafafa] p-3 sm:max-w-[96%]">
+                            <div class="mb-2 flex items-center gap-2 border-b border-[#ddd] pb-2">
+                                <div
+                                    class="flex h-5 w-5 items-center justify-center bg-[#000080] text-[9px] font-bold text-white">
+                                    AI</div>
+                                <span class="text-xs font-bold text-[#000080]">Assistant</span>
+                                <span class="ml-auto text-[10px] text-[#666]">10:43 AM</span>
+                            </div>
+
+                            <div class="space-y-2 text-xs leading-6 sm:text-[13px]">
+                                <p>
+                                    Yes! Angular provides the Resource API for asynchronous data loading, which works
+                                    naturally with Signals.
+                                </p>
+                                <p>
+                                    You can use a resource to load data based on a reactive parameter. When that
+                                    parameter changes, the resource automatically reloads the data.
+                                </p>
+                                <p>
+                                    It's a convenient approach for read operations. For more complex workflows,
+                                    mutations, and streaming responses, HttpClient with RxJS can still be a better fit.
+                                </p>
+                                <p>
+                                    The important thing is to choose the right tool for the job rather than trying to
+                                    use Signals for everything.
+                                </p>
+                            </div>
+
+                            <div class="mt-3 flex gap-3 border-t border-[#ddd] pt-2 text-[10px] text-[#555]">
+                                <button class="hover:text-[#000080]">Copy</button>
+                                <button class="hover:text-[#000080]">Like</button>
+                                <button class="hover:text-[#000080]">Dislike</button>
+                                <button class="hover:text-[#000080]">Regenerate</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Compact Fixed Composer -->
+            <footer class="shrink-0 border-t border-[#808080] bg-[#c0c0c0] p-2 sm:p-3">
+                <div class="mx-auto max-w-3xl">
+                    <textarea rows="2" placeholder="Type your message here..."
+                        class="w-full resize-none border-2 border-t-[#808080] border-l-[#808080] border-r-white border-b-white bg-white px-3 py-2 text-xs outline-none sm:text-[13px]"></textarea>
+
+                    <div class="mt-1.5 flex flex-wrap items-center justify-between gap-2">
+                        <span class="hidden text-[10px] text-[#555] sm:inline">Enter to send · Shift + Enter for new
+                            line</span>
+
+                        <button
+                            class="min-w-20 border-2 border-t-white border-l-white border-r-[#404040] border-b-[#404040] bg-[#c0c0c0] px-4 py-1 text-xs font-bold hover:bg-[#d6d6d6] active:border-t-[#808080] active:border-l-[#808080] active:border-r-white active:border-b-white">
+                            Send
+                        </button>
+                    </div>
+                </div>
+            </footer>
+
+        </main>
+    </div>
+</div>

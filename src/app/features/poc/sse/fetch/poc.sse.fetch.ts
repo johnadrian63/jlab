@@ -9,9 +9,10 @@ import { PocSseService } from "../poc.sse.service";
     imports: [JsonPipe],
 })
 export class PocSseFetch implements OnInit {
-    private readonly sseService = inject(PocSseService);
     public readonly eventList: WritableSignal<MessageEvent[]> = signal([]);
-
+    
+    private readonly sseService = inject(PocSseService);
+    
     public async ngOnInit(): Promise<void> {
         const sseUrl = "https://api-sandbox-pearl.vercel.app/sse";
 

@@ -135,7 +135,11 @@ export const routes: Routes = [
                         children: [
                             ...demoAppCmsAuthRoutes
                         ]
-                    }
+                    },
+                    {
+                        path: "chat",
+                        loadComponent: () => import("./features/demo-app/chat/ollama.chat").then((c) => c.OllamaChat)
+                    },
                 ]
             },
         ]

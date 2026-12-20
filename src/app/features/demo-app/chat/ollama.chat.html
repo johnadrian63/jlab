@@ -1,0 +1,8 @@
+<h2>Chat Application POC:
+</h2>
+<div>
+    @if (!content()) {
+    <div [innerHTML]="mark(thinking())"></div>
+    }
+    <div [innerHTML]="mark(content())"></div>
+</div>
